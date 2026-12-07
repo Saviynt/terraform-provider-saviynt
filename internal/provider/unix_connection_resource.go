@@ -144,62 +144,50 @@ func UnixConnectorResourceSchema() map[string]schema.Attribute {
 		},
 		"groups_file": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Property for GROUPS_FILE",
 		},
 		"accounts_file": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Property for ACCOUNTS_FILE",
 		},
 		"shadow_file": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Property for SHADOW_FILE",
 		},
 		"provision_account_command": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Property for PROVISION_ACCOUNT_COMMAND",
 		},
 		"deprovision_account_command": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Property for DEPROVISION_ACCOUNT_COMMAND",
 		},
 		"add_access_command": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Property for ADD_ACCESS_COMMAND",
 		},
 		"remove_access_command": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Property for REMOVE_ACCESS_COMMAND",
 		},
 		"change_password_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Property for CHANGE_PASSWRD_JSON",
 		},
 		"pem_key_file": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Property for PEM_KEY_FILE",
 		},
 		"enable_account_command": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Property for ENABLE_ACCOUNT_COMMAND",
 		},
 		"disable_account_command": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Property for DISABLE_ACCOUNT_COMMAND",
 		},
 		"account_entitlement_mapping_command": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Property for ACCOUNT_ENTITLEMENT_MAPPING_COMMAND",
 		},
 		"passphrase": schema.StringAttribute{
@@ -220,52 +208,42 @@ func UnixConnectorResourceSchema() map[string]schema.Attribute {
 		},
 		"update_account_command": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Property for UPDATE_ACCOUNT_COMMAND",
 		},
 		"create_group_command": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Property for CREATE_GROUP_COMMAND",
 		},
 		"delete_group_command": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Property for DELETE_GROUP_COMMAND",
 		},
 		"add_group_owner_command": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Property for ADD_GROUP_OWNER_COMMAND",
 		},
 		"add_primary_group_command": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Property for ADD_PRIMARY_GROUP_COMMAND",
 		},
 		"fire_fighter_id_grant_access_command": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Property for FIREFIGHTERID_GRANT_ACCESS_COMMAND",
 		},
 		"fire_fighter_id_revoke_access_command": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Property for FIREFIGHTERID_REVOKE_ACCESS_COMMAND",
 		},
 		"inactive_lock_account": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Property for INACTIVE_LOCK_ACCOUNT",
 		},
 		"status_threshold_config": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Property for STATUS_THRESHOLD_CONFIG",
 		},
 		"custom_config_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Property for CUSTOM_CONFIG_JSON",
 		},
 		"ssh_key": schema.StringAttribute{
@@ -286,17 +264,14 @@ func UnixConnectorResourceSchema() map[string]schema.Attribute {
 		},
 		"lock_account_command": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Property for LOCK_ACCOUNT_COMMAND",
 		},
 		"unlock_account_command": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Property for UNLOCK_ACCOUNT_COMMAND",
 		},
 		"pass_through_connection_details": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Property for PassThroughConnectionDetails",
 		},
 		"ssh_pass_through_password": schema.StringAttribute{
@@ -349,7 +324,6 @@ func UnixConnectorResourceSchema() map[string]schema.Attribute {
 		},
 		"server_type": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Server type",
 		},
 	}
@@ -414,7 +388,10 @@ func (r *UnixConnectionResource) SetProvider(provider client.SaviyntProviderInte
 	r.provider = provider
 }
 
-func (r *UnixConnectionResource) BuildUnixConnector(plan *UnixConnectorResourceModel, config *UnixConnectorResourceModel) openapi.UNIXConnector {
+func (r *UnixConnectionResource) BuildUnixConnector(plan *UnixConnectorResourceModel, config *UnixConnectorResourceModel, state *UnixConnectorResourceModel) openapi.UNIXConnector {
+	if state == nil {
+		state = &UnixConnectorResourceModel{}
+	}
 	var password string
 	if !config.Password.IsNull() && !config.Password.IsUnknown() {
 		password = config.Password.ValueString()
@@ -463,9 +440,9 @@ func (r *UnixConnectionResource) BuildUnixConnector(plan *UnixConnectorResourceM
 			Connectiontype: "Unix",
 			ConnectionName: plan.ConnectionName.ValueString(),
 			//optional field
-			ConnectionDescription: util.StringPointerOrEmpty(plan.Description),
-			DefaultSavRole:        util.StringPointerOrEmpty(plan.DefaultSavRoles),
-			EmailTemplate:         util.StringPointerOrEmpty(plan.EmailTemplate),
+			ConnectionDescription: util.StringPointerForUpdate(plan.Description, state.Description),
+			DefaultSavRole:        util.StringPointerForUpdate(plan.DefaultSavRoles, state.DefaultSavRoles),
+			EmailTemplate:         util.StringPointerForUpdate(plan.EmailTemplate, state.EmailTemplate),
 		},
 		//required field
 		HOST_NAME:   plan.HostName.ValueString(),
@@ -473,38 +450,38 @@ func (r *UnixConnectionResource) BuildUnixConnector(plan *UnixConnectorResourceM
 		USERNAME:    plan.Username.ValueString(),
 		//optional field
 		PASSWORD:                            util.StringPointerOrEmpty(types.StringValue(password)),
-		GROUPS_FILE:                         util.StringPointerOrEmpty(plan.GroupsFile),
-		ACCOUNTS_FILE:                       util.StringPointerOrEmpty(plan.AccountsFile),
-		SHADOW_FILE:                         util.StringPointerOrEmpty(plan.ShadowFile),
-		PROVISION_ACCOUNT_COMMAND:           util.StringPointerOrEmpty(plan.ProvisionAccountCommand),
-		DEPROVISION_ACCOUNT_COMMAND:         util.StringPointerOrEmpty(plan.DeprovisionAccountCommand),
-		ADD_ACCESS_COMMAND:                  util.StringPointerOrEmpty(plan.AddAccessCommand),
-		REMOVE_ACCESS_COMMAND:               util.StringPointerOrEmpty(plan.RemoveAccessCommand),
-		CHANGE_PASSWRD_JSON:                 util.StringPointerOrEmpty(plan.ChangePasswordJSON),
-		PEM_KEY_FILE:                        util.StringPointerOrEmpty(plan.PemKeyFile),
-		ENABLE_ACCOUNT_COMMAND:              util.StringPointerOrEmpty(plan.EnableAccountCommand),
-		DISABLE_ACCOUNT_COMMAND:             util.StringPointerOrEmpty(plan.DisableAccountCommand),
-		ACCOUNT_ENTITLEMENT_MAPPING_COMMAND: util.StringPointerOrEmpty(plan.AccountEntitlementMappingCmd),
+		GROUPS_FILE:                         util.StringPointerForUpdate(plan.GroupsFile, state.GroupsFile),
+		ACCOUNTS_FILE:                       util.StringPointerForUpdate(plan.AccountsFile, state.AccountsFile),
+		SHADOW_FILE:                         util.StringPointerForUpdate(plan.ShadowFile, state.ShadowFile),
+		PROVISION_ACCOUNT_COMMAND:           util.StringPointerForUpdate(plan.ProvisionAccountCommand, state.ProvisionAccountCommand),
+		DEPROVISION_ACCOUNT_COMMAND:         util.StringPointerForUpdate(plan.DeprovisionAccountCommand, state.DeprovisionAccountCommand),
+		ADD_ACCESS_COMMAND:                  util.StringPointerForUpdate(plan.AddAccessCommand, state.AddAccessCommand),
+		REMOVE_ACCESS_COMMAND:               util.StringPointerForUpdate(plan.RemoveAccessCommand, state.RemoveAccessCommand),
+		CHANGE_PASSWRD_JSON:                 util.StringPointerForUpdate(plan.ChangePasswordJSON, state.ChangePasswordJSON),
+		PEM_KEY_FILE:                        util.StringPointerForUpdate(plan.PemKeyFile, state.PemKeyFile),
+		ENABLE_ACCOUNT_COMMAND:              util.StringPointerForUpdate(plan.EnableAccountCommand, state.EnableAccountCommand),
+		DISABLE_ACCOUNT_COMMAND:             util.StringPointerForUpdate(plan.DisableAccountCommand, state.DisableAccountCommand),
+		ACCOUNT_ENTITLEMENT_MAPPING_COMMAND: util.StringPointerForUpdate(plan.AccountEntitlementMappingCmd, state.AccountEntitlementMappingCmd),
 		PASSPHRASE:                          util.StringPointerOrEmpty(types.StringValue(passphrase)),
-		UPDATE_ACCOUNT_COMMAND:              util.StringPointerOrEmpty(plan.UpdateAccountCommand),
-		CREATE_GROUP_COMMAND:                util.StringPointerOrEmpty(plan.CreateGroupCommand),
-		DELETE_GROUP_COMMAND:                util.StringPointerOrEmpty(plan.DeleteGroupCommand),
-		ADD_GROUP_OWNER_COMMAND:             util.StringPointerOrEmpty(plan.AddGroupOwnerCommand),
-		ADD_PRIMARY_GROUP_COMMAND:           util.StringPointerOrEmpty(plan.AddPrimaryGroupCommand),
-		FIREFIGHTERID_GRANT_ACCESS_COMMAND:  util.StringPointerOrEmpty(plan.FirefighterGrantAccessCommand),
-		FIREFIGHTERID_REVOKE_ACCESS_COMMAND: util.StringPointerOrEmpty(plan.FirefighterRevokeAccessCmd),
-		INACTIVE_LOCK_ACCOUNT:               util.StringPointerOrEmpty(plan.InactiveLockAccount),
-		STATUS_THRESHOLD_CONFIG:             util.StringPointerOrEmpty(plan.StatusThresholdConfig),
-		CUSTOM_CONFIG_JSON:                  util.StringPointerOrEmpty(plan.CustomConfigJSON),
+		UPDATE_ACCOUNT_COMMAND:              util.StringPointerForUpdate(plan.UpdateAccountCommand, state.UpdateAccountCommand),
+		CREATE_GROUP_COMMAND:                util.StringPointerForUpdate(plan.CreateGroupCommand, state.CreateGroupCommand),
+		DELETE_GROUP_COMMAND:                util.StringPointerForUpdate(plan.DeleteGroupCommand, state.DeleteGroupCommand),
+		ADD_GROUP_OWNER_COMMAND:             util.StringPointerForUpdate(plan.AddGroupOwnerCommand, state.AddGroupOwnerCommand),
+		ADD_PRIMARY_GROUP_COMMAND:           util.StringPointerForUpdate(plan.AddPrimaryGroupCommand, state.AddPrimaryGroupCommand),
+		FIREFIGHTERID_GRANT_ACCESS_COMMAND:  util.StringPointerForUpdate(plan.FirefighterGrantAccessCommand, state.FirefighterGrantAccessCommand),
+		FIREFIGHTERID_REVOKE_ACCESS_COMMAND: util.StringPointerForUpdate(plan.FirefighterRevokeAccessCmd, state.FirefighterRevokeAccessCmd),
+		INACTIVE_LOCK_ACCOUNT:               util.StringPointerForUpdate(plan.InactiveLockAccount, state.InactiveLockAccount),
+		STATUS_THRESHOLD_CONFIG:             util.StringPointerForUpdate(plan.StatusThresholdConfig, state.StatusThresholdConfig),
+		CUSTOM_CONFIG_JSON:                  util.StringPointerForUpdate(plan.CustomConfigJSON, state.CustomConfigJSON),
 		SSH_KEY:                             util.StringPointerOrEmpty(types.StringValue(sshKey)),
-		LOCK_ACCOUNT_COMMAND:                util.StringPointerOrEmpty(plan.LockAccountCommand),
-		UNLOCK_ACCOUNT_COMMAND:              util.StringPointerOrEmpty(plan.UnlockAccountCommand),
-		PassThroughConnectionDetails:        util.StringPointerOrEmpty(plan.PassThroughConnectionDetails),
+		LOCK_ACCOUNT_COMMAND:                util.StringPointerForUpdate(plan.LockAccountCommand, state.LockAccountCommand),
+		UNLOCK_ACCOUNT_COMMAND:              util.StringPointerForUpdate(plan.UnlockAccountCommand, state.UnlockAccountCommand),
+		PassThroughConnectionDetails:        util.StringPointerForUpdate(plan.PassThroughConnectionDetails, state.PassThroughConnectionDetails),
 		SSHPassThroughPassword:              util.StringPointerOrEmpty(types.StringValue(sshPassthroughPassword)),
 		SSHPassThroughSSHKEY:                util.StringPointerOrEmpty(types.StringValue(sshPassthroughSSHKey)),
 		SSHPassThroughPassphrase:            util.StringPointerOrEmpty(types.StringValue(SSHPassthroughPassphrase)),
 
-		SERVER_TYPE: util.StringPointerOrEmpty(plan.ServerType),
+		SERVER_TYPE: util.StringPointerForUpdate(plan.ServerType, state.ServerType),
 	}
 
 	// Handle vault configuration
@@ -603,7 +580,7 @@ func (r *UnixConnectionResource) CreateUnixConnection(ctx context.Context, plan 
 	// Build Unix connection create request
 	tflog.Debug(ctx, "Building Unix connection create request")
 
-	unixConn := r.BuildUnixConnector(plan, config)
+	unixConn := r.BuildUnixConnector(plan, config, nil)
 	createReq := openapi.CreateOrUpdateRequest{
 		UNIXConnector: &unixConn,
 	}
@@ -709,42 +686,42 @@ func (r *UnixConnectionResource) ReadUnixConnection(ctx context.Context, connect
 func (r *UnixConnectionResource) UpdateModelFromReadResponse(state *UnixConnectorResourceModel, apiResp *openapi.GetConnectionDetailsResponse) {
 	state.ConnectionKey = types.Int64Value(int64(*apiResp.UNIXConnectionResponse.Connectionkey))
 	state.ID = types.StringValue(fmt.Sprintf("%d", *apiResp.UNIXConnectionResponse.Connectionkey))
-	state.ConnectionName = util.SafeStringDatasource(apiResp.UNIXConnectionResponse.Connectionname)
-	state.Description = util.SafeStringDatasource(apiResp.UNIXConnectionResponse.Description)
-	state.DefaultSavRoles = PreserveOrderIfSemanticallyEqual(state.DefaultSavRoles, util.SafeStringDatasource(apiResp.UNIXConnectionResponse.Defaultsavroles))
-	state.EmailTemplate = util.SafeStringDatasource(apiResp.UNIXConnectionResponse.Emailtemplate)
+	state.ConnectionName = util.SafeStringNullIfEmpty(apiResp.UNIXConnectionResponse.Connectionname)
+	state.Description = util.SafeStringNullIfEmpty(apiResp.UNIXConnectionResponse.Description)
+	state.DefaultSavRoles = PreserveOrderIfSemanticallyEqual(state.DefaultSavRoles, util.SafeStringNullIfEmpty(apiResp.UNIXConnectionResponse.Defaultsavroles))
+	state.EmailTemplate = util.SafeStringNullIfEmpty(apiResp.UNIXConnectionResponse.Emailtemplate)
 
 	// Map Unix-specific connection attributes
 	if apiResp.UNIXConnectionResponse.Connectionattributes != nil {
-		state.HostName = util.SafeStringDatasource(apiResp.UNIXConnectionResponse.Connectionattributes.HOST_NAME)
-		state.PortNumber = util.SafeStringDatasource(apiResp.UNIXConnectionResponse.Connectionattributes.PORT_NUMBER)
-		state.Username = util.SafeStringDatasource(apiResp.UNIXConnectionResponse.Connectionattributes.USERNAME)
-		state.GroupsFile = util.SafeStringDatasource(apiResp.UNIXConnectionResponse.Connectionattributes.GROUPS_FILE)
-		state.AccountsFile = util.SafeStringDatasource(apiResp.UNIXConnectionResponse.Connectionattributes.ACCOUNTS_FILE)
-		state.ShadowFile = util.SafeStringDatasource(apiResp.UNIXConnectionResponse.Connectionattributes.SHADOW_FILE)
-		state.ProvisionAccountCommand = util.SafeStringDatasource(apiResp.UNIXConnectionResponse.Connectionattributes.PROVISION_ACCOUNT_COMMAND)
-		state.DeprovisionAccountCommand = util.SafeStringDatasource(apiResp.UNIXConnectionResponse.Connectionattributes.DEPROVISION_ACCOUNT_COMMAND)
-		state.AddAccessCommand = util.SafeStringDatasource(apiResp.UNIXConnectionResponse.Connectionattributes.ADD_ACCESS_COMMAND)
-		state.RemoveAccessCommand = util.SafeStringDatasource(apiResp.UNIXConnectionResponse.Connectionattributes.REMOVE_ACCESS_COMMAND)
-		state.ChangePasswordJSON = util.SafeStringDatasource(apiResp.UNIXConnectionResponse.Connectionattributes.CHANGE_PASSWRD_JSON)
-		state.PemKeyFile = util.SafeStringDatasource(apiResp.UNIXConnectionResponse.Connectionattributes.PEM_KEY_FILE)
-		state.EnableAccountCommand = util.SafeStringDatasource(apiResp.UNIXConnectionResponse.Connectionattributes.ENABLE_ACCOUNT_COMMAND)
-		state.DisableAccountCommand = util.SafeStringDatasource(apiResp.UNIXConnectionResponse.Connectionattributes.DISABLE_ACCOUNT_COMMAND)
-		state.AccountEntitlementMappingCmd = util.SafeStringDatasource(apiResp.UNIXConnectionResponse.Connectionattributes.ACCOUNT_ENTITLEMENT_MAPPING_COMMAND)
-		state.UpdateAccountCommand = util.SafeStringDatasource(apiResp.UNIXConnectionResponse.Connectionattributes.UPDATE_ACCOUNT_COMMAND)
-		state.CreateGroupCommand = util.SafeStringDatasource(apiResp.UNIXConnectionResponse.Connectionattributes.CREATE_GROUP_COMMAND)
-		state.DeleteGroupCommand = util.SafeStringDatasource(apiResp.UNIXConnectionResponse.Connectionattributes.DELETE_GROUP_COMMAND)
-		state.AddGroupOwnerCommand = util.SafeStringDatasource(apiResp.UNIXConnectionResponse.Connectionattributes.ADD_GROUP_OWNER_COMMAND)
-		state.AddPrimaryGroupCommand = util.SafeStringDatasource(apiResp.UNIXConnectionResponse.Connectionattributes.ADD_PRIMARY_GROUP_COMMAND)
-		state.FirefighterGrantAccessCommand = util.SafeStringDatasource(apiResp.UNIXConnectionResponse.Connectionattributes.FIREFIGHTERID_GRANT_ACCESS_COMMAND)
-		state.FirefighterRevokeAccessCmd = util.SafeStringDatasource(apiResp.UNIXConnectionResponse.Connectionattributes.FIREFIGHTERID_REVOKE_ACCESS_COMMAND)
-		state.InactiveLockAccount = util.SafeStringDatasource(apiResp.UNIXConnectionResponse.Connectionattributes.INACTIVE_LOCK_ACCOUNT)
-		state.StatusThresholdConfig = util.SafeStringDatasource(apiResp.UNIXConnectionResponse.Connectionattributes.STATUS_THRESHOLD_CONFIG)
-		state.CustomConfigJSON = util.SafeStringDatasource(apiResp.UNIXConnectionResponse.Connectionattributes.CUSTOM_CONFIG_JSON)
-		state.LockAccountCommand = util.SafeStringDatasource(apiResp.UNIXConnectionResponse.Connectionattributes.LOCK_ACCOUNT_COMMAND)
-		state.UnlockAccountCommand = util.SafeStringDatasource(apiResp.UNIXConnectionResponse.Connectionattributes.UNLOCK_ACCOUNT_COMMAND)
-		state.PassThroughConnectionDetails = util.SafeStringDatasource(apiResp.UNIXConnectionResponse.Connectionattributes.PassThroughConnectionDetails)
-		state.ServerType = util.SafeStringDatasource(apiResp.UNIXConnectionResponse.Connectionattributes.SERVER_TYPE)
+		state.HostName = util.SafeStringNullIfEmpty(apiResp.UNIXConnectionResponse.Connectionattributes.HOST_NAME)
+		state.PortNumber = util.SafeStringNullIfEmpty(apiResp.UNIXConnectionResponse.Connectionattributes.PORT_NUMBER)
+		state.Username = util.SafeStringNullIfEmpty(apiResp.UNIXConnectionResponse.Connectionattributes.USERNAME)
+		state.GroupsFile = util.SafeStringNullIfEmpty(apiResp.UNIXConnectionResponse.Connectionattributes.GROUPS_FILE)
+		state.AccountsFile = util.SafeStringNullIfEmpty(apiResp.UNIXConnectionResponse.Connectionattributes.ACCOUNTS_FILE)
+		state.ShadowFile = util.SafeStringNullIfEmpty(apiResp.UNIXConnectionResponse.Connectionattributes.SHADOW_FILE)
+		state.ProvisionAccountCommand = util.SafeStringNullIfEmpty(apiResp.UNIXConnectionResponse.Connectionattributes.PROVISION_ACCOUNT_COMMAND)
+		state.DeprovisionAccountCommand = util.SafeStringNullIfEmpty(apiResp.UNIXConnectionResponse.Connectionattributes.DEPROVISION_ACCOUNT_COMMAND)
+		state.AddAccessCommand = util.SafeStringNullIfEmpty(apiResp.UNIXConnectionResponse.Connectionattributes.ADD_ACCESS_COMMAND)
+		state.RemoveAccessCommand = util.SafeStringNullIfEmpty(apiResp.UNIXConnectionResponse.Connectionattributes.REMOVE_ACCESS_COMMAND)
+		state.ChangePasswordJSON = NormalizeJSONStringValue(state.ChangePasswordJSON, util.SafeStringNullIfEmpty(apiResp.UNIXConnectionResponse.Connectionattributes.CHANGE_PASSWRD_JSON))
+		state.PemKeyFile = util.SafeStringNullIfEmpty(apiResp.UNIXConnectionResponse.Connectionattributes.PEM_KEY_FILE)
+		state.EnableAccountCommand = util.SafeStringNullIfEmpty(apiResp.UNIXConnectionResponse.Connectionattributes.ENABLE_ACCOUNT_COMMAND)
+		state.DisableAccountCommand = util.SafeStringNullIfEmpty(apiResp.UNIXConnectionResponse.Connectionattributes.DISABLE_ACCOUNT_COMMAND)
+		state.AccountEntitlementMappingCmd = util.SafeStringNullIfEmpty(apiResp.UNIXConnectionResponse.Connectionattributes.ACCOUNT_ENTITLEMENT_MAPPING_COMMAND)
+		state.UpdateAccountCommand = util.SafeStringNullIfEmpty(apiResp.UNIXConnectionResponse.Connectionattributes.UPDATE_ACCOUNT_COMMAND)
+		state.CreateGroupCommand = util.SafeStringNullIfEmpty(apiResp.UNIXConnectionResponse.Connectionattributes.CREATE_GROUP_COMMAND)
+		state.DeleteGroupCommand = util.SafeStringNullIfEmpty(apiResp.UNIXConnectionResponse.Connectionattributes.DELETE_GROUP_COMMAND)
+		state.AddGroupOwnerCommand = util.SafeStringNullIfEmpty(apiResp.UNIXConnectionResponse.Connectionattributes.ADD_GROUP_OWNER_COMMAND)
+		state.AddPrimaryGroupCommand = util.SafeStringNullIfEmpty(apiResp.UNIXConnectionResponse.Connectionattributes.ADD_PRIMARY_GROUP_COMMAND)
+		state.FirefighterGrantAccessCommand = util.SafeStringNullIfEmpty(apiResp.UNIXConnectionResponse.Connectionattributes.FIREFIGHTERID_GRANT_ACCESS_COMMAND)
+		state.FirefighterRevokeAccessCmd = util.SafeStringNullIfEmpty(apiResp.UNIXConnectionResponse.Connectionattributes.FIREFIGHTERID_REVOKE_ACCESS_COMMAND)
+		state.InactiveLockAccount = util.SafeStringNullIfEmpty(apiResp.UNIXConnectionResponse.Connectionattributes.INACTIVE_LOCK_ACCOUNT)
+		state.StatusThresholdConfig = NormalizeJSONStringValue(state.StatusThresholdConfig, util.SafeStringNullIfEmpty(apiResp.UNIXConnectionResponse.Connectionattributes.STATUS_THRESHOLD_CONFIG))
+		state.CustomConfigJSON = NormalizeJSONStringValue(state.CustomConfigJSON, util.SafeStringNullIfEmpty(apiResp.UNIXConnectionResponse.Connectionattributes.CUSTOM_CONFIG_JSON))
+		state.LockAccountCommand = util.SafeStringNullIfEmpty(apiResp.UNIXConnectionResponse.Connectionattributes.LOCK_ACCOUNT_COMMAND)
+		state.UnlockAccountCommand = util.SafeStringNullIfEmpty(apiResp.UNIXConnectionResponse.Connectionattributes.UNLOCK_ACCOUNT_COMMAND)
+		state.PassThroughConnectionDetails = util.SafeStringNullIfEmpty(apiResp.UNIXConnectionResponse.Connectionattributes.PassThroughConnectionDetails)
+		state.ServerType = util.SafeStringNullIfEmpty(apiResp.UNIXConnectionResponse.Connectionattributes.SERVER_TYPE)
 	}
 }
 
@@ -755,7 +732,7 @@ func (r *UnixConnectionResource) ValidateUnixConnectionResponse(apiResp *openapi
 	return nil
 }
 
-func (r *UnixConnectionResource) UpdateUnixConnection(ctx context.Context, plan *UnixConnectorResourceModel, config *UnixConnectorResourceModel) (*openapi.CreateOrUpdateResponse, error) {
+func (r *UnixConnectionResource) UpdateUnixConnection(ctx context.Context, plan *UnixConnectorResourceModel, config *UnixConnectorResourceModel, state *UnixConnectorResourceModel) (*openapi.CreateOrUpdateResponse, error) {
 	connectionName := plan.ConnectionName.ValueString()
 	opCtx := errorsutil.CreateOperationContext(errorsutil.ConnectorTypeUnix, "update", connectionName)
 
@@ -767,7 +744,7 @@ func (r *UnixConnectionResource) UpdateUnixConnection(ctx context.Context, plan 
 	// Build Unix connection update request
 	tflog.Debug(logCtx, "Building Unix connection update request")
 
-	unixConn := r.BuildUnixConnector(plan, config)
+	unixConn := r.BuildUnixConnector(plan, config, state)
 
 	updateReq := openapi.CreateOrUpdateRequest{
 		UNIXConnector: &unixConn,
@@ -1017,7 +994,7 @@ func (r *UnixConnectionResource) Update(ctx context.Context, req resource.Update
 	ctx = opCtx.AddContextToLogger(ctx)
 
 	// Use interface pattern instead of direct API client creation
-	updateResp, err := r.UpdateUnixConnection(ctx, &plan, &config)
+	updateResp, err := r.UpdateUnixConnection(ctx, &plan, &config, &state)
 	if err != nil {
 		opCtx.LogOperationError(ctx, "Unix connection update failed", "", err)
 		resp.Diagnostics.AddError(

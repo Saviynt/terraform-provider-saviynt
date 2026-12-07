@@ -19,6 +19,9 @@ Name | Type | Description | Notes
 **ProvisioningTries** | Pointer to **string** | Number of provisioning tries. | [optional] 
 **Instantprovision** | Pointer to **string** | Specify true to prevent users from raising duplicate requests for the same applications. | [optional] 
 **Provisioningcomments** | Pointer to **string** | Specify relevant comments for performing provisioning. | [optional] 
+**CreateTaskAction** | Pointer to **string** | Action to perform when the task is created. Only \&quot;EntitlementsOnly\&quot; is currently accepted and is mapped onto hostname. | [optional] 
+**ManageEntity** | Pointer to **string** | Specify \&quot;true\&quot; to enable Manage Entity on the security system. | [optional] 
+**PersistentData** | Pointer to **string** | Specify \&quot;true\&quot; to enable Persistent Data on the security system. | [optional] 
 
 ## Methods
 
@@ -403,6 +406,81 @@ SetProvisioningcomments sets Provisioningcomments field to given value.
 `func (o *CreateSecuritySystemRequest) HasProvisioningcomments() bool`
 
 HasProvisioningcomments returns a boolean if a field has been set.
+
+### GetCreateTaskAction
+
+`func (o *CreateSecuritySystemRequest) GetCreateTaskAction() string`
+
+GetCreateTaskAction returns the CreateTaskAction field if non-nil, zero value otherwise.
+
+### GetCreateTaskActionOk
+
+`func (o *CreateSecuritySystemRequest) GetCreateTaskActionOk() (*string, bool)`
+
+GetCreateTaskActionOk returns a tuple with the CreateTaskAction field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCreateTaskAction
+
+`func (o *CreateSecuritySystemRequest) SetCreateTaskAction(v string)`
+
+SetCreateTaskAction sets CreateTaskAction field to given value.
+
+### HasCreateTaskAction
+
+`func (o *CreateSecuritySystemRequest) HasCreateTaskAction() bool`
+
+HasCreateTaskAction returns a boolean if a field has been set.
+
+### GetManageEntity
+
+`func (o *CreateSecuritySystemRequest) GetManageEntity() string`
+
+GetManageEntity returns the ManageEntity field if non-nil, zero value otherwise.
+
+### GetManageEntityOk
+
+`func (o *CreateSecuritySystemRequest) GetManageEntityOk() (*string, bool)`
+
+GetManageEntityOk returns a tuple with the ManageEntity field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetManageEntity
+
+`func (o *CreateSecuritySystemRequest) SetManageEntity(v string)`
+
+SetManageEntity sets ManageEntity field to given value.
+
+### HasManageEntity
+
+`func (o *CreateSecuritySystemRequest) HasManageEntity() bool`
+
+HasManageEntity returns a boolean if a field has been set.
+
+### GetPersistentData
+
+`func (o *CreateSecuritySystemRequest) GetPersistentData() string`
+
+GetPersistentData returns the PersistentData field if non-nil, zero value otherwise.
+
+### GetPersistentDataOk
+
+`func (o *CreateSecuritySystemRequest) GetPersistentDataOk() (*string, bool)`
+
+GetPersistentDataOk returns a tuple with the PersistentData field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPersistentData
+
+`func (o *CreateSecuritySystemRequest) SetPersistentData(v string)`
+
+SetPersistentData sets PersistentData field to given value.
+
+### HasPersistentData
+
+`func (o *CreateSecuritySystemRequest) HasPersistentData() bool`
+
+HasPersistentData returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

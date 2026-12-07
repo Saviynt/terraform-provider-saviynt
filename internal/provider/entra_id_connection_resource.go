@@ -181,27 +181,22 @@ func EntraIdConnectorResourceSchema() map[string]schema.Attribute {
 		},
 		"authentication_endpoint": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Authentication endpoint URL.",
 		},
 		"microsoft_graph_endpoint": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Microsoft Graph API endpoint.",
 		},
 		"azure_management_endpoint": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Azure management endpoint URL.",
 		},
 		"import_user_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON configuration for importing users.",
 		},
 		"create_users": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Flag or configuration for creating users.",
 		},
 		"windows_connector_json": schema.StringAttribute{
@@ -222,87 +217,70 @@ func EntraIdConnectorResourceSchema() map[string]schema.Attribute {
 		},
 		"create_new_endpoints": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Configuration to create new endpoints.Value accpetd are YES/NO.",
 		},
 		"managed_account_type": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Type of managed accounts.",
 		},
 		"account_attributes": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Attributes for account configuration.",
 		},
 		"service_account_attributes": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Attributes for service account configuration.",
 		},
 		"delta_tokens_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Delta tokens JSON data.",
 		},
 		"account_import_fields": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Fields to import for accounts.",
 		},
 		"import_depth": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Depth level for import.",
 		},
 		"entitlement_attribute": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Attribute used for entitlement.",
 		},
 		"create_account_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON template to create an account.",
 		},
 		"update_account_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON template to update an account.",
 		},
 		"enable_account_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON template to enable an account.",
 		},
 		"disable_account_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON template to disable an account.",
 		},
 		"add_access_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON template to add access.",
 		},
 		"remove_access_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON template to remove access.",
 		},
 		"update_user_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON template to update user.",
 		},
 		"change_pass_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON template to change password.",
 		},
 		"remove_account_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON template to remove account.",
 		},
 		"connection_json": schema.StringAttribute{
@@ -323,92 +301,74 @@ func EntraIdConnectorResourceSchema() map[string]schema.Attribute {
 		},
 		"create_group_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to create group.",
 		},
 		"update_group_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to update group.",
 		},
 		"add_access_to_entitlement_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to add access to entitlement.",
 		},
 		"remove_access_from_entitlement_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to remove access from entitlement.",
 		},
 		"delete_group_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to delete group.",
 		},
 		"create_service_principal_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to create service principal.",
 		},
 		"update_service_principal_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to update service principal.",
 		},
 		"remove_service_principal_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to remove service principal.",
 		},
 		"entitlement_filter_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Filter JSON for entitlements.",
 		},
 		"create_team_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to create team.",
 		},
 		"create_channel_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to create channel.",
 		},
 		"status_threshold_config": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Configuration for status thresholds.",
 		},
 		"accounts_filter": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Filter for accounts.",
 		},
 		"pam_config": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "PAM configuration.",
 		},
 		"endpoints_filter": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Endpoints filter configuration.",
 		},
 		"config_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Main config JSON.",
 		},
 		"modify_user_data_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to modify user data.",
 		},
 		"enhanced_directory_roles": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Configuration for enhanced directory roles.",
 		},
 	}
@@ -472,7 +432,10 @@ func (r *EntraIdConnectionResource) SetProvider(provider client.SaviyntProviderI
 	r.provider = provider
 }
 
-func (r *EntraIdConnectionResource) BuildEntraIdConnector(plan *EntraIdConnectorResourceModel, config *EntraIdConnectorResourceModel) openapi.EntraIDConnector {
+func (r *EntraIdConnectionResource) BuildEntraIdConnector(plan *EntraIdConnectorResourceModel, config *EntraIdConnectorResourceModel, state *EntraIdConnectorResourceModel) openapi.EntraIDConnector {
+	if state == nil {
+		state = &EntraIdConnectorResourceModel{}
+	}
 	var clientSecret string
 	if !config.ClientSecret.IsNull() && !config.ClientSecret.IsUnknown() {
 		clientSecret = config.ClientSecret.ValueString()
@@ -514,9 +477,9 @@ func (r *EntraIdConnectionResource) BuildEntraIdConnector(plan *EntraIdConnector
 			Connectiontype: "AzureAD",
 			ConnectionName: plan.ConnectionName.ValueString(),
 			//optional fields
-			ConnectionDescription: util.StringPointerOrEmpty(plan.Description),
-			DefaultSavRole:        util.StringPointerOrEmpty(plan.DefaultSavRoles),
-			EmailTemplate:         util.StringPointerOrEmpty(plan.EmailTemplate),
+			ConnectionDescription: util.StringPointerForUpdate(plan.Description, state.Description),
+			DefaultSavRole:        util.StringPointerForUpdate(plan.DefaultSavRoles, state.DefaultSavRoles),
+			EmailTemplate:         util.StringPointerForUpdate(plan.EmailTemplate, state.EmailTemplate),
 		},
 		//required fields
 		CLIENT_ID:     plan.ClientId.ValueString(),
@@ -525,48 +488,48 @@ func (r *EntraIdConnectionResource) BuildEntraIdConnector(plan *EntraIdConnector
 		//optional fields
 		ACCESS_TOKEN:                    util.StringPointerOrEmpty(types.StringValue(accessToken)),
 		AZURE_MGMT_ACCESS_TOKEN:         util.StringPointerOrEmpty(types.StringValue(azureMgmtAccessToken)),
-		AUTHENTICATION_ENDPOINT:         util.StringPointerOrEmpty(plan.AuthenticationEndpoint),
-		MICROSOFT_GRAPH_ENDPOINT:        util.StringPointerOrEmpty(plan.MicrosoftGraphEndpoint),
-		AZURE_MANAGEMENT_ENDPOINT:       util.StringPointerOrEmpty(plan.AzureManagementEndpoint),
-		ImportUserJSON:                  util.StringPointerOrEmpty(plan.ImportUserJson),
-		CREATEUSERS:                     util.StringPointerOrEmpty(plan.CreateUsers),
+		AUTHENTICATION_ENDPOINT:         util.StringPointerForUpdate(plan.AuthenticationEndpoint, state.AuthenticationEndpoint),
+		MICROSOFT_GRAPH_ENDPOINT:        util.StringPointerForUpdate(plan.MicrosoftGraphEndpoint, state.MicrosoftGraphEndpoint),
+		AZURE_MANAGEMENT_ENDPOINT:       util.StringPointerForUpdate(plan.AzureManagementEndpoint, state.AzureManagementEndpoint),
+		ImportUserJSON:                  util.StringPointerForUpdate(plan.ImportUserJson, state.ImportUserJson),
+		CREATEUSERS:                     util.StringPointerForUpdate(plan.CreateUsers, state.CreateUsers),
 		WINDOWS_CONNECTOR_JSON:          util.StringPointerOrEmpty(types.StringValue(windowsConnectorJson)),
-		CREATE_NEW_ENDPOINTS:            util.StringPointerOrEmpty(plan.CreateNewEndpoints),
-		MANAGED_ACCOUNT_TYPE:            util.StringPointerOrEmpty(plan.ManagedAccountType),
-		ACCOUNT_ATTRIBUTES:              util.StringPointerOrEmpty(plan.AccountAttributes),
-		SERVICE_ACCOUNT_ATTRIBUTES:      util.StringPointerOrEmpty(plan.ServiceAccountAttributes),
-		DELTATOKENSJSON:                 util.StringPointerOrEmpty(plan.DeltaTokensJson),
-		ACCOUNT_IMPORT_FIELDS:           util.StringPointerOrEmpty(plan.AccountImportFields),
-		IMPORT_DEPTH:                    util.StringPointerOrEmpty(plan.ImportDepth),
-		ENTITLEMENT_ATTRIBUTE:           util.StringPointerOrEmpty(plan.EntitlementAttribute),
-		CreateAccountJSON:               util.StringPointerOrEmpty(plan.CreateAccountJson),
-		UpdateAccountJSON:               util.StringPointerOrEmpty(plan.UpdateAccountJson),
-		EnableAccountJSON:               util.StringPointerOrEmpty(plan.EnableAccountJson),
-		DisableAccountJSON:              util.StringPointerOrEmpty(plan.DisableAccountJson),
-		AddAccessJSON:                   util.StringPointerOrEmpty(plan.AddAccessJson),
-		RemoveAccessJSON:                util.StringPointerOrEmpty(plan.RemoveAccessJson),
-		UpdateUserJSON:                  util.StringPointerOrEmpty(plan.UpdateUserJson),
-		ChangePassJSON:                  util.StringPointerOrEmpty(plan.ChangePassJson),
-		RemoveAccountJSON:               util.StringPointerOrEmpty(plan.RemoveAccountJson),
+		CREATE_NEW_ENDPOINTS:            util.StringPointerForUpdate(plan.CreateNewEndpoints, state.CreateNewEndpoints),
+		MANAGED_ACCOUNT_TYPE:            util.StringPointerForUpdate(plan.ManagedAccountType, state.ManagedAccountType),
+		ACCOUNT_ATTRIBUTES:              util.StringPointerForUpdate(plan.AccountAttributes, state.AccountAttributes),
+		SERVICE_ACCOUNT_ATTRIBUTES:      util.StringPointerForUpdate(plan.ServiceAccountAttributes, state.ServiceAccountAttributes),
+		DELTATOKENSJSON:                 util.StringPointerForUpdate(plan.DeltaTokensJson, state.DeltaTokensJson),
+		ACCOUNT_IMPORT_FIELDS:           util.StringPointerForUpdate(plan.AccountImportFields, state.AccountImportFields),
+		IMPORT_DEPTH:                    util.StringPointerForUpdate(plan.ImportDepth, state.ImportDepth),
+		ENTITLEMENT_ATTRIBUTE:           util.StringPointerForUpdate(plan.EntitlementAttribute, state.EntitlementAttribute),
+		CreateAccountJSON:               util.StringPointerForUpdate(plan.CreateAccountJson, state.CreateAccountJson),
+		UpdateAccountJSON:               util.StringPointerForUpdate(plan.UpdateAccountJson, state.UpdateAccountJson),
+		EnableAccountJSON:               util.StringPointerForUpdate(plan.EnableAccountJson, state.EnableAccountJson),
+		DisableAccountJSON:              util.StringPointerForUpdate(plan.DisableAccountJson, state.DisableAccountJson),
+		AddAccessJSON:                   util.StringPointerForUpdate(plan.AddAccessJson, state.AddAccessJson),
+		RemoveAccessJSON:                util.StringPointerForUpdate(plan.RemoveAccessJson, state.RemoveAccessJson),
+		UpdateUserJSON:                  util.StringPointerForUpdate(plan.UpdateUserJson, state.UpdateUserJson),
+		ChangePassJSON:                  util.StringPointerForUpdate(plan.ChangePassJson, state.ChangePassJson),
+		RemoveAccountJSON:               util.StringPointerForUpdate(plan.RemoveAccountJson, state.RemoveAccountJson),
 		ConnectionJSON:                  util.StringPointerOrEmpty(types.StringValue(connectionJson)),
-		CreateGroupJSON:                 util.StringPointerOrEmpty(plan.CreateGroupJson),
-		UpdateGroupJSON:                 util.StringPointerOrEmpty(plan.UpdateGroupJson),
-		AddAccessToEntitlementJSON:      util.StringPointerOrEmpty(plan.AddAccessToEntitlementJson),
-		RemoveAccessFromEntitlementJSON: util.StringPointerOrEmpty(plan.RemoveAccessFromEntitlementJson),
-		DeleteGroupJSON:                 util.StringPointerOrEmpty(plan.DeleteGroupJson),
-		CreateServicePrincipalJSON:      util.StringPointerOrEmpty(plan.CreateServicePrincipalJson),
-		UpdateServicePrincipalJSON:      util.StringPointerOrEmpty(plan.UpdateServicePrincipalJson),
-		RemoveServicePrincipalJSON:      util.StringPointerOrEmpty(plan.RemoveServicePrincipalJson),
-		ENTITLEMENT_FILTER_JSON:         util.StringPointerOrEmpty(plan.EntitlementFilterJson),
-		CreateTeamJSON:                  util.StringPointerOrEmpty(plan.CreateTeamJson),
-		CreateChannelJSON:               util.StringPointerOrEmpty(plan.CreateChannelJson),
-		STATUS_THRESHOLD_CONFIG:         util.StringPointerOrEmpty(plan.StatusThresholdConfig),
-		ACCOUNTS_FILTER:                 util.StringPointerOrEmpty(plan.AccountsFilter),
-		PAM_CONFIG:                      util.StringPointerOrEmpty(plan.PamConfig),
-		ENDPOINTS_FILTER:                util.StringPointerOrEmpty(plan.EndpointsFilter),
-		ConfigJSON:                      util.StringPointerOrEmpty(plan.ConfigJson),
-		MODIFYUSERDATAJSON:              util.StringPointerOrEmpty(plan.ModifyUserdataJson),
-		ENHANCEDDIRECTORYROLES:          util.StringPointerOrEmpty(plan.EnhancedDirectoryRoles),
+		CreateGroupJSON:                 util.StringPointerForUpdate(plan.CreateGroupJson, state.CreateGroupJson),
+		UpdateGroupJSON:                 util.StringPointerForUpdate(plan.UpdateGroupJson, state.UpdateGroupJson),
+		AddAccessToEntitlementJSON:      util.StringPointerForUpdate(plan.AddAccessToEntitlementJson, state.AddAccessToEntitlementJson),
+		RemoveAccessFromEntitlementJSON: util.StringPointerForUpdate(plan.RemoveAccessFromEntitlementJson, state.RemoveAccessFromEntitlementJson),
+		DeleteGroupJSON:                 util.StringPointerForUpdate(plan.DeleteGroupJson, state.DeleteGroupJson),
+		CreateServicePrincipalJSON:      util.StringPointerForUpdate(plan.CreateServicePrincipalJson, state.CreateServicePrincipalJson),
+		UpdateServicePrincipalJSON:      util.StringPointerForUpdate(plan.UpdateServicePrincipalJson, state.UpdateServicePrincipalJson),
+		RemoveServicePrincipalJSON:      util.StringPointerForUpdate(plan.RemoveServicePrincipalJson, state.RemoveServicePrincipalJson),
+		ENTITLEMENT_FILTER_JSON:         util.StringPointerForUpdate(plan.EntitlementFilterJson, state.EntitlementFilterJson),
+		CreateTeamJSON:                  util.StringPointerForUpdate(plan.CreateTeamJson, state.CreateTeamJson),
+		CreateChannelJSON:               util.StringPointerForUpdate(plan.CreateChannelJson, state.CreateChannelJson),
+		STATUS_THRESHOLD_CONFIG:         util.StringPointerForUpdate(plan.StatusThresholdConfig, state.StatusThresholdConfig),
+		ACCOUNTS_FILTER:                 util.StringPointerForUpdate(plan.AccountsFilter, state.AccountsFilter),
+		PAM_CONFIG:                      util.StringPointerForUpdate(plan.PamConfig, state.PamConfig),
+		ENDPOINTS_FILTER:                util.StringPointerForUpdate(plan.EndpointsFilter, state.EndpointsFilter),
+		ConfigJSON:                      util.StringPointerForUpdate(plan.ConfigJson, state.ConfigJson),
+		MODIFYUSERDATAJSON:              util.StringPointerForUpdate(plan.ModifyUserdataJson, state.ModifyUserdataJson),
+		ENHANCEDDIRECTORYROLES:          util.StringPointerForUpdate(plan.EnhancedDirectoryRoles, state.EnhancedDirectoryRoles),
 	}
 
 	if plan.VaultConnection.ValueString() != "" {
@@ -624,7 +587,7 @@ func (r *EntraIdConnectionResource) CreateEntraIdConnection(ctx context.Context,
 	// 	return nil, fmt.Errorf("either client_secret or client_secret_wo must be set")
 	// }
 
-	entraIdConn := r.BuildEntraIdConnector(plan, config)
+	entraIdConn := r.BuildEntraIdConnector(plan, config, nil)
 	createReq := openapi.CreateOrUpdateRequest{
 		EntraIDConnector: &entraIdConn,
 	}
@@ -716,7 +679,7 @@ func (r *EntraIdConnectionResource) ReadEntraIdConnection(ctx context.Context, c
 	return apiResp, nil
 }
 
-func (r *EntraIdConnectionResource) UpdateEntraIdConnection(ctx context.Context, plan *EntraIdConnectorResourceModel, config *EntraIdConnectorResourceModel) (*openapi.CreateOrUpdateResponse, error) {
+func (r *EntraIdConnectionResource) UpdateEntraIdConnection(ctx context.Context, plan *EntraIdConnectorResourceModel, config *EntraIdConnectorResourceModel, state *EntraIdConnectorResourceModel) (*openapi.CreateOrUpdateResponse, error) {
 	connectionName := plan.ConnectionName.ValueString()
 	opCtx := errorsutil.CreateOperationContext(errorsutil.ConnectorTypeEntraID, "update", connectionName)
 	logCtx := opCtx.AddContextToLogger(ctx)
@@ -730,7 +693,7 @@ func (r *EntraIdConnectionResource) UpdateEntraIdConnection(ctx context.Context,
 	// 	return nil, fmt.Errorf("either client_secret or client_secret_wo must be set")
 	// }
 
-	entraIdConn := r.BuildEntraIdConnector(plan, config) // Reuse the same request builder
+	entraIdConn := r.BuildEntraIdConnector(plan, config, state) // Reuse the same request builder
 
 	updateReq := openapi.CreateOrUpdateRequest{
 		EntraIDConnector: &entraIdConn,
@@ -834,10 +797,10 @@ func (r *EntraIdConnectionResource) UpdateModelFromReadResponse(state *EntraIdCo
 	// Set basic connection info
 	state.ConnectionKey = types.Int64Value(int64(*apiResp.EntraIDConnectionResponse.Connectionkey))
 	state.ID = types.StringValue(fmt.Sprintf("%d", *apiResp.EntraIDConnectionResponse.Connectionkey))
-	state.ConnectionName = util.SafeStringDatasource(apiResp.EntraIDConnectionResponse.Connectionname)
-	state.Description = util.SafeStringDatasource(apiResp.EntraIDConnectionResponse.Description)
-	state.DefaultSavRoles = PreserveOrderIfSemanticallyEqual(state.DefaultSavRoles, util.SafeStringDatasource(apiResp.EntraIDConnectionResponse.Defaultsavroles))
-	state.EmailTemplate = util.SafeStringDatasource(apiResp.EntraIDConnectionResponse.Emailtemplate)
+	state.ConnectionName = util.SafeStringNullIfEmpty(apiResp.EntraIDConnectionResponse.Connectionname)
+	state.Description = util.SafeStringNullIfEmpty(apiResp.EntraIDConnectionResponse.Description)
+	state.DefaultSavRoles = PreserveOrderIfSemanticallyEqual(state.DefaultSavRoles, util.SafeStringNullIfEmpty(apiResp.EntraIDConnectionResponse.Defaultsavroles))
+	state.EmailTemplate = util.SafeStringNullIfEmpty(apiResp.EntraIDConnectionResponse.Emailtemplate)
 
 	// Map all EntraID-specific attributes from the connection attributes
 	if apiResp.EntraIDConnectionResponse.Connectionattributes != nil {
@@ -851,56 +814,56 @@ func (r *EntraIdConnectionResource) UpdateModelFromReadResponse(state *EntraIdCo
 		state.AzureManagementEndpoint = util.SafeStringDatasource(attrs.AZURE_MANAGEMENT_ENDPOINT)
 
 		// User and account management
-		state.ImportUserJson = util.SafeStringDatasource(attrs.ImportUserJSON)
+		state.ImportUserJson = NormalizeJSONStringValue(state.ImportUserJson, util.SafeStringDatasource(attrs.ImportUserJSON))
 		state.CreateUsers = util.SafeStringDatasource(attrs.CREATEUSERS)
 		state.CreateNewEndpoints = util.SafeStringDatasource(attrs.CREATE_NEW_ENDPOINTS)
 		state.ManagedAccountType = util.SafeStringDatasource(attrs.MANAGED_ACCOUNT_TYPE)
 		state.AccountAttributes = util.SafeStringDatasource(attrs.ACCOUNT_ATTRIBUTES)
 		state.ServiceAccountAttributes = util.SafeStringDatasource(attrs.SERVICE_ACCOUNT_ATTRIBUTES)
-		state.DeltaTokensJson = util.SafeStringDatasource(attrs.DELTATOKENSJSON)
+		state.DeltaTokensJson = NormalizeJSONStringValue(state.DeltaTokensJson, util.SafeStringDatasource(attrs.DELTATOKENSJSON))
 		state.AccountImportFields = util.SafeStringDatasource(attrs.ACCOUNT_IMPORT_FIELDS)
 		state.ImportDepth = util.SafeStringDatasource(attrs.IMPORT_DEPTH)
 		state.EntitlementAttribute = util.SafeStringDatasource(attrs.ENTITLEMENT_ATTRIBUTE)
 
 		// Account lifecycle operations
-		state.CreateAccountJson = util.SafeStringDatasource(attrs.CreateAccountJSON)
-		state.UpdateAccountJson = util.SafeStringDatasource(attrs.UpdateAccountJSON)
-		state.EnableAccountJson = util.SafeStringDatasource(attrs.EnableAccountJSON)
-		state.DisableAccountJson = util.SafeStringDatasource(attrs.DisableAccountJSON)
-		state.RemoveAccountJson = util.SafeStringDatasource(attrs.RemoveAccountJSON)
+		state.CreateAccountJson = NormalizeJSONStringValue(state.CreateAccountJson, util.SafeStringDatasource(attrs.CreateAccountJSON))
+		state.UpdateAccountJson = NormalizeJSONStringValue(state.UpdateAccountJson, util.SafeStringDatasource(attrs.UpdateAccountJSON))
+		state.EnableAccountJson = NormalizeJSONStringValue(state.EnableAccountJson, util.SafeStringDatasource(attrs.EnableAccountJSON))
+		state.DisableAccountJson = NormalizeJSONStringValue(state.DisableAccountJson, util.SafeStringDatasource(attrs.DisableAccountJSON))
+		state.RemoveAccountJson = NormalizeJSONStringValue(state.RemoveAccountJson, util.SafeStringDatasource(attrs.RemoveAccountJSON))
 
 		// Access management
-		state.AddAccessJson = util.SafeStringDatasource(attrs.AddAccessJSON)
-		state.RemoveAccessJson = util.SafeStringDatasource(attrs.RemoveAccessJSON)
-		state.AddAccessToEntitlementJson = util.SafeStringDatasource(attrs.AddAccessToEntitlementJSON)
-		state.RemoveAccessFromEntitlementJson = util.SafeStringDatasource(attrs.RemoveAccessFromEntitlementJSON)
+		state.AddAccessJson = NormalizeJSONStringValue(state.AddAccessJson, util.SafeStringDatasource(attrs.AddAccessJSON))
+		state.RemoveAccessJson = NormalizeJSONStringValue(state.RemoveAccessJson, util.SafeStringDatasource(attrs.RemoveAccessJSON))
+		state.AddAccessToEntitlementJson = NormalizeJSONStringValue(state.AddAccessToEntitlementJson, util.SafeStringDatasource(attrs.AddAccessToEntitlementJSON))
+		state.RemoveAccessFromEntitlementJson = NormalizeJSONStringValue(state.RemoveAccessFromEntitlementJson, util.SafeStringDatasource(attrs.RemoveAccessFromEntitlementJSON))
 
 		// User management
-		state.UpdateUserJson = util.SafeStringDatasource(attrs.UpdateUserJSON)
-		state.ChangePassJson = util.SafeStringDatasource(attrs.ChangePassJSON)
-		state.ModifyUserdataJson = util.SafeStringDatasource(attrs.MODIFYUSERDATAJSON)
+		state.UpdateUserJson = NormalizeJSONStringValue(state.UpdateUserJson, util.SafeStringDatasource(attrs.UpdateUserJSON))
+		state.ChangePassJson = NormalizeJSONStringValue(state.ChangePassJson, util.SafeStringDatasource(attrs.ChangePassJSON))
+		state.ModifyUserdataJson = NormalizeJSONStringValue(state.ModifyUserdataJson, util.SafeStringDatasource(attrs.MODIFYUSERDATAJSON))
 
 		// Group management
-		state.CreateGroupJson = util.SafeStringDatasource(attrs.CreateGroupJSON)
-		state.UpdateGroupJson = util.SafeStringDatasource(attrs.UpdateGroupJSON)
-		state.DeleteGroupJson = util.SafeStringDatasource(attrs.DeleteGroupJSON)
+		state.CreateGroupJson = NormalizeJSONStringValue(state.CreateGroupJson, util.SafeStringDatasource(attrs.CreateGroupJSON))
+		state.UpdateGroupJson = NormalizeJSONStringValue(state.UpdateGroupJson, util.SafeStringDatasource(attrs.UpdateGroupJSON))
+		state.DeleteGroupJson = NormalizeJSONStringValue(state.DeleteGroupJson, util.SafeStringDatasource(attrs.DeleteGroupJSON))
 
 		// Service principal management
-		state.CreateServicePrincipalJson = util.SafeStringDatasource(attrs.CreateServicePrincipalJSON)
-		state.UpdateServicePrincipalJson = util.SafeStringDatasource(attrs.UpdateServicePrincipalJSON)
-		state.RemoveServicePrincipalJson = util.SafeStringDatasource(attrs.RemoveServicePrincipalJSON)
+		state.CreateServicePrincipalJson = NormalizeJSONStringValue(state.CreateServicePrincipalJson, util.SafeStringDatasource(attrs.CreateServicePrincipalJSON))
+		state.UpdateServicePrincipalJson = NormalizeJSONStringValue(state.UpdateServicePrincipalJson, util.SafeStringDatasource(attrs.UpdateServicePrincipalJSON))
+		state.RemoveServicePrincipalJson = NormalizeJSONStringValue(state.RemoveServicePrincipalJson, util.SafeStringDatasource(attrs.RemoveServicePrincipalJSON))
 
 		// Teams and channels
-		state.CreateTeamJson = util.SafeStringDatasource(attrs.CreateTeamJSON)
-		state.CreateChannelJson = util.SafeStringDatasource(attrs.CreateChannelJSON)
+		state.CreateTeamJson = NormalizeJSONStringValue(state.CreateTeamJson, util.SafeStringDatasource(attrs.CreateTeamJSON))
+		state.CreateChannelJson = NormalizeJSONStringValue(state.CreateChannelJson, util.SafeStringDatasource(attrs.CreateChannelJSON))
 
 		// Filtering and configuration
-		state.EntitlementFilterJson = util.SafeStringDatasource(attrs.ENTITLEMENT_FILTER_JSON)
-		state.StatusThresholdConfig = util.SafeStringDatasource(attrs.STATUS_THRESHOLD_CONFIG)
+		state.EntitlementFilterJson = NormalizeJSONStringValue(state.EntitlementFilterJson, util.SafeStringDatasource(attrs.ENTITLEMENT_FILTER_JSON))
+		state.StatusThresholdConfig = NormalizeJSONStringValue(state.StatusThresholdConfig, util.SafeStringDatasource(attrs.STATUS_THRESHOLD_CONFIG))
 		state.AccountsFilter = util.SafeStringDatasource(attrs.ACCOUNTS_FILTER)
-		state.PamConfig = util.SafeStringDatasource(attrs.PAM_CONFIG)
+		state.PamConfig = NormalizeJSONStringValue(state.PamConfig, util.SafeStringDatasource(attrs.PAM_CONFIG))
 		state.EndpointsFilter = util.SafeStringDatasource(attrs.ENDPOINTS_FILTER)
-		state.ConfigJson = util.SafeStringDatasource(attrs.ConfigJSON)
+		state.ConfigJson = NormalizeJSONStringValue(state.ConfigJson, util.SafeStringDatasource(attrs.ConfigJSON))
 		state.EnhancedDirectoryRoles = util.SafeStringDatasource(attrs.ENHANCEDDIRECTORYROLES)
 	}
 }
@@ -1124,7 +1087,7 @@ func (r *EntraIdConnectionResource) Update(ctx context.Context, req resource.Upd
 	}
 
 	// Use the helper method to update the connection
-	updateResp, err := r.UpdateEntraIdConnection(ctx, &plan, &config)
+	updateResp, err := r.UpdateEntraIdConnection(ctx, &plan, &config, &state)
 	if err != nil {
 		opCtx.LogOperationError(ctx, "EntraID connection update failed", "", err)
 		resp.Diagnostics.AddError(

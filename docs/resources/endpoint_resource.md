@@ -121,7 +121,7 @@ resource "saviynt_endpoint_resource" "endpoint" {
 - `allow_remove_all_role_on_request` (Boolean) Specify true to displays the Remove All Roles option in the Request page that can be used to remove all the roles.
 - `block_inflight_request` (String) Specify true to prevent users from raising duplicate requests for the same applications.
 - `change_password_access_query` (String) Specify query to restrict the access for changing the account password of the endpoint.
-- `connection_config` (String) Use this configuration for processing the add access tasks and remove access tasks for AD and LDAP Connectors.
+- `connection_config` (String) Use this configuration for processing the add access tasks and remove access tasks for AD and LDAP Connectors. Accepts any valid JSON string; whitespace-only differences between the configured value and the API-returned value are ignored, so formatting preferences (spaces, indentation) do not cause perpetual plan diffs.
 - `create_ent_task_for_remove_acc` (String) If this is set to true, remove Access tasks will be created for entitlements (account entitlements and their dependent entitlements) when a user requests for removing an account.
 - `custom_property1` (String) Custom Property 1.
 - `custom_property10` (String) Custom Property 10.

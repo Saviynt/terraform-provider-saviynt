@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/hashicorp/terraform-plugin-framework/types"
+	"terraform-provider-Saviynt/util/endpointsutil"
 )
 
 // PreserveOrderIfSemanticallyEqual compares the current state value with the new API value.
@@ -32,6 +33,27 @@ func PreserveOrderIfSemanticallyEqual(currentState types.String, newValue types.
 
 	// Actually different values — return the new one
 	return newValue
+}
+
+// NormalizeJSONStringValue normalises the new API value to compact JSON.
+// If normalization fails (not valid JSON), the raw value is returned unchanged.
+// If the normalised API value is semantically equal to the current state, the
+// current state string is preserved to suppress whitespace-only diffs.
+func NormalizeJSONStringValue(currentState types.String, newValue types.String) types.String {
+	if newValue.IsNull() || newValue.IsUnknown() {
+		return newValue
+	}
+	normalizedNew, err := endpointsutil.NormalizeJSON(newValue.ValueString())
+	if err != nil {
+		return newValue
+	}
+	if !currentState.IsNull() && !currentState.IsUnknown() {
+		normalizedCurrent, err := endpointsutil.NormalizeJSON(currentState.ValueString())
+		if err == nil && normalizedCurrent == normalizedNew {
+			return currentState
+		}
+	}
+	return types.StringValue(normalizedNew)
 }
 
 // sortedCSV splits a comma-separated string, trims whitespace, sorts, and rejoins.

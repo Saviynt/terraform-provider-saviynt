@@ -169,6 +169,40 @@ func StringPointerOrEmpty(tfStr types.String) *string {
 	return &val
 }
 
+// StringPointerForUpdate returns a *string suitable for a create-or-update API payload
+// that uses a presence-based gate on each attribute (i.e. backend treats an absent
+// field as "no change" and an empty string as "clear this attribute").
+//
+// Behavior:
+//   - plan has a concrete value           → send pointer to that value
+//   - plan is null AND prior state was set → send pointer to "" (explicit clear)
+//   - plan is null AND no prior state     → return nil (field omitted — create path)
+//
+// For create, pass a null stateVal (zero-value types.String) so the field is omitted.
+// For update, pass state.<Field> so cleared-from-config attributes are explicitly cleared on the backend.
+func StringPointerForUpdate(planVal, stateVal types.String) *string {
+	if !planVal.IsNull() && !planVal.IsUnknown() {
+		v := planVal.ValueString()
+		return &v
+	}
+	if !stateVal.IsNull() && !stateVal.IsUnknown() && stateVal.ValueString() != "" {
+		empty := ""
+		return &empty
+	}
+	return nil
+}
+
+// SafeStringNullIfEmpty converts a *string returned by the API into a types.String,
+// mapping both nil and the empty string to null. Use this (instead of SafeStringDatasource)
+// for Optional-only (non-Computed) attributes so that an attribute cleared via
+// StringPointerForUpdate does not reappear as a `"" -> null` phantom diff on the next plan.
+func SafeStringNullIfEmpty(s *string) types.String {
+	if s == nil || *s == "" {
+		return types.StringNull()
+	}
+	return types.StringValue(*s)
+}
+
 func ConvertTypesStringToStrings(input []string) []types.String {
 	var result []types.String
 	for _, v := range input {

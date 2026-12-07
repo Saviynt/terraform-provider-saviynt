@@ -82,6 +82,12 @@ type GetSecuritySystems200ResponseSecuritySystemDetailsInner struct {
 	//  You can use this option used to filter out columns in SOD.
 	InherentSODReportFields []string `json:"inherentSODReportFields,omitempty"`
 	Status                  *string  `json:"status,omitempty"`
+	// Action to perform when the task is created. Server mirrors hostname when \"EntitlementsOnly\" is set.
+	CreateTaskAction *string `json:"createTaskAction,omitempty"`
+	// Manage Entity toggle on the security system.
+	ManageEntity *string `json:"manageEntity,omitempty"`
+	// Persistent Data toggle on the security system.
+	PersistentData *string `json:"persistentData,omitempty"`
 }
 
 // NewGetSecuritySystems200ResponseSecuritySystemDetailsInner instantiates a new GetSecuritySystems200ResponseSecuritySystemDetailsInner object
@@ -1221,6 +1227,102 @@ func (o *GetSecuritySystems200ResponseSecuritySystemDetailsInner) SetStatus(v st
 	o.Status = &v
 }
 
+// GetCreateTaskAction returns the CreateTaskAction field value if set, zero value otherwise.
+func (o *GetSecuritySystems200ResponseSecuritySystemDetailsInner) GetCreateTaskAction() string {
+	if o == nil || IsNil(o.CreateTaskAction) {
+		var ret string
+		return ret
+	}
+	return *o.CreateTaskAction
+}
+
+// GetCreateTaskActionOk returns a tuple with the CreateTaskAction field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetSecuritySystems200ResponseSecuritySystemDetailsInner) GetCreateTaskActionOk() (*string, bool) {
+	if o == nil || IsNil(o.CreateTaskAction) {
+		return nil, false
+	}
+	return o.CreateTaskAction, true
+}
+
+// HasCreateTaskAction returns a boolean if a field has been set.
+func (o *GetSecuritySystems200ResponseSecuritySystemDetailsInner) HasCreateTaskAction() bool {
+	if o != nil && !IsNil(o.CreateTaskAction) {
+		return true
+	}
+
+	return false
+}
+
+// SetCreateTaskAction gets a reference to the given string and assigns it to the CreateTaskAction field.
+func (o *GetSecuritySystems200ResponseSecuritySystemDetailsInner) SetCreateTaskAction(v string) {
+	o.CreateTaskAction = &v
+}
+
+// GetManageEntity returns the ManageEntity field value if set, zero value otherwise.
+func (o *GetSecuritySystems200ResponseSecuritySystemDetailsInner) GetManageEntity() string {
+	if o == nil || IsNil(o.ManageEntity) {
+		var ret string
+		return ret
+	}
+	return *o.ManageEntity
+}
+
+// GetManageEntityOk returns a tuple with the ManageEntity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetSecuritySystems200ResponseSecuritySystemDetailsInner) GetManageEntityOk() (*string, bool) {
+	if o == nil || IsNil(o.ManageEntity) {
+		return nil, false
+	}
+	return o.ManageEntity, true
+}
+
+// HasManageEntity returns a boolean if a field has been set.
+func (o *GetSecuritySystems200ResponseSecuritySystemDetailsInner) HasManageEntity() bool {
+	if o != nil && !IsNil(o.ManageEntity) {
+		return true
+	}
+
+	return false
+}
+
+// SetManageEntity gets a reference to the given string and assigns it to the ManageEntity field.
+func (o *GetSecuritySystems200ResponseSecuritySystemDetailsInner) SetManageEntity(v string) {
+	o.ManageEntity = &v
+}
+
+// GetPersistentData returns the PersistentData field value if set, zero value otherwise.
+func (o *GetSecuritySystems200ResponseSecuritySystemDetailsInner) GetPersistentData() string {
+	if o == nil || IsNil(o.PersistentData) {
+		var ret string
+		return ret
+	}
+	return *o.PersistentData
+}
+
+// GetPersistentDataOk returns a tuple with the PersistentData field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetSecuritySystems200ResponseSecuritySystemDetailsInner) GetPersistentDataOk() (*string, bool) {
+	if o == nil || IsNil(o.PersistentData) {
+		return nil, false
+	}
+	return o.PersistentData, true
+}
+
+// HasPersistentData returns a boolean if a field has been set.
+func (o *GetSecuritySystems200ResponseSecuritySystemDetailsInner) HasPersistentData() bool {
+	if o != nil && !IsNil(o.PersistentData) {
+		return true
+	}
+
+	return false
+}
+
+// SetPersistentData gets a reference to the given string and assigns it to the PersistentData field.
+func (o *GetSecuritySystems200ResponseSecuritySystemDetailsInner) SetPersistentData(v string) {
+	o.PersistentData = &v
+}
+
 func (o GetSecuritySystems200ResponseSecuritySystemDetailsInner) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -1335,6 +1437,15 @@ func (o GetSecuritySystems200ResponseSecuritySystemDetailsInner) ToMap() (map[st
 	}
 	if !IsNil(o.Status) {
 		toSerialize["status"] = o.Status
+	}
+	if !IsNil(o.CreateTaskAction) {
+		toSerialize["createTaskAction"] = o.CreateTaskAction
+	}
+	if !IsNil(o.ManageEntity) {
+		toSerialize["manageEntity"] = o.ManageEntity
+	}
+	if !IsNil(o.PersistentData) {
+		toSerialize["persistentData"] = o.PersistentData
 	}
 	return toSerialize, nil
 }

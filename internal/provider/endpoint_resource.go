@@ -1104,14 +1104,11 @@ func (r *EndpointResource) SetEndpointFields(target *EndpointResourceModel, read
 		target.AllowRemoveAllRoleOnRequest = types.BoolNull()
 	}
 
-	// Handle ConnectionConfig with JSON normalization
+	// Handle ConnectionConfig - NormalizeJSONStringValue suppresses whitespace-only
+	// drift: if the API value and current state are semantically equal JSON,
+	// the state value is preserved so user formatting never causes plan diffs (TER-305).
 	if endpoint.ConnectionconfigAsJson != nil {
-		normalized, err := endpointsutil.NormalizeJSON(*endpoint.ConnectionconfigAsJson)
-		if err != nil {
-			target.ConnectionConfig = types.StringNull()
-		} else {
-			target.ConnectionConfig = types.StringValue(normalized)
-		}
+		target.ConnectionConfig = NormalizeJSONStringValue(target.ConnectionConfig, types.StringValue(*endpoint.ConnectionconfigAsJson))
 	} else {
 		target.ConnectionConfig = types.StringNull()
 	}
