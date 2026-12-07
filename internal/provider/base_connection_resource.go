@@ -36,17 +36,14 @@ func BaseConnectorResourceSchema() map[string]schema.Attribute {
 		},
 		"description": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Description for the connection. Example: \"ORG_AD\"",
 		},
 		"defaultsavroles": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Default SAV roles for managing the connection. Example: \"ROLE_ORG\"",
 		},
 		"email_template": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Email template for notifications. Example: \"New Account Task Creation\"",
 		},
 		"vault_connection": schema.StringAttribute{

@@ -117,37 +117,30 @@ func WorkdayConnectorResourceSchema() map[string]schema.Attribute {
 		},
 		"users_last_import_time": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Property for USERS_LAST_IMPORT_TIME.",
 		},
 		"accounts_last_import_time": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Property for ACCOUNTS_LAST_IMPORT_TIME.",
 		},
 		"access_last_import_time": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Property for ACCESS_LAST_IMPORT_TIME.",
 		},
 		"base_url": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Base URL of the Workday tenant instance.",
 		},
 		"api_version": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Version of the SOAP API used for the connection.",
 		},
 		"tenant_name": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "The name of your tenant.",
 		},
 		"report_owner": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Account name of the report owner used to build default RaaS URLs.",
 		},
 		"use_oauth": schema.StringAttribute{
@@ -156,34 +149,28 @@ func WorkdayConnectorResourceSchema() map[string]schema.Attribute {
 		},
 		"include_reference_descriptors": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Include descriptor attribute in response if set to TRUE.",
 		},
 		"use_enhanced_orgrole": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Set TRUE to utilize enhanced Organizational Role setup.",
 		},
 		"use_x509auth_for_soap": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Set TRUE to use certificate-based authentication for SOAP.",
 		},
 		"x509_key": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Sensitive:   true,
 			Description: "Private key for x509-based SOAP authentication.",
 		},
 		"x509_cert": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Sensitive:   true,
 			Description: "Certificate for x509-based SOAP authentication.",
 		},
 		"username": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Username for SOAP authentication.",
 		},
 		"password": schema.StringAttribute{
@@ -204,7 +191,6 @@ func WorkdayConnectorResourceSchema() map[string]schema.Attribute {
 		},
 		"client_id": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "OAuth client ID.",
 		},
 		"client_secret": schema.StringAttribute{
@@ -241,102 +227,82 @@ func WorkdayConnectorResourceSchema() map[string]schema.Attribute {
 		},
 		"page_size": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Number of objects to return per page during import.",
 		},
 		"user_import_payload": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Request payload for importing users.",
 		},
 		"user_import_mapping": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Mapping configuration for user import.",
 		},
 		"account_import_payload": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Request payload for importing accounts.",
 		},
 		"account_import_mapping": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Mapping configuration for account import.",
 		},
 		"access_import_list": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Comma-separated list of access types to import.",
 		},
 		"raas_mapping_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Overrides default report mapping for RaaS.",
 		},
 		"access_import_mapping": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Additional access attribute mapping for Workday access objects.",
 		},
 		"orgrole_import_payload": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Custom SOAP body for organization role import.",
 		},
 		"status_key_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Mapping of user status.",
 		},
 		"userattributejson": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Specifies which job-related attributes are stored as user attributes.",
 		},
 		"custom_config": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Custom configuration for Workday connector.",
 		},
 		"pam_config": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Privileged Access Management configuration.",
 		},
 		"modify_user_data_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Payload for modifying user data.",
 		},
 		"status_threshold_config": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Config for reading and importing status of account and entitlement.",
 		},
 		"create_account_payload": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Payload for creating an account.",
 		},
 		"update_account_payload": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Payload for updating an account.",
 		},
 		"update_user_payload": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Payload for updating a user.",
 		},
 		"assign_orgrole_payload": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Payload for assigning org role.",
 		},
 		"remove_orgrole_payload": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Payload for removing org role.",
 		},
 	}
@@ -446,7 +412,7 @@ func (r *WorkdayConnectionResource) CreateWorkdayConnection(ctx context.Context,
 	// Build Workday connection create request
 	tflog.Debug(ctx, "Building Workday connection create request")
 
-	workdayConn := r.BuildWorkdayConnector(plan, config)
+	workdayConn := r.BuildWorkdayConnector(plan, config, nil)
 	createReq := openapi.CreateOrUpdateRequest{
 		WorkdayConnector: &workdayConn,
 	}
@@ -493,7 +459,10 @@ func (r *WorkdayConnectionResource) CreateWorkdayConnection(ctx context.Context,
 	return apiResp, nil
 }
 
-func (r *WorkdayConnectionResource) BuildWorkdayConnector(plan *WorkdayConnectorResourceModel, config *WorkdayConnectorResourceModel) openapi.WorkdayConnector {
+func (r *WorkdayConnectionResource) BuildWorkdayConnector(plan *WorkdayConnectorResourceModel, config *WorkdayConnectorResourceModel, state *WorkdayConnectorResourceModel) openapi.WorkdayConnector {
+	if state == nil {
+		state = &WorkdayConnectorResourceModel{}
+	}
 	var password string
 	if !config.Password.IsNull() && !config.Password.IsUnknown() {
 		password = config.Password.ValueString()
@@ -521,50 +490,50 @@ func (r *WorkdayConnectionResource) BuildWorkdayConnector(plan *WorkdayConnector
 			Connectiontype: "Workday",
 			ConnectionName: plan.ConnectionName.ValueString(),
 			//optional fields
-			ConnectionDescription: util.StringPointerOrEmpty(plan.Description),
-			DefaultSavRole:        util.StringPointerOrEmpty(plan.DefaultSavRoles),
-			EmailTemplate:         util.StringPointerOrEmpty(plan.EmailTemplate),
+			ConnectionDescription: util.StringPointerForUpdate(plan.Description, state.Description),
+			DefaultSavRole:        util.StringPointerForUpdate(plan.DefaultSavRoles, state.DefaultSavRoles),
+			EmailTemplate:         util.StringPointerForUpdate(plan.EmailTemplate, state.EmailTemplate),
 		},
 		//required fields
 		USE_OAUTH: plan.UseOAuth.ValueString(),
 		//optional fields
-		USERS_LAST_IMPORT_TIME:        util.StringPointerOrEmpty(plan.UsersLastImportTime),
-		ACCOUNTS_LAST_IMPORT_TIME:     util.StringPointerOrEmpty(plan.AccountsLastImportTime),
-		ACCESS_LAST_IMPORT_TIME:       util.StringPointerOrEmpty(plan.AccessLastImportTime),
-		BASE_URL:                      util.StringPointerOrEmpty(plan.BaseURL),
-		API_VERSION:                   util.StringPointerOrEmpty(plan.APIVersion),
-		TENANT_NAME:                   util.StringPointerOrEmpty(plan.TenantName),
-		REPORT_OWNER:                  util.StringPointerOrEmpty(plan.ReportOwner),
-		INCLUDE_REFERENCE_DESCRIPTORS: util.StringPointerOrEmpty(plan.IncludeReferenceDesc),
-		USE_ENHANCED_ORGROLE:          util.StringPointerOrEmpty(plan.UseEnhancedOrgRole),
-		USEX509AUTHFORSOAP:            util.StringPointerOrEmpty(plan.UseX509AuthForSOAP),
-		X509KEY:                       util.StringPointerOrEmpty(plan.X509Key),
-		X509CERT:                      util.StringPointerOrEmpty(plan.X509Cert),
-		USERNAME:                      util.StringPointerOrEmpty(plan.Username),
+		USERS_LAST_IMPORT_TIME:        util.StringPointerForUpdate(plan.UsersLastImportTime, state.UsersLastImportTime),
+		ACCOUNTS_LAST_IMPORT_TIME:     util.StringPointerForUpdate(plan.AccountsLastImportTime, state.AccountsLastImportTime),
+		ACCESS_LAST_IMPORT_TIME:       util.StringPointerForUpdate(plan.AccessLastImportTime, state.AccessLastImportTime),
+		BASE_URL:                      util.StringPointerForUpdate(plan.BaseURL, state.BaseURL),
+		API_VERSION:                   util.StringPointerForUpdate(plan.APIVersion, state.APIVersion),
+		TENANT_NAME:                   util.StringPointerForUpdate(plan.TenantName, state.TenantName),
+		REPORT_OWNER:                  util.StringPointerForUpdate(plan.ReportOwner, state.ReportOwner),
+		INCLUDE_REFERENCE_DESCRIPTORS: util.StringPointerForUpdate(plan.IncludeReferenceDesc, state.IncludeReferenceDesc),
+		USE_ENHANCED_ORGROLE:          util.StringPointerForUpdate(plan.UseEnhancedOrgRole, state.UseEnhancedOrgRole),
+		USEX509AUTHFORSOAP:            util.StringPointerForUpdate(plan.UseX509AuthForSOAP, state.UseX509AuthForSOAP),
+		X509KEY:                       util.StringPointerForUpdate(plan.X509Key, state.X509Key),
+		X509CERT:                      util.StringPointerForUpdate(plan.X509Cert, state.X509Cert),
+		USERNAME:                      util.StringPointerForUpdate(plan.Username, state.Username),
 		PASSWORD:                      util.StringPointerOrEmpty(types.StringValue(password)),
-		CLIENT_ID:                     util.StringPointerOrEmpty(plan.ClientID),
+		CLIENT_ID:                     util.StringPointerForUpdate(plan.ClientID, state.ClientID),
 		CLIENT_SECRET:                 util.StringPointerOrEmpty(types.StringValue(clientSecret)),
 		REFRESH_TOKEN:                 util.StringPointerOrEmpty(types.StringValue(refreshToken)),
-		PAGE_SIZE:                     util.StringPointerOrEmpty(plan.PageSize),
-		USER_IMPORT_PAYLOAD:           util.StringPointerOrEmpty(plan.UserImportPayload),
-		USER_IMPORT_MAPPING:           util.StringPointerOrEmpty(plan.UserImportMapping),
-		ACCOUNT_IMPORT_PAYLOAD:        util.StringPointerOrEmpty(plan.AccountImportPayload),
-		ACCOUNT_IMPORT_MAPPING:        util.StringPointerOrEmpty(plan.AccountImportMapping),
-		ACCESS_IMPORT_LIST:            util.StringPointerOrEmpty(plan.AccessImportList),
-		RAAS_MAPPING_JSON:             util.StringPointerOrEmpty(plan.RAASMappingJSON),
-		ACCESS_IMPORT_MAPPING:         util.StringPointerOrEmpty(plan.AccessImportMapping),
-		ORGROLE_IMPORT_PAYLOAD:        util.StringPointerOrEmpty(plan.OrgRoleImportPayload),
-		STATUS_KEY_JSON:               util.StringPointerOrEmpty(plan.StatusKeyJSON),
-		USERATTRIBUTEJSON:             util.StringPointerOrEmpty(plan.UserAttributeJSON),
-		CUSTOM_CONFIG:                 util.StringPointerOrEmpty(plan.CustomConfig),
-		PAM_CONFIG:                    util.StringPointerOrEmpty(plan.PAMConfig),
-		MODIFYUSERDATAJSON:            util.StringPointerOrEmpty(plan.ModifyUserDataJSON),
-		STATUS_THRESHOLD_CONFIG:       util.StringPointerOrEmpty(plan.StatusThresholdConfig),
-		CREATE_ACCOUNT_PAYLOAD:        util.StringPointerOrEmpty(plan.CreateAccountPayload),
-		UPDATE_ACCOUNT_PAYLOAD:        util.StringPointerOrEmpty(plan.UpdateAccountPayload),
-		UPDATE_USER_PAYLOAD:           util.StringPointerOrEmpty(plan.UpdateUserPayload),
-		ASSIGN_ORGROLE_PAYLOAD:        util.StringPointerOrEmpty(plan.AssignOrgRolePayload),
-		REMOVE_ORGROLE_PAYLOAD:        util.StringPointerOrEmpty(plan.RemoveOrgRolePayload),
+		PAGE_SIZE:                     util.StringPointerForUpdate(plan.PageSize, state.PageSize),
+		USER_IMPORT_PAYLOAD:           util.StringPointerForUpdate(plan.UserImportPayload, state.UserImportPayload),
+		USER_IMPORT_MAPPING:           util.StringPointerForUpdate(plan.UserImportMapping, state.UserImportMapping),
+		ACCOUNT_IMPORT_PAYLOAD:        util.StringPointerForUpdate(plan.AccountImportPayload, state.AccountImportPayload),
+		ACCOUNT_IMPORT_MAPPING:        util.StringPointerForUpdate(plan.AccountImportMapping, state.AccountImportMapping),
+		ACCESS_IMPORT_LIST:            util.StringPointerForUpdate(plan.AccessImportList, state.AccessImportList),
+		RAAS_MAPPING_JSON:             util.StringPointerForUpdate(plan.RAASMappingJSON, state.RAASMappingJSON),
+		ACCESS_IMPORT_MAPPING:         util.StringPointerForUpdate(plan.AccessImportMapping, state.AccessImportMapping),
+		ORGROLE_IMPORT_PAYLOAD:        util.StringPointerForUpdate(plan.OrgRoleImportPayload, state.OrgRoleImportPayload),
+		STATUS_KEY_JSON:               util.StringPointerForUpdate(plan.StatusKeyJSON, state.StatusKeyJSON),
+		USERATTRIBUTEJSON:             util.StringPointerForUpdate(plan.UserAttributeJSON, state.UserAttributeJSON),
+		CUSTOM_CONFIG:                 util.StringPointerForUpdate(plan.CustomConfig, state.CustomConfig),
+		PAM_CONFIG:                    util.StringPointerForUpdate(plan.PAMConfig, state.PAMConfig),
+		MODIFYUSERDATAJSON:            util.StringPointerForUpdate(plan.ModifyUserDataJSON, state.ModifyUserDataJSON),
+		STATUS_THRESHOLD_CONFIG:       util.StringPointerForUpdate(plan.StatusThresholdConfig, state.StatusThresholdConfig),
+		CREATE_ACCOUNT_PAYLOAD:        util.StringPointerForUpdate(plan.CreateAccountPayload, state.CreateAccountPayload),
+		UPDATE_ACCOUNT_PAYLOAD:        util.StringPointerForUpdate(plan.UpdateAccountPayload, state.UpdateAccountPayload),
+		UPDATE_USER_PAYLOAD:           util.StringPointerForUpdate(plan.UpdateUserPayload, state.UpdateUserPayload),
+		ASSIGN_ORGROLE_PAYLOAD:        util.StringPointerForUpdate(plan.AssignOrgRolePayload, state.AssignOrgRolePayload),
+		REMOVE_ORGROLE_PAYLOAD:        util.StringPointerForUpdate(plan.RemoveOrgRolePayload, state.RemoveOrgRolePayload),
 	}
 
 	if plan.VaultConnection.ValueString() != "" {
@@ -617,9 +586,6 @@ func (r *WorkdayConnectionResource) UpdateModelFromCreateResponse(plan *WorkdayC
 	plan.UpdateUserPayload = util.SafeStringDatasource(plan.UpdateUserPayload.ValueStringPointer())
 	plan.AssignOrgRolePayload = util.SafeStringDatasource(plan.AssignOrgRolePayload.ValueStringPointer())
 	plan.RemoveOrgRolePayload = util.SafeStringDatasource(plan.RemoveOrgRolePayload.ValueStringPointer())
-	if plan.UseEnhancedOrgRole.IsNull() || plan.UseEnhancedOrgRole.ValueString() == "" {
-		plan.UseEnhancedOrgRole = types.StringValue("TRUE")
-	}
 
 	plan.Msg = types.StringValue(util.SafeDeref(apiResp.Msg))
 	plan.ErrorCode = types.StringValue(util.SafeDeref(apiResp.ErrorCode))
@@ -684,45 +650,45 @@ func (r *WorkdayConnectionResource) UpdateModelFromReadResponse(state *WorkdayCo
 	state.ConnectionKey = types.Int64Value(int64(*apiResp.WorkdayConnectionResponse.Connectionkey))
 	state.ID = types.StringValue(fmt.Sprintf("%d", *apiResp.WorkdayConnectionResponse.Connectionkey))
 
-	state.ConnectionName = util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Connectionname)
-	state.Description = util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Description)
-	state.DefaultSavRoles = PreserveOrderIfSemanticallyEqual(state.DefaultSavRoles, util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Defaultsavroles))
-	state.EmailTemplate = util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Emailtemplate)
-	state.UseOAuth = util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Connectionattributes.USE_OAUTH)
-	state.UserImportMapping = util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Connectionattributes.USER_IMPORT_MAPPING)
-	state.AccountsLastImportTime = util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Connectionattributes.ACCOUNTS_LAST_IMPORT_TIME)
-	state.StatusKeyJSON = util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Connectionattributes.STATUS_KEY_JSON)
-	state.RAASMappingJSON = util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Connectionattributes.RAAS_MAPPING_JSON)
-	state.AccountImportPayload = util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Connectionattributes.ACCOUNT_IMPORT_PAYLOAD)
-	state.UpdateAccountPayload = util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Connectionattributes.UPDATE_ACCOUNT_PAYLOAD)
-	state.ClientID = util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Connectionattributes.CLIENT_ID)
-	state.StatusThresholdConfig = util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Connectionattributes.STATUS_THRESHOLD_CONFIG)
-	state.Username = util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Connectionattributes.USERNAME)
-	state.AccessImportList = util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Connectionattributes.ACCESS_IMPORT_LIST)
-	state.AccountImportMapping = util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Connectionattributes.ACCOUNT_IMPORT_MAPPING)
-	state.OrgRoleImportPayload = util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Connectionattributes.ORGROLE_IMPORT_PAYLOAD)
-	state.AssignOrgRolePayload = util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Connectionattributes.ASSIGN_ORGROLE_PAYLOAD)
-	state.AccessImportMapping = util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Connectionattributes.ACCESS_IMPORT_MAPPING)
-	state.APIVersion = util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Connectionattributes.API_VERSION)
-	state.RemoveOrgRolePayload = util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Connectionattributes.REMOVE_ORGROLE_PAYLOAD)
-	state.IncludeReferenceDesc = util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Connectionattributes.INCLUDE_REFERENCE_DESCRIPTORS)
-	state.ModifyUserDataJSON = util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Connectionattributes.MODIFYUSERDATAJSON)
-	state.UseX509AuthForSOAP = util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Connectionattributes.USEX509AUTHFORSOAP)
-	state.ReportOwner = util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Connectionattributes.REPORT_OWNER)
-	state.X509Key = util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Connectionattributes.X509KEY)
-	state.CustomConfig = util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Connectionattributes.CUSTOM_CONFIG)
-	state.UserAttributeJSON = util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Connectionattributes.USERATTRIBUTEJSON)
-	state.X509Cert = util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Connectionattributes.X509CERT)
-	state.UserImportPayload = util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Connectionattributes.USER_IMPORT_PAYLOAD)
-	state.PAMConfig = util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Connectionattributes.PAM_CONFIG)
-	state.AccessLastImportTime = util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Connectionattributes.ACCESS_LAST_IMPORT_TIME)
-	state.UsersLastImportTime = util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Connectionattributes.USERS_LAST_IMPORT_TIME)
-	state.UpdateUserPayload = util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Connectionattributes.UPDATE_USER_PAYLOAD)
-	state.PageSize = util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Connectionattributes.PAGE_SIZE)
-	state.TenantName = util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Connectionattributes.TENANT_NAME)
-	state.UseEnhancedOrgRole = util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Connectionattributes.USE_ENHANCED_ORGROLE)
-	state.CreateAccountPayload = util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Connectionattributes.CREATE_ACCOUNT_PAYLOAD)
-	state.BaseURL = util.SafeStringDatasource(apiResp.WorkdayConnectionResponse.Connectionattributes.BASE_URL)
+	state.ConnectionName = util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Connectionname)
+	state.Description = util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Description)
+	state.DefaultSavRoles = PreserveOrderIfSemanticallyEqual(state.DefaultSavRoles, util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Defaultsavroles))
+	state.EmailTemplate = util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Emailtemplate)
+	state.UseOAuth = util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Connectionattributes.USE_OAUTH)
+	state.UserImportMapping = util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Connectionattributes.USER_IMPORT_MAPPING)
+	state.AccountsLastImportTime = util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Connectionattributes.ACCOUNTS_LAST_IMPORT_TIME)
+	state.StatusKeyJSON = NormalizeJSONStringValue(state.StatusKeyJSON, util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Connectionattributes.STATUS_KEY_JSON))
+	state.RAASMappingJSON = NormalizeJSONStringValue(state.RAASMappingJSON, util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Connectionattributes.RAAS_MAPPING_JSON))
+	state.AccountImportPayload = util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Connectionattributes.ACCOUNT_IMPORT_PAYLOAD)
+	state.UpdateAccountPayload = util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Connectionattributes.UPDATE_ACCOUNT_PAYLOAD)
+	state.ClientID = util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Connectionattributes.CLIENT_ID)
+	state.StatusThresholdConfig = NormalizeJSONStringValue(state.StatusThresholdConfig, util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Connectionattributes.STATUS_THRESHOLD_CONFIG))
+	state.Username = util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Connectionattributes.USERNAME)
+	state.AccessImportList = util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Connectionattributes.ACCESS_IMPORT_LIST)
+	state.AccountImportMapping = util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Connectionattributes.ACCOUNT_IMPORT_MAPPING)
+	state.OrgRoleImportPayload = util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Connectionattributes.ORGROLE_IMPORT_PAYLOAD)
+	state.AssignOrgRolePayload = util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Connectionattributes.ASSIGN_ORGROLE_PAYLOAD)
+	state.AccessImportMapping = NormalizeJSONStringValue(state.AccessImportMapping, util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Connectionattributes.ACCESS_IMPORT_MAPPING))
+	state.APIVersion = util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Connectionattributes.API_VERSION)
+	state.RemoveOrgRolePayload = util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Connectionattributes.REMOVE_ORGROLE_PAYLOAD)
+	state.IncludeReferenceDesc = util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Connectionattributes.INCLUDE_REFERENCE_DESCRIPTORS)
+	state.ModifyUserDataJSON = NormalizeJSONStringValue(state.ModifyUserDataJSON, util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Connectionattributes.MODIFYUSERDATAJSON))
+	state.UseX509AuthForSOAP = util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Connectionattributes.USEX509AUTHFORSOAP)
+	state.ReportOwner = util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Connectionattributes.REPORT_OWNER)
+	state.X509Key = util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Connectionattributes.X509KEY)
+	state.CustomConfig = NormalizeJSONStringValue(state.CustomConfig, util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Connectionattributes.CUSTOM_CONFIG))
+	state.UserAttributeJSON = NormalizeJSONStringValue(state.UserAttributeJSON, util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Connectionattributes.USERATTRIBUTEJSON))
+	state.X509Cert = util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Connectionattributes.X509CERT)
+	state.UserImportPayload = util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Connectionattributes.USER_IMPORT_PAYLOAD)
+	state.PAMConfig = NormalizeJSONStringValue(state.PAMConfig, util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Connectionattributes.PAM_CONFIG))
+	state.AccessLastImportTime = util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Connectionattributes.ACCESS_LAST_IMPORT_TIME)
+	state.UsersLastImportTime = util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Connectionattributes.USERS_LAST_IMPORT_TIME)
+	state.UpdateUserPayload = util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Connectionattributes.UPDATE_USER_PAYLOAD)
+	state.PageSize = util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Connectionattributes.PAGE_SIZE)
+	state.TenantName = util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Connectionattributes.TENANT_NAME)
+	state.UseEnhancedOrgRole = util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Connectionattributes.USE_ENHANCED_ORGROLE)
+	state.CreateAccountPayload = util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Connectionattributes.CREATE_ACCOUNT_PAYLOAD)
+	state.BaseURL = util.SafeStringNullIfEmpty(apiResp.WorkdayConnectionResponse.Connectionattributes.BASE_URL)
 }
 
 func (r *WorkdayConnectionResource) ValidateWorkdayConnectionResponse(apiResp *openapi.GetConnectionDetailsResponse) error {
@@ -732,7 +698,7 @@ func (r *WorkdayConnectionResource) ValidateWorkdayConnectionResponse(apiResp *o
 	return nil
 }
 
-func (r *WorkdayConnectionResource) UpdateWorkdayConnection(ctx context.Context, plan *WorkdayConnectorResourceModel, config *WorkdayConnectorResourceModel) (*openapi.CreateOrUpdateResponse, error) {
+func (r *WorkdayConnectionResource) UpdateWorkdayConnection(ctx context.Context, plan *WorkdayConnectorResourceModel, config *WorkdayConnectorResourceModel, state *WorkdayConnectorResourceModel) (*openapi.CreateOrUpdateResponse, error) {
 	connectionName := plan.ConnectionName.ValueString()
 	opCtx := errorsutil.CreateOperationContext(errorsutil.ConnectorTypeWorkday, "update", connectionName)
 
@@ -744,7 +710,7 @@ func (r *WorkdayConnectionResource) UpdateWorkdayConnection(ctx context.Context,
 	// Build Workday connection update request
 	tflog.Debug(logCtx, "Building Workday connection update request")
 
-	workdayConn := r.BuildWorkdayConnector(plan, config)
+	workdayConn := r.BuildWorkdayConnector(plan, config, state)
 
 	updateReq := openapi.CreateOrUpdateRequest{
 		WorkdayConnector: &workdayConn,
@@ -994,7 +960,7 @@ func (r *WorkdayConnectionResource) Update(ctx context.Context, req resource.Upd
 	ctx = opCtx.AddContextToLogger(ctx)
 
 	// Use interface pattern instead of direct API client creation
-	updateResp, err := r.UpdateWorkdayConnection(ctx, &plan, &config)
+	updateResp, err := r.UpdateWorkdayConnection(ctx, &plan, &config, &state)
 	if err != nil {
 		opCtx.LogOperationError(ctx, "Workday connection update failed", "", err)
 		resp.Diagnostics.AddError(
