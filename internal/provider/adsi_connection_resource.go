@@ -148,182 +148,146 @@ func ADSIConnectorResourceSchema() map[string]schema.Attribute {
 		},
 		"provisioning_url": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "ADSI remote agent Provisioning URL",
 		},
 		"default_user_role": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Default SAV Role to be assigned to all the new users that gets imported via User Import",
 		},
 		"updateuserjson": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Specify the attribute Value which will be used to Update existing User",
 		},
 		"endpoints_filter": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Provide the configuration to create Child Endpoints and import associated accounts and entitlements",
 		},
 		"searchfilter": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Account Search Filter to specify the starting point of the directory from where the accounts needs to be imported. You can have multiple BaseDNs here separated by ###.",
 		},
 		"objectfilter": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Object Filter is used to filter the objects that will be returned.This filter will be same for all domains.",
 		},
 		"account_attribute": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Map EIC and AD attributes for account import (AD attributes must be in lower case)",
 		},
 		"status_threshold_config": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Account status and threshold related config",
 		},
 		"entitlement_attribute": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Account attribute that contains group membership",
 		},
 		"user_attribute": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Map EIC and AD attributes for user import (AD attributes must be in lower case)",
 		},
 		"group_search_base_dn": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Group Search Filter to specify the starting point of the directory from where the groups needs to be imported. You can have multiple BaseDNs here separated by ###.",
 		},
 		"checkforunique": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Evaluate the uniqueness of an attribute",
 		},
 		"statuskeyjson": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON configuration to specify Users status",
 		},
 		"group_import_mapping": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Map AD group attribute to EIC entitlement attribute for import",
 		},
 		"import_nested_membership": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Specify if you want the connector to import all indirect or nested membership of an account or a group during access import",
 		},
 		"page_size": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Page size defines the number of objects to be returned from each AD operation.",
 		},
 		"accountnamerule": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Rule to generate account name.",
 		},
 		"createaccountjson": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Specify the attributes values which will be used to Create the New Account.",
 		},
 		"updateaccountjson": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Specify the attributes values which will be used to Update existing Account.",
 		},
 		"enableaccountjson": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Specify the actions and attribute updates to be performed for enabling an account.",
 		},
 		"disableaccountjson": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Specify the actions and attributes updates to be performed for disabling an account.",
 		},
 		"removeaccountjson": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Specify the actions to be performed for deleting an account.",
 		},
 		"addaccessjson": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Configuration to ADD Access (cross domain/forest group membership) to an account.",
 		},
 		"removeaccessjson": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Configuration to REMOVE Access (cross domain/forest group membership) to an account.",
 		},
 		"resetandchangepasswrdjson": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Configuration to Reset and Change Password.",
 		},
 		"creategroupjson": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Configuration to Create a Group",
 		},
 		"updategroupjson": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Configuration to Update a Group",
 		},
 		"removegroupjson": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Configuration to Delete a Group",
 		},
 		"addaccessentitlementjson": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Configuration to Add nested group hierarchy",
 		},
 		"customconfigjson": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Custom configuration JSON",
 		},
 		"removeaccessentitlementjson": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Configuration to Remove nested group hierarchy",
 		},
 		"createserviceaccountjson": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Specify the Field Value which will be used to Create the New Service Account.",
 		},
 		"updateserviceaccountjson": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Specify the Field Value which will be used to update the existing Service Account.",
 		},
 		"removeserviceaccountjson": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Specify the actions to be performed while deleting a service account.",
 		},
 		"pam_config": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to specify Bootstrap Config.",
 		},
 		"modifyuserdatajson": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Specify this parameter to transform the data during user import.",
 		},
 	}
@@ -435,7 +399,7 @@ func (r *AdsiConnectionResource) CreateADSIConnection(ctx context.Context, plan 
 	// 	return nil, fmt.Errorf("either password or password_wo must be set")
 	// }
 
-	adsiConn := r.BuildADSIConnector(plan, config)
+	adsiConn := r.BuildADSIConnector(plan, config, nil)
 	createReq := openapi.CreateOrUpdateRequest{
 		ADSIConnector: &adsiConn,
 	}
@@ -482,9 +446,16 @@ func (r *AdsiConnectionResource) CreateADSIConnection(ctx context.Context, plan 
 	return apiResp, nil
 }
 
-func (r *AdsiConnectionResource) BuildADSIConnector(plan *ADSIConnectorResourceModel, config *ADSIConnectorResourceModel) openapi.ADSIConnector {
-	if plan.EntitlementAttribute.IsNull() || plan.EntitlementAttribute.IsUnknown() {
-		plan.EntitlementAttribute = types.StringValue("memberOf")
+func (r *AdsiConnectionResource) BuildADSIConnector(plan *ADSIConnectorResourceModel, config *ADSIConnectorResourceModel, state *ADSIConnectorResourceModel) openapi.ADSIConnector {
+	if state == nil {
+		state = &ADSIConnectorResourceModel{}
+	}
+
+	// Use a local variable for entitlement_attribute to avoid modifying the plan
+	// The API requires a default value, but we don't want to store it in state if user didn't set it
+	entitlementAttr := plan.EntitlementAttribute
+	if entitlementAttr.IsNull() || entitlementAttr.IsUnknown() {
+		entitlementAttr = types.StringValue("memberOf")
 	}
 
 	var password string
@@ -498,51 +469,51 @@ func (r *AdsiConnectionResource) BuildADSIConnector(plan *ADSIConnectorResourceM
 		BaseConnector: openapi.BaseConnector{
 			Connectiontype:        "ADSI",
 			ConnectionName:        plan.ConnectionName.ValueString(),
-			ConnectionDescription: util.StringPointerOrEmpty(plan.Description),
-			DefaultSavRole:        util.StringPointerOrEmpty(plan.DefaultSavRoles),
-			EmailTemplate:         util.StringPointerOrEmpty(plan.EmailTemplate),
+			ConnectionDescription: util.StringPointerForUpdate(plan.Description, state.Description),
+			DefaultSavRole:        util.StringPointerForUpdate(plan.DefaultSavRoles, state.DefaultSavRoles),
+			EmailTemplate:         util.StringPointerForUpdate(plan.EmailTemplate, state.EmailTemplate),
 		},
 		URL:                         plan.URL.ValueString(),
 		USERNAME:                    plan.Username.ValueString(),
 		PASSWORD:                    password,
 		CONNECTION_URL:              plan.ConnectionUrl.ValueString(),
 		FORESTLIST:                  plan.ForestList.ValueString(),
-		PROVISIONING_URL:            util.StringPointerOrEmpty(plan.ProvisioningUrl),
-		DEFAULT_USER_ROLE:           util.StringPointerOrEmpty(plan.DefaultUserRole),
-		UPDATEUSERJSON:              util.StringPointerOrEmpty(plan.UpdateUserJson),
-		ENDPOINTS_FILTER:            util.StringPointerOrEmpty(plan.EndpointsFilter),
-		SEARCHFILTER:                util.StringPointerOrEmpty(plan.SearchFilter),
-		OBJECTFILTER:                util.StringPointerOrEmpty(plan.ObjectFilter),
-		ACCOUNT_ATTRIBUTE:           util.StringPointerOrEmpty(plan.AccountAttribute),
-		STATUS_THRESHOLD_CONFIG:     util.StringPointerOrEmpty(plan.StatusThresholdConfig),
-		ENTITLEMENT_ATTRIBUTE:       util.StringPointerOrEmpty(plan.EntitlementAttribute),
-		USER_ATTRIBUTE:              util.StringPointerOrEmpty(plan.UserAttribute),
-		GroupSearchBaseDN:           util.StringPointerOrEmpty(plan.GroupSearchBaseDN),
-		CHECKFORUNIQUE:              util.StringPointerOrEmpty(plan.CheckForUnique),
-		STATUSKEYJSON:               util.StringPointerOrEmpty(plan.StatusKeyJson),
-		GroupImportMapping:          util.StringPointerOrEmpty(plan.GroupImportMapping),
-		ImportNestedMembership:      util.StringPointerOrEmpty(plan.ImportNestedMembership),
-		PAGE_SIZE:                   util.StringPointerOrEmpty(plan.PageSize),
-		ACCOUNTNAMERULE:             util.StringPointerOrEmpty(plan.AccountNameRule),
-		CREATEACCOUNTJSON:           util.StringPointerOrEmpty(plan.CreateAccountJson),
-		UPDATEACCOUNTJSON:           util.StringPointerOrEmpty(plan.UpdateAccountJson),
-		ENABLEACCOUNTJSON:           util.StringPointerOrEmpty(plan.EnableAccountJson),
-		DISABLEACCOUNTJSON:          util.StringPointerOrEmpty(plan.DisableAccountJson),
-		REMOVEACCOUNTJSON:           util.StringPointerOrEmpty(plan.RemoveAccountJson),
-		ADDACCESSJSON:               util.StringPointerOrEmpty(plan.AddAccessJson),
-		REMOVEACCESSJSON:            util.StringPointerOrEmpty(plan.RemoveAccessJson),
-		RESETANDCHANGEPASSWRDJSON:   util.StringPointerOrEmpty(plan.ResetAndChangePasswrdJson),
-		CREATEGROUPJSON:             util.StringPointerOrEmpty(plan.CreateGroupJson),
-		UPDATEGROUPJSON:             util.StringPointerOrEmpty(plan.UpdateGroupJson),
-		REMOVEGROUPJSON:             util.StringPointerOrEmpty(plan.RemoveGroupJson),
-		ADDACCESSENTITLEMENTJSON:    util.StringPointerOrEmpty(plan.AddAccessEntitlementJson),
-		CUSTOMCONFIGJSON:            util.StringPointerOrEmpty(plan.CustomConfigJson),
-		REMOVEACCESSENTITLEMENTJSON: util.StringPointerOrEmpty(plan.RemoveAccessEntitlementJson),
-		CREATESERVICEACCOUNTJSON:    util.StringPointerOrEmpty(plan.CreateServiceAccountJson),
-		UPDATESERVICEACCOUNTJSON:    util.StringPointerOrEmpty(plan.UpdateServiceAccountJson),
-		REMOVESERVICEACCOUNTJSON:    util.StringPointerOrEmpty(plan.RemoveServiceAccountJson),
-		PAM_CONFIG:                  util.StringPointerOrEmpty(plan.PamConfig),
-		MODIFYUSERDATAJSON:          util.StringPointerOrEmpty(plan.ModifyUserDataJson),
+		PROVISIONING_URL:            util.StringPointerForUpdate(plan.ProvisioningUrl, state.ProvisioningUrl),
+		DEFAULT_USER_ROLE:           util.StringPointerForUpdate(plan.DefaultUserRole, state.DefaultUserRole),
+		UPDATEUSERJSON:              util.StringPointerForUpdate(plan.UpdateUserJson, state.UpdateUserJson),
+		ENDPOINTS_FILTER:            util.StringPointerForUpdate(plan.EndpointsFilter, state.EndpointsFilter),
+		SEARCHFILTER:                util.StringPointerForUpdate(plan.SearchFilter, state.SearchFilter),
+		OBJECTFILTER:                util.StringPointerForUpdate(plan.ObjectFilter, state.ObjectFilter),
+		ACCOUNT_ATTRIBUTE:           util.StringPointerForUpdate(plan.AccountAttribute, state.AccountAttribute),
+		STATUS_THRESHOLD_CONFIG:     util.StringPointerForUpdate(plan.StatusThresholdConfig, state.StatusThresholdConfig),
+		ENTITLEMENT_ATTRIBUTE:       util.StringPointerOrEmpty(entitlementAttr),
+		USER_ATTRIBUTE:              util.StringPointerForUpdate(plan.UserAttribute, state.UserAttribute),
+		GroupSearchBaseDN:           util.StringPointerForUpdate(plan.GroupSearchBaseDN, state.GroupSearchBaseDN),
+		CHECKFORUNIQUE:              util.StringPointerForUpdate(plan.CheckForUnique, state.CheckForUnique),
+		STATUSKEYJSON:               util.StringPointerForUpdate(plan.StatusKeyJson, state.StatusKeyJson),
+		GroupImportMapping:          util.StringPointerForUpdate(plan.GroupImportMapping, state.GroupImportMapping),
+		ImportNestedMembership:      util.StringPointerForUpdate(plan.ImportNestedMembership, state.ImportNestedMembership),
+		PAGE_SIZE:                   util.StringPointerForUpdate(plan.PageSize, state.PageSize),
+		ACCOUNTNAMERULE:             util.StringPointerForUpdate(plan.AccountNameRule, state.AccountNameRule),
+		CREATEACCOUNTJSON:           util.StringPointerForUpdate(plan.CreateAccountJson, state.CreateAccountJson),
+		UPDATEACCOUNTJSON:           util.StringPointerForUpdate(plan.UpdateAccountJson, state.UpdateAccountJson),
+		ENABLEACCOUNTJSON:           util.StringPointerForUpdate(plan.EnableAccountJson, state.EnableAccountJson),
+		DISABLEACCOUNTJSON:          util.StringPointerForUpdate(plan.DisableAccountJson, state.DisableAccountJson),
+		REMOVEACCOUNTJSON:           util.StringPointerForUpdate(plan.RemoveAccountJson, state.RemoveAccountJson),
+		ADDACCESSJSON:               util.StringPointerForUpdate(plan.AddAccessJson, state.AddAccessJson),
+		REMOVEACCESSJSON:            util.StringPointerForUpdate(plan.RemoveAccessJson, state.RemoveAccessJson),
+		RESETANDCHANGEPASSWRDJSON:   util.StringPointerForUpdate(plan.ResetAndChangePasswrdJson, state.ResetAndChangePasswrdJson),
+		CREATEGROUPJSON:             util.StringPointerForUpdate(plan.CreateGroupJson, state.CreateGroupJson),
+		UPDATEGROUPJSON:             util.StringPointerForUpdate(plan.UpdateGroupJson, state.UpdateGroupJson),
+		REMOVEGROUPJSON:             util.StringPointerForUpdate(plan.RemoveGroupJson, state.RemoveGroupJson),
+		ADDACCESSENTITLEMENTJSON:    util.StringPointerForUpdate(plan.AddAccessEntitlementJson, state.AddAccessEntitlementJson),
+		CUSTOMCONFIGJSON:            util.StringPointerForUpdate(plan.CustomConfigJson, state.CustomConfigJson),
+		REMOVEACCESSENTITLEMENTJSON: util.StringPointerForUpdate(plan.RemoveAccessEntitlementJson, state.RemoveAccessEntitlementJson),
+		CREATESERVICEACCOUNTJSON:    util.StringPointerForUpdate(plan.CreateServiceAccountJson, state.CreateServiceAccountJson),
+		UPDATESERVICEACCOUNTJSON:    util.StringPointerForUpdate(plan.UpdateServiceAccountJson, state.UpdateServiceAccountJson),
+		REMOVESERVICEACCOUNTJSON:    util.StringPointerForUpdate(plan.RemoveServiceAccountJson, state.RemoveServiceAccountJson),
+		PAM_CONFIG:                  util.StringPointerForUpdate(plan.PamConfig, state.PamConfig),
+		MODIFYUSERDATAJSON:          util.StringPointerForUpdate(plan.ModifyUserDataJson, state.ModifyUserDataJson),
 	}
 
 	if plan.VaultConnection.ValueString() != "" {
@@ -663,53 +634,53 @@ func (r *AdsiConnectionResource) UpdateModelFromReadResponse(state *ADSIConnecto
 	state.ID = types.StringValue(fmt.Sprintf("%d", *apiResp.ADSIConnectionResponse.Connectionkey))
 
 	// Update all fields from API response
-	state.ConnectionName = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionname)
-	state.Description = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Description)
-	state.DefaultSavRoles = PreserveOrderIfSemanticallyEqual(state.DefaultSavRoles, util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Defaultsavroles))
-	state.EmailTemplate = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Emailtemplate)
-	state.ImportNestedMembership = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.ImportNestedMembership)
-	state.CreateAccountJson = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.CREATEACCOUNTJSON)
-	state.EndpointsFilter = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.ENDPOINTS_FILTER)
-	state.DisableAccountJson = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.DISABLEACCOUNTJSON)
-	state.RemoveAccessEntitlementJson = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.REMOVEACCESSENTITLEMENTJSON)
-	state.GroupSearchBaseDN = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.GroupSearchBaseDN)
-	state.StatusKeyJson = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.STATUSKEYJSON)
-	state.DefaultUserRole = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.DEFAULT_USER_ROLE)
-	state.Username = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.USERNAME)
-	state.UpdateServiceAccountJson = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.UPDATESERVICEACCOUNTJSON)
-	state.AddAccessJson = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.ADDACCESSJSON)
-	state.CreateServiceAccountJson = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.CREATESERVICEACCOUNTJSON)
-	state.AccountNameRule = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.ACCOUNTNAMERULE)
-	state.ConnectionUrl = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.CONNECTION_URL)
-	state.AccountAttribute = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.ACCOUNT_ATTRIBUTE)
-	state.PamConfig = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.PAM_CONFIG)
-	state.PageSize = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.PAGE_SIZE)
-	state.SearchFilter = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.SEARCHFILTER)
-	state.UpdateGroupJson = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.UPDATEGROUPJSON)
-	state.CreateGroupJson = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.CREATEGROUPJSON)
-	state.EntitlementAttribute = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.ENTITLEMENT_ATTRIBUTE)
-	state.CheckForUnique = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.CHECKFORUNIQUE)
-	state.RemoveServiceAccountJson = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.REMOVESERVICEACCOUNTJSON)
-	state.UpdateUserJson = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.UPDATEUSERJSON)
-	state.URL = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.URL)
-	state.CustomConfigJson = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.CUSTOMCONFIGJSON)
-	state.StatusThresholdConfig = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.STATUS_THRESHOLD_CONFIG)
-	state.GroupImportMapping = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.GroupImportMapping)
-	state.ProvisioningUrl = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.PROVISIONING_URL)
-	state.RemoveGroupJson = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.REMOVEGROUPJSON)
-	state.RemoveAccessJson = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.REMOVEACCESSJSON)
-	state.ResetAndChangePasswrdJson = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.RESETANDCHANGEPASSWRDJSON)
-	state.UserAttribute = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.USER_ATTRIBUTE)
-	state.AddAccessEntitlementJson = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.ADDACCESSENTITLEMENTJSON)
-	state.ModifyUserDataJson = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.MODIFYUSERDATAJSON)
-	state.EnableAccountJson = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.ENABLEACCOUNTJSON)
-	state.ForestList = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.FORESTLIST)
-	state.ObjectFilter = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.OBJECTFILTER)
-	state.UpdateAccountJson = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.UPDATEACCOUNTJSON)
-	state.RemoveAccountJson = util.SafeStringDatasource(apiResp.ADSIConnectionResponse.Connectionattributes.REMOVEACCOUNTJSON)
+	state.ConnectionName = util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionname)
+	state.Description = util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Description)
+	state.DefaultSavRoles = PreserveOrderIfSemanticallyEqual(state.DefaultSavRoles, util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Defaultsavroles))
+	state.EmailTemplate = util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Emailtemplate)
+	state.ImportNestedMembership = util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.ImportNestedMembership)
+	state.CreateAccountJson = NormalizeJSONStringValue(state.CreateAccountJson, util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.CREATEACCOUNTJSON))
+	state.EndpointsFilter = util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.ENDPOINTS_FILTER)
+	state.DisableAccountJson = NormalizeJSONStringValue(state.DisableAccountJson, util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.DISABLEACCOUNTJSON))
+	state.RemoveAccessEntitlementJson = NormalizeJSONStringValue(state.RemoveAccessEntitlementJson, util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.REMOVEACCESSENTITLEMENTJSON))
+	state.GroupSearchBaseDN = util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.GroupSearchBaseDN)
+	state.StatusKeyJson = NormalizeJSONStringValue(state.StatusKeyJson, util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.STATUSKEYJSON))
+	state.DefaultUserRole = util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.DEFAULT_USER_ROLE)
+	state.Username = util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.USERNAME)
+	state.UpdateServiceAccountJson = NormalizeJSONStringValue(state.UpdateServiceAccountJson, util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.UPDATESERVICEACCOUNTJSON))
+	state.AddAccessJson = NormalizeJSONStringValue(state.AddAccessJson, util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.ADDACCESSJSON))
+	state.CreateServiceAccountJson = NormalizeJSONStringValue(state.CreateServiceAccountJson, util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.CREATESERVICEACCOUNTJSON))
+	state.AccountNameRule = util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.ACCOUNTNAMERULE)
+	state.ConnectionUrl = util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.CONNECTION_URL)
+	state.AccountAttribute = util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.ACCOUNT_ATTRIBUTE)
+	state.PamConfig = NormalizeJSONStringValue(state.PamConfig, util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.PAM_CONFIG))
+	state.PageSize = util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.PAGE_SIZE)
+	state.SearchFilter = util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.SEARCHFILTER)
+	state.UpdateGroupJson = NormalizeJSONStringValue(state.UpdateGroupJson, util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.UPDATEGROUPJSON))
+	state.CreateGroupJson = NormalizeJSONStringValue(state.CreateGroupJson, util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.CREATEGROUPJSON))
+	state.EntitlementAttribute = util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.ENTITLEMENT_ATTRIBUTE)
+	state.CheckForUnique = util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.CHECKFORUNIQUE)
+	state.RemoveServiceAccountJson = NormalizeJSONStringValue(state.RemoveServiceAccountJson, util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.REMOVESERVICEACCOUNTJSON))
+	state.UpdateUserJson = NormalizeJSONStringValue(state.UpdateUserJson, util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.UPDATEUSERJSON))
+	state.URL = util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.URL)
+	state.CustomConfigJson = NormalizeJSONStringValue(state.CustomConfigJson, util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.CUSTOMCONFIGJSON))
+	state.StatusThresholdConfig = NormalizeJSONStringValue(state.StatusThresholdConfig, util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.STATUS_THRESHOLD_CONFIG))
+	state.GroupImportMapping = NormalizeJSONStringValue(state.GroupImportMapping, util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.GroupImportMapping))
+	state.ProvisioningUrl = util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.PROVISIONING_URL)
+	state.RemoveGroupJson = NormalizeJSONStringValue(state.RemoveGroupJson, util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.REMOVEGROUPJSON))
+	state.RemoveAccessJson = NormalizeJSONStringValue(state.RemoveAccessJson, util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.REMOVEACCESSJSON))
+	state.ResetAndChangePasswrdJson = NormalizeJSONStringValue(state.ResetAndChangePasswrdJson, util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.RESETANDCHANGEPASSWRDJSON))
+	state.UserAttribute = util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.USER_ATTRIBUTE)
+	state.AddAccessEntitlementJson = NormalizeJSONStringValue(state.AddAccessEntitlementJson, util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.ADDACCESSENTITLEMENTJSON))
+	state.ModifyUserDataJson = NormalizeJSONStringValue(state.ModifyUserDataJson, util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.MODIFYUSERDATAJSON))
+	state.EnableAccountJson = NormalizeJSONStringValue(state.EnableAccountJson, util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.ENABLEACCOUNTJSON))
+	state.ForestList = util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.FORESTLIST)
+	state.ObjectFilter = util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.OBJECTFILTER)
+	state.UpdateAccountJson = NormalizeJSONStringValue(state.UpdateAccountJson, util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.UPDATEACCOUNTJSON))
+	state.RemoveAccountJson = NormalizeJSONStringValue(state.RemoveAccountJson, util.SafeStringNullIfEmpty(apiResp.ADSIConnectionResponse.Connectionattributes.REMOVEACCOUNTJSON))
 }
 
-func (r *AdsiConnectionResource) UpdateADSIConnection(ctx context.Context, plan *ADSIConnectorResourceModel, config *ADSIConnectorResourceModel) (*openapi.CreateOrUpdateResponse, error) {
+func (r *AdsiConnectionResource) UpdateADSIConnection(ctx context.Context, plan *ADSIConnectorResourceModel, config *ADSIConnectorResourceModel, state *ADSIConnectorResourceModel) (*openapi.CreateOrUpdateResponse, error) {
 	connectionName := plan.ConnectionName.ValueString()
 	opCtx := errorsutil.CreateOperationContext(errorsutil.ConnectorTypeADSI, "update", connectionName)
 
@@ -725,7 +696,7 @@ func (r *AdsiConnectionResource) UpdateADSIConnection(ctx context.Context, plan 
 	// 	return nil, fmt.Errorf("either password or password_wo must be set")
 	// }
 
-	adsiConn := r.BuildADSIConnector(plan, config)
+	adsiConn := r.BuildADSIConnector(plan, config, state)
 
 	updateReq := openapi.CreateOrUpdateRequest{
 		ADSIConnector: &adsiConn,
@@ -970,7 +941,7 @@ func (r *AdsiConnectionResource) Update(ctx context.Context, req resource.Update
 	ctx = opCtx.AddContextToLogger(ctx)
 
 	// Use interface pattern instead of direct API client creation
-	updateResp, err := r.UpdateADSIConnection(ctx, &plan, &config)
+	updateResp, err := r.UpdateADSIConnection(ctx, &plan, &config, &state)
 	if err != nil {
 		opCtx.LogOperationError(ctx, "ADSI connection update failed", "", err)
 		resp.Diagnostics.AddError(

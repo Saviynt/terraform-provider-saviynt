@@ -18,9 +18,11 @@ import (
 	"terraform-provider-Saviynt/internal/client"
 	"terraform-provider-Saviynt/util"
 
+	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	openapi "github.com/saviynt/saviynt-api-go-client/securitysystems"
 )
@@ -57,6 +59,9 @@ type SecuritySystemResourceModel struct {
 	ServiceDeskConnection              types.String `tfsdk:"service_desk_connection"`
 	ExternalRiskConnectionJson         types.String `tfsdk:"external_risk_connection_json"`
 	InherentSODReportFields            types.Set    `tfsdk:"inherent_sod_report_fields"`
+	CreateTaskAction                   types.String `tfsdk:"create_task_action"`
+	ManageEntity                       types.String `tfsdk:"manage_entity"`
+	PersistentData                     types.String `tfsdk:"persistent_data"`
 	Msg                                types.String `tfsdk:"msg"`
 	ErrorCode                          types.String `tfsdk:"error_code"`
 }
@@ -217,6 +222,30 @@ func (r *SecuritySystemResource) Schema(ctx context.Context, req resource.Schema
 				ElementType: types.StringType,
 				Optional:    true,
 				Description: "You can use this option used to filter out columns in SOD.",
+			},
+			"create_task_action": schema.StringAttribute{
+				Optional:    true,
+				Computed:    true,
+				Description: "Action to perform when the task is created. Only \"EntitlementsOnly\" is currently supported; the backend maps this onto the hostname attribute and setting it takes precedence over any hostname value.",
+				Validators: []validator.String{
+					stringvalidator.OneOf("EntitlementsOnly"),
+				},
+			},
+			"manage_entity": schema.StringAttribute{
+				Optional:    true,
+				Computed:    true,
+				Description: "Specify \"true\" to enable Manage Entity on the security system. Any value other than \"true\"/\"false\" is silently coerced to false by the backend, so the provider restricts input to those two values.",
+				Validators: []validator.String{
+					stringvalidator.OneOf("true", "false"),
+				},
+			},
+			"persistent_data": schema.StringAttribute{
+				Optional:    true,
+				Computed:    true,
+				Description: "Specify \"true\" to enable Persistent Data on the security system. Any value other than \"true\"/\"false\" is silently coerced to false by the backend, so the provider restricts input to those two values.",
+				Validators: []validator.String{
+					stringvalidator.OneOf("true", "false"),
+				},
 			},
 			"msg": schema.StringAttribute{
 				Computed:    true,
@@ -397,6 +426,9 @@ func (r *SecuritySystemResource) BuildCreateSecuritySystemRequest(plan *Security
 		Instantprovision:             util.StringPointerOrEmpty(plan.InstantProvision),
 		ProvisioningTries:            util.StringPointerOrEmpty(plan.ProvisioningTries),
 		Provisioningcomments:         util.StringPointerOrEmpty(plan.Provisioningcomments),
+		CreateTaskAction:             util.StringPointerOrEmpty(plan.CreateTaskAction),
+		ManageEntity:                 util.StringPointerOrEmpty(plan.ManageEntity),
+		PersistentData:               util.StringPointerOrEmpty(plan.PersistentData),
 	}
 }
 
@@ -430,6 +462,9 @@ func (r *SecuritySystemResource) BuildUpdateSecuritySystemRequest(plan *Security
 		ServiceDeskConnection:              util.StringPointerOrEmpty(plan.ServiceDeskConnection),
 		ExternalRiskConnectionJson:         util.StringPointerOrEmpty(plan.ExternalRiskConnectionJson),
 		InherentSODReportFields:            util.StringsFromSet(plan.InherentSODReportFields),
+		CreateTaskAction:                   util.StringPointerOrEmpty(plan.CreateTaskAction),
+		ManageEntity:                       util.StringPointerOrEmpty(plan.ManageEntity),
+		PersistentData:                     util.StringPointerOrEmpty(plan.PersistentData),
 	}
 }
 
@@ -472,6 +507,9 @@ func (r *SecuritySystemResource) UpdateModelFromCreateResponse(plan *SecuritySys
 	plan.PolicyRuleServiceAccount = util.SafeString(plan.PolicyRuleServiceAccount.ValueStringPointer())
 	plan.ExternalRiskConnectionJson = util.SafeString(plan.ExternalRiskConnectionJson.ValueStringPointer())
 	plan.InherentSODReportFields = util.NormalizeTFSetString(plan.InherentSODReportFields)
+	plan.CreateTaskAction = util.SafeString(plan.CreateTaskAction.ValueStringPointer())
+	plan.ManageEntity = util.SafeString(plan.ManageEntity.ValueStringPointer())
+	plan.PersistentData = util.SafeString(plan.PersistentData.ValueStringPointer())
 
 	// Set API response fields
 	plan.Msg = types.StringValue(util.SafeDeref(apiResp.Msg))
@@ -647,6 +685,9 @@ func (r *SecuritySystemResource) UpdateModelFromReadResponse(plan *SecuritySyste
 	plan.ServiceDeskConnection = util.SafeString(details.ServiceDeskConnection)
 	plan.ExternalRiskConnectionJson = util.SafeString(details.ExternalRiskConnectionJson)
 	plan.InherentSODReportFields = util.StringsToSet(details.InherentSODReportFields)
+	plan.CreateTaskAction = util.SafeString(details.CreateTaskAction)
+	plan.ManageEntity = util.SafeString(details.ManageEntity)
+	plan.PersistentData = util.SafeString(details.PersistentData)
 
 	// Set API response fields
 	plan.Msg = types.StringValue(util.SafeDeref(apiResp.Msg))

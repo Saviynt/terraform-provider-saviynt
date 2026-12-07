@@ -65,6 +65,7 @@ Read-Only:
 - `connection_type` (String) Specify a connection type to view all connections in EIC for the connection type.
 - `connectionname1` (String) Name of connection used for reconciling identity objects from third-party applications.
 - `create_date` (String) Timestamp indicating when the security system was created.
+- `create_task_action` (String) Action to perform when the task is created. Only "EntitlementsOnly" is currently supported; the backend maps this onto the hostname attribute.
 - `created_by` (String) Identifier of the user who created the security system.
 - `created_from` (String) Origin or method through which the security system was created.
 - `default_system` (String) Sets this security system as the default system for account searches when set to true.

@@ -385,6 +385,73 @@ func (r *DynamicAttributeResource) CreateDynamicAttribute(ctx context.Context, p
 	return createResp, nil
 }
 
+// dynamicAttributeID returns the deterministic ID for a dynamic attribute resource.
+func dynamicAttributeID(endpoint string) string {
+	return "dynamic-attr-" + endpoint
+}
+
+// indexAPIAttributesByName flattens a fetch response into a lookup by attributename.
+func indexAPIAttributesByName(fetchResp *openapi.FetchDynamicAttributesResponse) map[string]openapi.FetchDynamicAttributeResponseInner {
+	out := make(map[string]openapi.FetchDynamicAttributeResponseInner)
+	if fetchResp == nil || fetchResp.Dynamicattributes == nil || fetchResp.Dynamicattributes.ArrayOfFetchDynamicAttributeResponseInner == nil {
+		return out
+	}
+	for _, item := range *fetchResp.Dynamicattributes.ArrayOfFetchDynamicAttributeResponseInner {
+		if name := util.SafeDeref(item.Attributename); name != "" {
+			out[name] = item
+		}
+	}
+	return out
+}
+
+// ReconcilePlanWithAPI fetches the current server-side dynamic attributes for the
+// plan's endpoint and rebuilds plan.DynamicAttributes to contain only those planned
+// attributes that actually exist in the API, using the same mapping logic as a normal
+// read. It returns how many planned attributes were found.
+//
+// Used both by the happy-path post-create reconciliation and by the error-path
+// partial-create recovery, so a partially-applied batch can still be persisted to
+// state and completed on a subsequent apply via the update path.
+func (r *DynamicAttributeResource) ReconcilePlanWithAPI(ctx context.Context, plan *DynamicAttributeResourceModel, planAttrs map[string]Dynamicattribute) (int, error) {
+	fetchResp, err := r.ReadDynamicAttribute(ctx, plan.Endpoint.ValueString())
+	if err != nil {
+		return 0, err
+	}
+	apiAttrs := indexAPIAttributesByName(fetchResp)
+
+	reconciled := make(map[string]Dynamicattribute)
+	for attrName, planAttr := range planAttrs {
+		apiAttr, exists := apiAttrs[attrName]
+		if !exists {
+			log.Printf("[WARN] DynamicAttribute: attribute %q not found in API response", attrName)
+			continue
+		}
+		updatedAttr := r.BuildUpdatedAttributeFromAPI(attrName, apiAttr)
+		// Preserve the plan's regex when the API returns null:
+		//   - "" explicitly cleared: keep "" so config `regex = ""` produces no drift.
+		//   - non-empty value: the backend silently dropped it (e.g. LARGE TEXT on create);
+		//     preserve the plan value so Terraform's consistency check passes and the
+		//     next plan shows a diff that will be fixed by the subsequent update call.
+		if !planAttr.Regex.IsNull() && !planAttr.Regex.IsUnknown() && updatedAttr.Regex.IsNull() {
+			updatedAttr.Regex = planAttr.Regex
+		}
+		reconciled[attrName] = updatedAttr
+	}
+
+	if len(reconciled) == 0 {
+		return 0, nil
+	}
+
+	updatedMap, diags := r.ConvertAttributesToTerraformMap(reconciled, ctx)
+	if diags.HasError() {
+		return 0, fmt.Errorf("failed to convert reconciled attributes to map: %v", diags.Errors())
+	}
+
+	plan.DynamicAttributes = updatedMap
+	plan.ID = types.StringValue(dynamicAttributeID(plan.Endpoint.ValueString()))
+	return len(reconciled), nil
+}
+
 // ProcessDynamicAttributeErrorResponse processes error response from any dynamic attribute operation
 func (r *DynamicAttributeResource) ProcessDynamicAttributeErrorResponse(plan *DynamicAttributeResourceModel, resp *openapi.CreateOrUpdateOrDeleteDynamicAttributeResponse, operationType string) error {
 	if resp.Errorcode != nil && *resp.Errorcode != "0" && operationType == "update" {
@@ -463,50 +530,10 @@ func (r *DynamicAttributeResource) ProcessDynamicAttributeErrorResponse(plan *Dy
 // (e.g. regex on LARGE TEXT) are silently dropped by the backend on create,
 // and echoing the plan value would cause a Terraform consistency error.
 func (r *DynamicAttributeResource) UpdateModelFromCreateResponse(plan *DynamicAttributeResourceModel, createResp *openapi.CreateOrUpdateOrDeleteDynamicAttributeResponse, dynamicAttrMap map[string]Dynamicattribute, ctx context.Context) error {
-	// Fetch the actual stored state from the API.
-	postCreateFetchResp, err := r.ReadDynamicAttribute(ctx, plan.Endpoint.ValueString())
-	if err != nil {
+	if _, err := r.ReconcilePlanWithAPI(ctx, plan, dynamicAttrMap); err != nil {
 		return fmt.Errorf("failed to fetch dynamic attributes after create: %w", err)
 	}
 
-	postCreateApiAttrs := make(map[string]openapi.FetchDynamicAttributeResponseInner)
-	if postCreateFetchResp != nil && postCreateFetchResp.Dynamicattributes != nil && postCreateFetchResp.Dynamicattributes.ArrayOfFetchDynamicAttributeResponseInner != nil {
-		for _, item := range *postCreateFetchResp.Dynamicattributes.ArrayOfFetchDynamicAttributeResponseInner {
-			attrName := util.SafeDeref(item.Attributename)
-			if attrName != "" {
-				postCreateApiAttrs[attrName] = item
-			}
-		}
-	}
-
-	// Reconcile plan against what the API actually stored, reusing the same
-	// logic as the update path (handles "" vs null preservation for regex, etc.).
-	updatedAttrs := make(map[string]Dynamicattribute)
-	for attrName := range dynamicAttrMap {
-		if apiAttr, exists := postCreateApiAttrs[attrName]; exists {
-			updatedAttr := r.BuildUpdatedAttributeFromAPI(attrName, apiAttr)
-			// Preserve the plan's regex when the API returns null:
-			//   - "" explicitly cleared: keep "" so config `regex = ""` produces no drift.
-			//   - non-empty value: the backend silently dropped it (e.g. LARGE TEXT on create);
-			//     preserve the plan value so Terraform's consistency check passes and the
-			//     next plan shows a diff that will be fixed by the subsequent update call.
-			planAttr := dynamicAttrMap[attrName]
-			if !planAttr.Regex.IsNull() && !planAttr.Regex.IsUnknown() && updatedAttr.Regex.IsNull() {
-				updatedAttr.Regex = planAttr.Regex
-			}
-			updatedAttrs[attrName] = updatedAttr
-		} else {
-			log.Printf("[WARN] DynamicAttribute: attribute %q not found in post-create API response", attrName)
-		}
-	}
-
-	updatedMap, diags := r.ConvertAttributesToTerraformMap(updatedAttrs, ctx)
-	if diags.HasError() {
-		return fmt.Errorf("failed to convert updated attributes to map: %v", diags.Errors())
-	}
-
-	plan.DynamicAttributes = updatedMap
-	plan.ID = types.StringValue("dynamic-attr-" + plan.Endpoint.ValueString())
 	plan.Msg = types.StringValue(util.SafeDeref(createResp.Msg))
 	plan.ErrorCode = types.StringValue(util.SafeDeref(createResp.Errorcode))
 	plan.DynamicAttributesError = types.StringNull()
@@ -1105,6 +1132,36 @@ func (r *DynamicAttributeResource) Create(ctx context.Context, req resource.Crea
 	// Process error response
 	err = r.ProcessDynamicAttributeErrorResponse(&plan, createResp, "create")
 	if err != nil {
+		// A create batch can partially succeed server-side (e.g. validation fails on one
+		// attribute after earlier ones were already persisted). The backend signals this
+		// case structurally by populating the per-attribute Dynamicattributes map on the
+		// error response; transport / auth / outright-reject failures do not. Only in
+		// that case is it worth paying for an extra fetch to reconcile state — otherwise
+		// the next apply would retry the already-created attributes and fail with
+		// "attributename already exists".
+		if createResp != nil && createResp.Errorcode != nil && *createResp.Errorcode == "1" && createResp.Dynamicattributes != nil {
+			reconciledCount, reconcileErr := r.ReconcilePlanWithAPI(ctx, &plan, dynamicAttrMap)
+			if reconcileErr != nil {
+				log.Printf("[WARN] DynamicAttribute: Failed to reconcile after create error: %v", reconcileErr)
+			}
+
+			if reconciledCount > 0 {
+				plan.DynamicAttributesError = types.StringNull()
+				resp.Diagnostics.Append(resp.State.Set(ctx, &plan)...)
+				// Emit a warning (not an error) so the framework persists the partial state;
+				// an error diagnostic would cause Terraform to discard it and the user would
+				// be stuck in the same loop on the next apply.
+				resp.Diagnostics.AddWarning(
+					"Dynamic Attribute Create Partially Succeeded",
+					fmt.Sprintf("Persisted state for %d dynamic attribute(s) created before the failure. "+
+						"Run 'terraform apply' again to create the remaining attributes.\n\nOriginal error: %s",
+						reconciledCount, err.Error()),
+				)
+				log.Printf("[INFO] DynamicAttribute: Persisted partial state for %d attributes; rerun apply to complete", reconciledCount)
+				return
+			}
+		}
+
 		log.Printf("[ERROR] DynamicAttribute: Dynamic Attribute Create Operation Failed: %v", err)
 		resp.Diagnostics.AddError("Dynamic Attribute Create Operation Failed", err.Error())
 		return

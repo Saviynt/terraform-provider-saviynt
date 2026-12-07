@@ -87,9 +87,9 @@ Check out the [Latest Saviynt Provider Docs](https://registry.terraform.io/provi
 
 | Supported Saviynt EIC Versions | Terraform Provider Version |
 | -------------------------- | ------------------------------ |
-| `25.C` | Latest Version: `v0.3.11`<br> Supported Version(s): `v0.2.13` - `v0.3.11`|
-| `25.B` | Latest Version: `v0.3.11`<br> Supported Version(s): `v0.2.8` - `v0.3.11`|
-| `25.A` | Latest Version: `v0.3.11`<br> Supported Version(s): `v0.2.8` - `v0.3.11`|
+| `25.C` | Latest Version: `v0.3.12`<br> Supported Version(s): `v0.2.13` - `v0.3.12`|
+| `25.B` | Latest Version: `v0.3.12`<br> Supported Version(s): `v0.2.8` - `v0.3.12`|
+| `25.A` | Latest Version: `v0.3.12`<br> Supported Version(s): `v0.2.8` - `v0.3.12`|
 
 --- 
 
@@ -1123,6 +1123,10 @@ The following limitations are present in the latest version of the provider. The
   - **Workday**: `password`, `client_secret`, `refresh_token`
   - **Workday SOAP**: `password`, `change_pass_json`, `connection_json`
   - **Okta**: `auth_token`
+- **JSON attributes** (`status_threshold_config`, `config_json`, `create_account_json`, and all similar `*_json` / `*_config` fields): The provider normalises these to compact JSON when reading from the API, so whitespace or formatting differences between your `.tf` file and the API response will not appear as plan drift. Using `jsonencode(...)` in your configuration is recommended and fully supported.
+
+- **Removing an optional attribute from config** (as of v0.3.13) now clears the value in Saviynt. If you previously set e.g. `ecc_or_s4hana = "ECC"` on a `saviynt_sap_connection_resource` and then delete that line from your `.tf` file, the next `terraform plan` will show `ecc_or_s4hana = "ECC" -> null` and `terraform apply` will clear the attribute on the backend. The subsequent plan is a no-op. Previously, removing an attribute produced "No changes" and the value silently persisted on the backend — the only way to clear it was to set the attribute explicitly to `""` in config. This applies to every non-sensitive, Optional attribute on every connection resource.
+
 - **SFTP Connection**: 
   - Requires manual configuration of "Connector Version" field in Saviynt UI after creation (see [Troubleshooting Guide](#9-sftp-connection-post-creation-configuration))
   - **Important**: Ensure your EIC instance has the `SFTPFileTransfer` connection type configured for this resource to work properly. Refer [docs](https://docs.saviyntcloud.com/bundle/SFTP-Certified-25/page/Content/Configuring-the-Integration-for-File-Transfer.htm#creating_a_connection_type) for more info.

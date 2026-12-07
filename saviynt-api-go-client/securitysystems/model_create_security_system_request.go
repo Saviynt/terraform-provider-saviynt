@@ -51,6 +51,12 @@ type CreateSecuritySystemRequest struct {
 	Instantprovision *string `json:"instantprovision,omitempty"`
 	// Specify relevant comments for performing provisioning.
 	Provisioningcomments *string `json:"provisioningcomments,omitempty"`
+	// Action to perform when the task is created. Only \"EntitlementsOnly\" is currently accepted and is mapped onto hostname.
+	CreateTaskAction *string `json:"createTaskAction,omitempty"`
+	// Specify \"true\" to enable Manage Entity on the security system.
+	ManageEntity *string `json:"manageEntity,omitempty"`
+	// Specify \"true\" to enable Persistent Data on the security system.
+	PersistentData *string `json:"persistentData,omitempty"`
 }
 
 type _CreateSecuritySystemRequest CreateSecuritySystemRequest
@@ -538,6 +544,102 @@ func (o *CreateSecuritySystemRequest) SetProvisioningcomments(v string) {
 	o.Provisioningcomments = &v
 }
 
+// GetCreateTaskAction returns the CreateTaskAction field value if set, zero value otherwise.
+func (o *CreateSecuritySystemRequest) GetCreateTaskAction() string {
+	if o == nil || IsNil(o.CreateTaskAction) {
+		var ret string
+		return ret
+	}
+	return *o.CreateTaskAction
+}
+
+// GetCreateTaskActionOk returns a tuple with the CreateTaskAction field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSecuritySystemRequest) GetCreateTaskActionOk() (*string, bool) {
+	if o == nil || IsNil(o.CreateTaskAction) {
+		return nil, false
+	}
+	return o.CreateTaskAction, true
+}
+
+// HasCreateTaskAction returns a boolean if a field has been set.
+func (o *CreateSecuritySystemRequest) HasCreateTaskAction() bool {
+	if o != nil && !IsNil(o.CreateTaskAction) {
+		return true
+	}
+
+	return false
+}
+
+// SetCreateTaskAction gets a reference to the given string and assigns it to the CreateTaskAction field.
+func (o *CreateSecuritySystemRequest) SetCreateTaskAction(v string) {
+	o.CreateTaskAction = &v
+}
+
+// GetManageEntity returns the ManageEntity field value if set, zero value otherwise.
+func (o *CreateSecuritySystemRequest) GetManageEntity() string {
+	if o == nil || IsNil(o.ManageEntity) {
+		var ret string
+		return ret
+	}
+	return *o.ManageEntity
+}
+
+// GetManageEntityOk returns a tuple with the ManageEntity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSecuritySystemRequest) GetManageEntityOk() (*string, bool) {
+	if o == nil || IsNil(o.ManageEntity) {
+		return nil, false
+	}
+	return o.ManageEntity, true
+}
+
+// HasManageEntity returns a boolean if a field has been set.
+func (o *CreateSecuritySystemRequest) HasManageEntity() bool {
+	if o != nil && !IsNil(o.ManageEntity) {
+		return true
+	}
+
+	return false
+}
+
+// SetManageEntity gets a reference to the given string and assigns it to the ManageEntity field.
+func (o *CreateSecuritySystemRequest) SetManageEntity(v string) {
+	o.ManageEntity = &v
+}
+
+// GetPersistentData returns the PersistentData field value if set, zero value otherwise.
+func (o *CreateSecuritySystemRequest) GetPersistentData() string {
+	if o == nil || IsNil(o.PersistentData) {
+		var ret string
+		return ret
+	}
+	return *o.PersistentData
+}
+
+// GetPersistentDataOk returns a tuple with the PersistentData field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSecuritySystemRequest) GetPersistentDataOk() (*string, bool) {
+	if o == nil || IsNil(o.PersistentData) {
+		return nil, false
+	}
+	return o.PersistentData, true
+}
+
+// HasPersistentData returns a boolean if a field has been set.
+func (o *CreateSecuritySystemRequest) HasPersistentData() bool {
+	if o != nil && !IsNil(o.PersistentData) {
+		return true
+	}
+
+	return false
+}
+
+// SetPersistentData gets a reference to the given string and assigns it to the PersistentData field.
+func (o *CreateSecuritySystemRequest) SetPersistentData(v string) {
+	o.PersistentData = &v
+}
+
 func (o CreateSecuritySystemRequest) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -588,6 +690,15 @@ func (o CreateSecuritySystemRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Provisioningcomments) {
 		toSerialize["provisioningcomments"] = o.Provisioningcomments
+	}
+	if !IsNil(o.CreateTaskAction) {
+		toSerialize["createTaskAction"] = o.CreateTaskAction
+	}
+	if !IsNil(o.ManageEntity) {
+		toSerialize["manageEntity"] = o.ManageEntity
+	}
+	if !IsNil(o.PersistentData) {
+		toSerialize["persistentData"] = o.PersistentData
 	}
 	return toSerialize, nil
 }

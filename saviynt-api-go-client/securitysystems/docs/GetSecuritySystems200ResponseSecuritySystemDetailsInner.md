@@ -39,6 +39,9 @@ Name | Type | Description | Notes
 **Port** | Pointer to **string** | Description for the endpoint | [optional] 
 **InherentSODReportFields** | Pointer to **[]string** |  You can use this option used to filter out columns in SOD. | [optional] 
 **Status** | Pointer to **string** |  | [optional] 
+**CreateTaskAction** | Pointer to **string** | Action to perform when the task is created. Server mirrors hostname when \&quot;EntitlementsOnly\&quot; is set. | [optional] 
+**ManageEntity** | Pointer to **string** | Manage Entity toggle on the security system. | [optional] 
+**PersistentData** | Pointer to **string** | Persistent Data toggle on the security system. | [optional] 
 
 ## Methods
 
@@ -933,6 +936,81 @@ SetStatus sets Status field to given value.
 `func (o *GetSecuritySystems200ResponseSecuritySystemDetailsInner) HasStatus() bool`
 
 HasStatus returns a boolean if a field has been set.
+
+### GetCreateTaskAction
+
+`func (o *GetSecuritySystems200ResponseSecuritySystemDetailsInner) GetCreateTaskAction() string`
+
+GetCreateTaskAction returns the CreateTaskAction field if non-nil, zero value otherwise.
+
+### GetCreateTaskActionOk
+
+`func (o *GetSecuritySystems200ResponseSecuritySystemDetailsInner) GetCreateTaskActionOk() (*string, bool)`
+
+GetCreateTaskActionOk returns a tuple with the CreateTaskAction field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCreateTaskAction
+
+`func (o *GetSecuritySystems200ResponseSecuritySystemDetailsInner) SetCreateTaskAction(v string)`
+
+SetCreateTaskAction sets CreateTaskAction field to given value.
+
+### HasCreateTaskAction
+
+`func (o *GetSecuritySystems200ResponseSecuritySystemDetailsInner) HasCreateTaskAction() bool`
+
+HasCreateTaskAction returns a boolean if a field has been set.
+
+### GetManageEntity
+
+`func (o *GetSecuritySystems200ResponseSecuritySystemDetailsInner) GetManageEntity() string`
+
+GetManageEntity returns the ManageEntity field if non-nil, zero value otherwise.
+
+### GetManageEntityOk
+
+`func (o *GetSecuritySystems200ResponseSecuritySystemDetailsInner) GetManageEntityOk() (*string, bool)`
+
+GetManageEntityOk returns a tuple with the ManageEntity field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetManageEntity
+
+`func (o *GetSecuritySystems200ResponseSecuritySystemDetailsInner) SetManageEntity(v string)`
+
+SetManageEntity sets ManageEntity field to given value.
+
+### HasManageEntity
+
+`func (o *GetSecuritySystems200ResponseSecuritySystemDetailsInner) HasManageEntity() bool`
+
+HasManageEntity returns a boolean if a field has been set.
+
+### GetPersistentData
+
+`func (o *GetSecuritySystems200ResponseSecuritySystemDetailsInner) GetPersistentData() string`
+
+GetPersistentData returns the PersistentData field if non-nil, zero value otherwise.
+
+### GetPersistentDataOk
+
+`func (o *GetSecuritySystems200ResponseSecuritySystemDetailsInner) GetPersistentDataOk() (*string, bool)`
+
+GetPersistentDataOk returns a tuple with the PersistentData field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPersistentData
+
+`func (o *GetSecuritySystems200ResponseSecuritySystemDetailsInner) SetPersistentData(v string)`
+
+SetPersistentData sets PersistentData field to given value.
+
+### HasPersistentData
+
+`func (o *GetSecuritySystems200ResponseSecuritySystemDetailsInner) HasPersistentData() bool`
+
+HasPersistentData returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

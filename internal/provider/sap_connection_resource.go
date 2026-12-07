@@ -139,27 +139,22 @@ func SapConnectorResourceSchema() map[string]schema.Attribute {
 		},
 		"message_server": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Messageserver.",
 		},
 		"jco_ashost": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Jcoashost.",
 		},
 		"jco_sysnr": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Jcosysnr.",
 		},
 		"jco_client": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Jcoclient.",
 		},
 		"jco_user": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Jcouser.",
 		},
 		"password": schema.StringAttribute{
@@ -180,102 +175,82 @@ func SapConnectorResourceSchema() map[string]schema.Attribute {
 		},
 		"jco_lang": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Jcolang.",
 		},
 		"jco_r3name": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Jcor3name.",
 		},
 		"jco_mshost": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Jcomshost.",
 		},
 		"jco_msserv": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Jcomsserv.",
 		},
 		"jco_group": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Jcogroup.",
 		},
 		"snc": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Snc.",
 		},
 		"jco_snc_mode": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Jcosncmode.",
 		},
 		"jco_snc_partnername": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Jcosncpartnername.",
 		},
 		"jco_snc_myname": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Jcosncmyname.",
 		},
 		"jco_snc_library": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Jcosnclibrary.",
 		},
 		"jco_snc_qop": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Jcosncqop.",
 		},
 		"tables": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Tables.",
 		},
 		"system_name": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Systemname.",
 		},
 		"terminated_user_group": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Terminatedusergroup.",
 		},
 		"terminated_user_role_action": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Terminateduserroleaction.",
 		},
 		"create_account_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Createaccountjson.",
 		},
 		"prov_jco_ashost": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Provjcoashost.",
 		},
 		"prov_jco_sysnr": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Provjcosysnr.",
 		},
 		"prov_jco_client": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Provjcoclient.",
 		},
 		"prov_jco_user": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Provjcouser.",
 		},
 		"prov_password": schema.StringAttribute{
@@ -296,172 +271,138 @@ func SapConnectorResourceSchema() map[string]schema.Attribute {
 		},
 		"prov_jco_lang": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Provjcolang.",
 		},
 		"prov_jco_r3name": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Provjcor3name.",
 		},
 		"prov_jco_mshost": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Provjcomshost.",
 		},
 		"prov_jco_msserv": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Provjcomsserv.",
 		},
 		"prov_jco_group": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Provjcogroup.",
 		},
 		"prov_cua_enabled": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Provcuaenabled.",
 		},
 		"prov_cua_snc": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Provcuasnc.",
 		},
 		"reset_pwd_for_newaccount": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Resetpwdfornewaccount.",
 		},
 		"enforce_password_change": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Enforcepasswordchange.",
 		},
 		"password_min_length": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Passwordminlength.",
 		},
 		"password_max_length": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Passwordmaxlength.",
 		},
 		"password_no_of_caps_alpha": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Passwordnoofcapsalpha.",
 		},
 		"password_no_of_digits": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Passwordnoofdigits.",
 		},
 		"password_no_of_spl_chars": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Passwordnoofsplchars.",
 		},
 		"hanareftablejson": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Hanareftablejson.",
 		},
 		"enable_account_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Enableaccountjson.",
 		},
 		"update_account_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Updateaccountjson.",
 		},
 		"user_import_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Userimportjson.",
 		},
 		"status_threshold_config": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Statusthresholdconfig.",
 		},
 		"set_cua_system": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Setcuasystem.",
 		},
 		"fire_fighter_id_grant_access_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Firefighteridgrantaccessjson.",
 		},
 		"fire_fighter_id_revoke_access_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Firefighteridrevokeaccessjson.",
 		},
 		"modify_user_data_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Modifyuserdatajson.",
 		},
 		"external_sod_eval_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Externalsodevaljson.",
 		},
 		"external_sod_eval_json_detail": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Externalsodevaljsondetail.",
 		},
 		"logs_table_filter": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Logstablefilter.",
 		},
 		"pam_config": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Pamconfig.",
 		},
 		"saptable_filter_lang": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Saptablefilterlang.",
 		},
 		"alternate_output_parameter_et_data": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Alternateoutputparameteretdata.",
 		},
 		"audit_log_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Auditlogjson.",
 		},
 		"ecc_or_s4hana": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Eccors4hana.",
 		},
 		"data_import_filter": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Data import filter.",
 		},
 		"config_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Config json.",
 		},
 		"role_default_date": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Role default date.",
 		},
 	}
@@ -571,7 +512,7 @@ func (r *SapConnectionResource) CreateSAPConnection(ctx context.Context, plan *S
 	// Build SAP connection create request
 	tflog.Debug(ctx, "Building SAP connection create request")
 
-	sapConn := r.BuildSAPConnector(plan, config)
+	sapConn := r.BuildSAPConnector(plan, config, nil)
 	sapConnRequest := openapi.CreateOrUpdateRequest{
 		SAPConnector: &sapConn,
 	}
@@ -618,7 +559,13 @@ func (r *SapConnectionResource) CreateSAPConnection(ctx context.Context, plan *S
 	return apiResp, nil
 }
 
-func (r *SapConnectionResource) BuildSAPConnector(plan *SapConnectorResourceModel, config *SapConnectorResourceModel) openapi.SAPConnector {
+func (r *SapConnectionResource) BuildSAPConnector(plan *SapConnectorResourceModel, config *SapConnectorResourceModel, state *SapConnectorResourceModel) openapi.SAPConnector {
+	// For the create path, callers pass state == nil. Substitute a zero-value model
+	// so every state.<Field> is a null types.String — util.StringPointerForUpdate then
+	// returns nil for every field, matching the pre-existing create behavior.
+	if state == nil {
+		state = &SapConnectorResourceModel{}
+	}
 	var password string
 	if !config.Password.IsNull() && !config.Password.IsUnknown() {
 		password = config.Password.ValueString()
@@ -637,72 +584,72 @@ func (r *SapConnectionResource) BuildSAPConnector(plan *SapConnectorResourceMode
 		BaseConnector: openapi.BaseConnector{
 			Connectiontype:        "SAP",
 			ConnectionName:        plan.ConnectionName.ValueString(),
-			ConnectionDescription: util.StringPointerOrEmpty(plan.Description),
-			DefaultSavRole:        util.StringPointerOrEmpty(plan.DefaultSavRoles),
-			EmailTemplate:         util.StringPointerOrEmpty(plan.EmailTemplate),
+			ConnectionDescription: util.StringPointerForUpdate(plan.Description, state.Description),
+			DefaultSavRole:        util.StringPointerForUpdate(plan.DefaultSavRoles, state.DefaultSavRoles),
+			EmailTemplate:         util.StringPointerForUpdate(plan.EmailTemplate, state.EmailTemplate),
 		},
-		MESSAGESERVER:                      util.StringPointerOrEmpty(plan.Messageserver),
-		JCO_ASHOST:                         util.StringPointerOrEmpty(plan.JcoAshost),
-		JCO_SYSNR:                          util.StringPointerOrEmpty(plan.JcoSysnr),
-		JCO_CLIENT:                         util.StringPointerOrEmpty(plan.JcoClient),
-		JCO_USER:                           util.StringPointerOrEmpty(plan.JcoUser),
+		MESSAGESERVER:                      util.StringPointerForUpdate(plan.Messageserver, state.Messageserver),
+		JCO_ASHOST:                         util.StringPointerForUpdate(plan.JcoAshost, state.JcoAshost),
+		JCO_SYSNR:                          util.StringPointerForUpdate(plan.JcoSysnr, state.JcoSysnr),
+		JCO_CLIENT:                         util.StringPointerForUpdate(plan.JcoClient, state.JcoClient),
+		JCO_USER:                           util.StringPointerForUpdate(plan.JcoUser, state.JcoUser),
 		PASSWORD:                           util.StringPointerOrEmpty(types.StringValue(password)),
-		JCO_LANG:                           util.StringPointerOrEmpty(plan.JcoLang),
-		JCOR3NAME:                          util.StringPointerOrEmpty(plan.JcoR3Name),
-		JCO_MSHOST:                         util.StringPointerOrEmpty(plan.JcoMshost),
-		JCO_MSSERV:                         util.StringPointerOrEmpty(plan.JcoMsserv),
-		JCO_GROUP:                          util.StringPointerOrEmpty(plan.JcoGroup),
-		SNC:                                util.StringPointerOrEmpty(plan.Snc),
-		JCO_SNC_MODE:                       util.StringPointerOrEmpty(plan.JcoSncMode),
-		JCO_SNC_PARTNERNAME:                util.StringPointerOrEmpty(plan.JcoSncPartnername),
-		JCO_SNC_MYNAME:                     util.StringPointerOrEmpty(plan.JcoSncMyname),
-		JCO_SNC_LIBRARY:                    util.StringPointerOrEmpty(plan.JcoSncLibrary),
-		JCO_SNC_QOP:                        util.StringPointerOrEmpty(plan.JcoSncQop),
-		TABLES:                             util.StringPointerOrEmpty(plan.Tables),
-		SYSTEMNAME:                         util.StringPointerOrEmpty(plan.Systemname),
-		TERMINATEDUSERGROUP:                util.StringPointerOrEmpty(plan.Terminatedusergroup),
-		TERMINATED_USER_ROLE_ACTION:        util.StringPointerOrEmpty(plan.TerminatedUserRoleAction),
-		CREATEACCOUNTJSON:                  util.StringPointerOrEmpty(plan.Createaccountjson),
-		PROV_JCO_ASHOST:                    util.StringPointerOrEmpty(plan.ProvJcoAshost),
-		PROV_JCO_SYSNR:                     util.StringPointerOrEmpty(plan.ProvJcoSysnr),
-		PROV_JCO_CLIENT:                    util.StringPointerOrEmpty(plan.ProvJcoClient),
-		PROV_JCO_USER:                      util.StringPointerOrEmpty(plan.ProvJcoUser),
+		JCO_LANG:                           util.StringPointerForUpdate(plan.JcoLang, state.JcoLang),
+		JCOR3NAME:                          util.StringPointerForUpdate(plan.JcoR3Name, state.JcoR3Name),
+		JCO_MSHOST:                         util.StringPointerForUpdate(plan.JcoMshost, state.JcoMshost),
+		JCO_MSSERV:                         util.StringPointerForUpdate(plan.JcoMsserv, state.JcoMsserv),
+		JCO_GROUP:                          util.StringPointerForUpdate(plan.JcoGroup, state.JcoGroup),
+		SNC:                                util.StringPointerForUpdate(plan.Snc, state.Snc),
+		JCO_SNC_MODE:                       util.StringPointerForUpdate(plan.JcoSncMode, state.JcoSncMode),
+		JCO_SNC_PARTNERNAME:                util.StringPointerForUpdate(plan.JcoSncPartnername, state.JcoSncPartnername),
+		JCO_SNC_MYNAME:                     util.StringPointerForUpdate(plan.JcoSncMyname, state.JcoSncMyname),
+		JCO_SNC_LIBRARY:                    util.StringPointerForUpdate(plan.JcoSncLibrary, state.JcoSncLibrary),
+		JCO_SNC_QOP:                        util.StringPointerForUpdate(plan.JcoSncQop, state.JcoSncQop),
+		TABLES:                             util.StringPointerForUpdate(plan.Tables, state.Tables),
+		SYSTEMNAME:                         util.StringPointerForUpdate(plan.Systemname, state.Systemname),
+		TERMINATEDUSERGROUP:                util.StringPointerForUpdate(plan.Terminatedusergroup, state.Terminatedusergroup),
+		TERMINATED_USER_ROLE_ACTION:        util.StringPointerForUpdate(plan.TerminatedUserRoleAction, state.TerminatedUserRoleAction),
+		CREATEACCOUNTJSON:                  util.StringPointerForUpdate(plan.Createaccountjson, state.Createaccountjson),
+		PROV_JCO_ASHOST:                    util.StringPointerForUpdate(plan.ProvJcoAshost, state.ProvJcoAshost),
+		PROV_JCO_SYSNR:                     util.StringPointerForUpdate(plan.ProvJcoSysnr, state.ProvJcoSysnr),
+		PROV_JCO_CLIENT:                    util.StringPointerForUpdate(plan.ProvJcoClient, state.ProvJcoClient),
+		PROV_JCO_USER:                      util.StringPointerForUpdate(plan.ProvJcoUser, state.ProvJcoUser),
 		PROV_PASSWORD:                      util.StringPointerOrEmpty(types.StringValue(provPassword)),
-		PROV_JCO_LANG:                      util.StringPointerOrEmpty(plan.ProvJcoLang),
-		PROVJCOR3NAME:                      util.StringPointerOrEmpty(plan.ProvJcoR3Name),
-		PROV_JCO_MSHOST:                    util.StringPointerOrEmpty(plan.ProvJcoMshost),
-		PROV_JCO_MSSERV:                    util.StringPointerOrEmpty(plan.ProvJcoMsserv),
-		PROV_JCO_GROUP:                     util.StringPointerOrEmpty(plan.ProvJcoGroup),
-		PROV_CUA_ENABLED:                   util.StringPointerOrEmpty(plan.ProvCuaEnabled),
-		PROV_CUA_SNC:                       util.StringPointerOrEmpty(plan.ProvCuaSnc),
-		RESET_PWD_FOR_NEWACCOUNT:           util.StringPointerOrEmpty(plan.ResetPwdForNewaccount),
-		ENFORCEPASSWORDCHANGE:              util.StringPointerOrEmpty(plan.Enforcepasswordchange),
-		PASSWORD_MIN_LENGTH:                util.StringPointerOrEmpty(plan.PasswordMinLength),
-		PASSWORD_MAX_LENGTH:                util.StringPointerOrEmpty(plan.PasswordMaxLength),
-		PASSWORD_NOOFCAPSALPHA:             util.StringPointerOrEmpty(plan.PasswordNoofcapsalpha),
-		PASSWORD_NOOFDIGITS:                util.StringPointerOrEmpty(plan.PasswordNoofdigits),
-		PASSWORD_NOOFSPLCHARS:              util.StringPointerOrEmpty(plan.PasswordNoofsplchars),
-		HANAREFTABLEJSON:                   util.StringPointerOrEmpty(plan.Hanareftablejson),
-		ENABLEACCOUNTJSON:                  util.StringPointerOrEmpty(plan.Enableaccountjson),
-		UPDATEACCOUNTJSON:                  util.StringPointerOrEmpty(plan.Updateaccountjson),
-		USERIMPORTJSON:                     util.StringPointerOrEmpty(plan.Userimportjson),
-		STATUS_THRESHOLD_CONFIG:            util.StringPointerOrEmpty(plan.StatusThresholdConfig),
-		SETCUASYSTEM:                       util.StringPointerOrEmpty(plan.Setcuasystem),
-		FIREFIGHTERID_GRANT_ACCESS_JSON:    util.StringPointerOrEmpty(plan.FirefighteridGrantAccessJson),
-		FIREFIGHTERID_REVOKE_ACCESS_JSON:   util.StringPointerOrEmpty(plan.FirefighteridRevokeAccessJson),
-		MODIFYUSERDATAJSON:                 util.StringPointerOrEmpty(plan.Modifyuserdatajson),
-		EXTERNAL_SOD_EVAL_JSON:             util.StringPointerOrEmpty(plan.ExternalSodEvalJson),
-		EXTERNAL_SOD_EVAL_JSON_DETAIL:      util.StringPointerOrEmpty(plan.ExternalSodEvalJsonDetail),
-		LOGS_TABLE_FILTER:                  util.StringPointerOrEmpty(plan.LogsTableFilter),
-		PAM_CONFIG:                         util.StringPointerOrEmpty(plan.PamConfig),
-		SAPTABLE_FILTER_LANG:               util.StringPointerOrEmpty(plan.SaptableFilterLang),
-		ALTERNATE_OUTPUT_PARAMETER_ET_DATA: util.StringPointerOrEmpty(plan.AlternateOutputParameterEtData),
-		AUDIT_LOG_JSON:                     util.StringPointerOrEmpty(plan.AuditLogJson),
-		ECCORS4HANA:                        util.StringPointerOrEmpty(plan.EccOrS4Hana),
-		DATA_IMPORT_FILTER:                 util.StringPointerOrEmpty(plan.DataImportFilter),
-		ConfigJSON:                         util.StringPointerOrEmpty(plan.Configjson),
+		PROV_JCO_LANG:                      util.StringPointerForUpdate(plan.ProvJcoLang, state.ProvJcoLang),
+		PROVJCOR3NAME:                      util.StringPointerForUpdate(plan.ProvJcoR3Name, state.ProvJcoR3Name),
+		PROV_JCO_MSHOST:                    util.StringPointerForUpdate(plan.ProvJcoMshost, state.ProvJcoMshost),
+		PROV_JCO_MSSERV:                    util.StringPointerForUpdate(plan.ProvJcoMsserv, state.ProvJcoMsserv),
+		PROV_JCO_GROUP:                     util.StringPointerForUpdate(plan.ProvJcoGroup, state.ProvJcoGroup),
+		PROV_CUA_ENABLED:                   util.StringPointerForUpdate(plan.ProvCuaEnabled, state.ProvCuaEnabled),
+		PROV_CUA_SNC:                       util.StringPointerForUpdate(plan.ProvCuaSnc, state.ProvCuaSnc),
+		RESET_PWD_FOR_NEWACCOUNT:           util.StringPointerForUpdate(plan.ResetPwdForNewaccount, state.ResetPwdForNewaccount),
+		ENFORCEPASSWORDCHANGE:              util.StringPointerForUpdate(plan.Enforcepasswordchange, state.Enforcepasswordchange),
+		PASSWORD_MIN_LENGTH:                util.StringPointerForUpdate(plan.PasswordMinLength, state.PasswordMinLength),
+		PASSWORD_MAX_LENGTH:                util.StringPointerForUpdate(plan.PasswordMaxLength, state.PasswordMaxLength),
+		PASSWORD_NOOFCAPSALPHA:             util.StringPointerForUpdate(plan.PasswordNoofcapsalpha, state.PasswordNoofcapsalpha),
+		PASSWORD_NOOFDIGITS:                util.StringPointerForUpdate(plan.PasswordNoofdigits, state.PasswordNoofdigits),
+		PASSWORD_NOOFSPLCHARS:              util.StringPointerForUpdate(plan.PasswordNoofsplchars, state.PasswordNoofsplchars),
+		HANAREFTABLEJSON:                   util.StringPointerForUpdate(plan.Hanareftablejson, state.Hanareftablejson),
+		ENABLEACCOUNTJSON:                  util.StringPointerForUpdate(plan.Enableaccountjson, state.Enableaccountjson),
+		UPDATEACCOUNTJSON:                  util.StringPointerForUpdate(plan.Updateaccountjson, state.Updateaccountjson),
+		USERIMPORTJSON:                     util.StringPointerForUpdate(plan.Userimportjson, state.Userimportjson),
+		STATUS_THRESHOLD_CONFIG:            util.StringPointerForUpdate(plan.StatusThresholdConfig, state.StatusThresholdConfig),
+		SETCUASYSTEM:                       util.StringPointerForUpdate(plan.Setcuasystem, state.Setcuasystem),
+		FIREFIGHTERID_GRANT_ACCESS_JSON:    util.StringPointerForUpdate(plan.FirefighteridGrantAccessJson, state.FirefighteridGrantAccessJson),
+		FIREFIGHTERID_REVOKE_ACCESS_JSON:   util.StringPointerForUpdate(plan.FirefighteridRevokeAccessJson, state.FirefighteridRevokeAccessJson),
+		MODIFYUSERDATAJSON:                 util.StringPointerForUpdate(plan.Modifyuserdatajson, state.Modifyuserdatajson),
+		EXTERNAL_SOD_EVAL_JSON:             util.StringPointerForUpdate(plan.ExternalSodEvalJson, state.ExternalSodEvalJson),
+		EXTERNAL_SOD_EVAL_JSON_DETAIL:      util.StringPointerForUpdate(plan.ExternalSodEvalJsonDetail, state.ExternalSodEvalJsonDetail),
+		LOGS_TABLE_FILTER:                  util.StringPointerForUpdate(plan.LogsTableFilter, state.LogsTableFilter),
+		PAM_CONFIG:                         util.StringPointerForUpdate(plan.PamConfig, state.PamConfig),
+		SAPTABLE_FILTER_LANG:               util.StringPointerForUpdate(plan.SaptableFilterLang, state.SaptableFilterLang),
+		ALTERNATE_OUTPUT_PARAMETER_ET_DATA: util.StringPointerForUpdate(plan.AlternateOutputParameterEtData, state.AlternateOutputParameterEtData),
+		AUDIT_LOG_JSON:                     util.StringPointerForUpdate(plan.AuditLogJson, state.AuditLogJson),
+		ECCORS4HANA:                        util.StringPointerForUpdate(plan.EccOrS4Hana, state.EccOrS4Hana),
+		DATA_IMPORT_FILTER:                 util.StringPointerForUpdate(plan.DataImportFilter, state.DataImportFilter),
+		ConfigJSON:                         util.StringPointerForUpdate(plan.Configjson, state.Configjson),
 
-		ROLE_DEFAULT_DATE: util.StringPointerOrEmpty(plan.RoleDefaultDate),
+		ROLE_DEFAULT_DATE: util.StringPointerForUpdate(plan.RoleDefaultDate, state.RoleDefaultDate),
 	}
 
 	if plan.VaultConnection.ValueString() != "" {
@@ -847,70 +794,70 @@ func (r *SapConnectionResource) UpdateModelFromReadResponse(state *SapConnectorR
 	state.ID = types.StringValue(fmt.Sprintf("%d", *apiResp.SAPConnectionResponse.Connectionkey))
 
 	// Update all fields from API response
-	state.ConnectionName = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionname)
-	state.Description = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Description)
-	state.DefaultSavRoles = PreserveOrderIfSemanticallyEqual(state.DefaultSavRoles, util.SafeStringDatasource(apiResp.SAPConnectionResponse.Defaultsavroles))
-	state.EmailTemplate = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Emailtemplate)
-	state.Createaccountjson = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.CREATEACCOUNTJSON)
-	state.AuditLogJson = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.AUDIT_LOG_JSON)
-	state.SaptableFilterLang = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.SAPTABLE_FILTER_LANG)
-	state.PasswordNoofsplchars = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.PASSWORD_NOOFSPLCHARS)
-	state.Terminatedusergroup = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.TERMINATEDUSERGROUP)
-	state.LogsTableFilter = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.LOGS_TABLE_FILTER)
-	state.EccOrS4Hana = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.ECCORS4HANA)
-	state.FirefighteridRevokeAccessJson = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.FIREFIGHTERID_REVOKE_ACCESS_JSON)
-	state.Configjson = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.ConfigJSON)
-	state.FirefighteridGrantAccessJson = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.FIREFIGHTERID_GRANT_ACCESS_JSON)
-	state.JcoSncLibrary = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.JCO_SNC_LIBRARY)
-	state.JcoR3Name = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.JCOR3NAME)
-	state.ExternalSodEvalJson = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.EXTERNAL_SOD_EVAL_JSON)
-	state.JcoAshost = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.JCO_ASHOST)
-	state.PasswordNoofdigits = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.PASSWORD_NOOFDIGITS)
-	state.ProvJcoMshost = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.PROV_JCO_MSHOST)
-	state.PamConfig = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.PAM_CONFIG)
-	state.JcoSncMyname = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.JCO_SNC_MYNAME)
-	state.Enforcepasswordchange = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.ENFORCEPASSWORDCHANGE)
-	state.JcoUser = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.JCO_USER)
-	state.JcoSncMode = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.JCO_SNC_MODE)
-	state.ProvJcoMsserv = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.PROV_JCO_MSSERV)
-	state.Hanareftablejson = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.HANAREFTABLEJSON)
-	state.PasswordMinLength = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.PASSWORD_MIN_LENGTH)
-	state.JcoClient = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.JCO_CLIENT)
-	state.TerminatedUserRoleAction = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.TERMINATED_USER_ROLE_ACTION)
-	state.ResetPwdForNewaccount = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.RESET_PWD_FOR_NEWACCOUNT)
-	state.ProvJcoClient = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.PROV_JCO_CLIENT)
-	state.Snc = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.SNC)
-	state.JcoMsserv = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.JCO_MSSERV)
-	state.ProvCuaSnc = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.PROV_CUA_SNC)
-	state.ProvJcoUser = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.PROV_JCO_USER)
-	state.JcoLang = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.JCO_LANG)
-	state.JcoSncPartnername = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.JCO_SNC_PARTNERNAME)
-	state.StatusThresholdConfig = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.STATUS_THRESHOLD_CONFIG)
-	state.ProvJcoSysnr = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.PROV_JCO_SYSNR)
-	state.Setcuasystem = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.SETCUASYSTEM)
-	state.Messageserver = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.MESSAGESERVER)
-	state.ProvJcoAshost = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.PROV_JCO_ASHOST)
-	state.ProvJcoGroup = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.PROV_JCO_GROUP)
-	state.ProvCuaEnabled = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.PROV_CUA_ENABLED)
-	state.JcoMshost = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.JCO_MSHOST)
-	state.ProvJcoR3Name = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.PROVJCOR3NAME)
-	state.PasswordNoofcapsalpha = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.PASSWORD_NOOFCAPSALPHA)
-	state.Modifyuserdatajson = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.MODIFYUSERDATAJSON)
-	state.JcoSncQop = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.JCO_SNC_QOP)
-	state.Tables = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.TABLES)
-	state.ProvJcoLang = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.PROV_JCO_LANG)
-	state.JcoSysnr = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.JCO_SYSNR)
-	state.ExternalSodEvalJsonDetail = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.EXTERNAL_SOD_EVAL_JSON_DETAIL)
-	state.DataImportFilter = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.DATA_IMPORT_FILTER)
-	state.Enableaccountjson = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.ENABLEACCOUNTJSON)
-	state.AlternateOutputParameterEtData = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.ALTERNATE_OUTPUT_PARAMETER_ET_DATA)
-	state.JcoGroup = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.JCO_GROUP)
-	state.PasswordMaxLength = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.PASSWORD_MAX_LENGTH)
-	state.Userimportjson = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.USERIMPORTJSON)
-	state.Systemname = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.SYSTEMNAME)
-	state.Updateaccountjson = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.UPDATEACCOUNTJSON)
+	state.ConnectionName = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionname)
+	state.Description = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Description)
+	state.DefaultSavRoles = PreserveOrderIfSemanticallyEqual(state.DefaultSavRoles, util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Defaultsavroles))
+	state.EmailTemplate = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Emailtemplate)
+	state.Createaccountjson = NormalizeJSONStringValue(state.Createaccountjson, util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.CREATEACCOUNTJSON))
+	state.AuditLogJson = NormalizeJSONStringValue(state.AuditLogJson, util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.AUDIT_LOG_JSON))
+	state.SaptableFilterLang = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.SAPTABLE_FILTER_LANG)
+	state.PasswordNoofsplchars = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.PASSWORD_NOOFSPLCHARS)
+	state.Terminatedusergroup = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.TERMINATEDUSERGROUP)
+	state.LogsTableFilter = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.LOGS_TABLE_FILTER)
+	state.EccOrS4Hana = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.ECCORS4HANA)
+	state.FirefighteridRevokeAccessJson = NormalizeJSONStringValue(state.FirefighteridRevokeAccessJson, util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.FIREFIGHTERID_REVOKE_ACCESS_JSON))
+	state.Configjson = NormalizeJSONStringValue(state.Configjson, util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.ConfigJSON))
+	state.FirefighteridGrantAccessJson = NormalizeJSONStringValue(state.FirefighteridGrantAccessJson, util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.FIREFIGHTERID_GRANT_ACCESS_JSON))
+	state.JcoSncLibrary = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.JCO_SNC_LIBRARY)
+	state.JcoR3Name = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.JCOR3NAME)
+	state.ExternalSodEvalJson = NormalizeJSONStringValue(state.ExternalSodEvalJson, util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.EXTERNAL_SOD_EVAL_JSON))
+	state.JcoAshost = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.JCO_ASHOST)
+	state.PasswordNoofdigits = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.PASSWORD_NOOFDIGITS)
+	state.ProvJcoMshost = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.PROV_JCO_MSHOST)
+	state.PamConfig = NormalizeJSONStringValue(state.PamConfig, util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.PAM_CONFIG))
+	state.JcoSncMyname = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.JCO_SNC_MYNAME)
+	state.Enforcepasswordchange = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.ENFORCEPASSWORDCHANGE)
+	state.JcoUser = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.JCO_USER)
+	state.JcoSncMode = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.JCO_SNC_MODE)
+	state.ProvJcoMsserv = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.PROV_JCO_MSSERV)
+	state.Hanareftablejson = NormalizeJSONStringValue(state.Hanareftablejson, util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.HANAREFTABLEJSON))
+	state.PasswordMinLength = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.PASSWORD_MIN_LENGTH)
+	state.JcoClient = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.JCO_CLIENT)
+	state.TerminatedUserRoleAction = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.TERMINATED_USER_ROLE_ACTION)
+	state.ResetPwdForNewaccount = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.RESET_PWD_FOR_NEWACCOUNT)
+	state.ProvJcoClient = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.PROV_JCO_CLIENT)
+	state.Snc = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.SNC)
+	state.JcoMsserv = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.JCO_MSSERV)
+	state.ProvCuaSnc = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.PROV_CUA_SNC)
+	state.ProvJcoUser = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.PROV_JCO_USER)
+	state.JcoLang = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.JCO_LANG)
+	state.JcoSncPartnername = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.JCO_SNC_PARTNERNAME)
+	state.StatusThresholdConfig = NormalizeJSONStringValue(state.StatusThresholdConfig, util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.STATUS_THRESHOLD_CONFIG))
+	state.ProvJcoSysnr = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.PROV_JCO_SYSNR)
+	state.Setcuasystem = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.SETCUASYSTEM)
+	state.Messageserver = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.MESSAGESERVER)
+	state.ProvJcoAshost = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.PROV_JCO_ASHOST)
+	state.ProvJcoGroup = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.PROV_JCO_GROUP)
+	state.ProvCuaEnabled = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.PROV_CUA_ENABLED)
+	state.JcoMshost = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.JCO_MSHOST)
+	state.ProvJcoR3Name = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.PROVJCOR3NAME)
+	state.PasswordNoofcapsalpha = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.PASSWORD_NOOFCAPSALPHA)
+	state.Modifyuserdatajson = NormalizeJSONStringValue(state.Modifyuserdatajson, util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.MODIFYUSERDATAJSON))
+	state.JcoSncQop = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.JCO_SNC_QOP)
+	state.Tables = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.TABLES)
+	state.ProvJcoLang = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.PROV_JCO_LANG)
+	state.JcoSysnr = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.JCO_SYSNR)
+	state.ExternalSodEvalJsonDetail = NormalizeJSONStringValue(state.ExternalSodEvalJsonDetail, util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.EXTERNAL_SOD_EVAL_JSON_DETAIL))
+	state.DataImportFilter = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.DATA_IMPORT_FILTER)
+	state.Enableaccountjson = NormalizeJSONStringValue(state.Enableaccountjson, util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.ENABLEACCOUNTJSON))
+	state.AlternateOutputParameterEtData = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.ALTERNATE_OUTPUT_PARAMETER_ET_DATA)
+	state.JcoGroup = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.JCO_GROUP)
+	state.PasswordMaxLength = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.PASSWORD_MAX_LENGTH)
+	state.Userimportjson = NormalizeJSONStringValue(state.Userimportjson, util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.USERIMPORTJSON))
+	state.Systemname = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.SYSTEMNAME)
+	state.Updateaccountjson = NormalizeJSONStringValue(state.Updateaccountjson, util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.UPDATEACCOUNTJSON))
 
-	state.RoleDefaultDate = util.SafeStringDatasource(apiResp.SAPConnectionResponse.Connectionattributes.ROLE_DEFAULT_DATE)
+	state.RoleDefaultDate = util.SafeStringNullIfEmpty(apiResp.SAPConnectionResponse.Connectionattributes.ROLE_DEFAULT_DATE)
 }
 
 func (r *SapConnectionResource) ValidateSAPConnectionResponse(apiResp *openapi.GetConnectionDetailsResponse) error {
@@ -920,7 +867,7 @@ func (r *SapConnectionResource) ValidateSAPConnectionResponse(apiResp *openapi.G
 	return nil
 }
 
-func (r *SapConnectionResource) UpdateSAPConnection(ctx context.Context, plan *SapConnectorResourceModel, config *SapConnectorResourceModel) (*openapi.CreateOrUpdateResponse, error) {
+func (r *SapConnectionResource) UpdateSAPConnection(ctx context.Context, plan *SapConnectorResourceModel, config *SapConnectorResourceModel, state *SapConnectorResourceModel) (*openapi.CreateOrUpdateResponse, error) {
 	connectionName := plan.ConnectionName.ValueString()
 	opCtx := errorsutil.CreateOperationContext(errorsutil.ConnectorTypeSAP, "update", connectionName)
 
@@ -932,7 +879,7 @@ func (r *SapConnectionResource) UpdateSAPConnection(ctx context.Context, plan *S
 	// Build SAP connection update request
 	tflog.Debug(logCtx, "Building SAP connection update request")
 
-	sapConn := r.BuildSAPConnector(plan, config)
+	sapConn := r.BuildSAPConnector(plan, config, state)
 
 	sapConnRequest := openapi.CreateOrUpdateRequest{
 		SAPConnector: &sapConn,
@@ -1182,7 +1129,7 @@ func (r *SapConnectionResource) Update(ctx context.Context, req resource.UpdateR
 	ctx = opCtx.AddContextToLogger(ctx)
 
 	// Use interface pattern instead of direct API client creation
-	updateResp, err := r.UpdateSAPConnection(ctx, &plan, &config)
+	updateResp, err := r.UpdateSAPConnection(ctx, &plan, &config, &state)
 	if err != nil {
 		opCtx.LogOperationError(ctx, "SAP connection update failed", "", err)
 		resp.Diagnostics.AddError(

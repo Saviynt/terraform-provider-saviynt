@@ -96,7 +96,6 @@ func GithubRestConnectorResourceSchema() map[string]schema.Attribute {
 		},
 		"import_account_ent_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Property for ImportAccountEntJSON",
 		},
 		"access_tokens": schema.StringAttribute{
@@ -117,12 +116,10 @@ func GithubRestConnectorResourceSchema() map[string]schema.Attribute {
 		},
 		"organization_list": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Property for ORGANIZATION_LIST",
 		},
 		"status_threshold_config": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Property for STATUS_THRESHOLD_CONFIG",
 		},
 	}
@@ -284,7 +281,7 @@ func (r *GithubRestConnectionResource) CreateGithubRestConnection(ctx context.Co
 		return nil, errorsutil.CreateStandardError(errorsutil.ConnectorTypeGithubREST, errorCode, "create", connectionName, nil)
 	}
 
-	githubRestConn := r.BuildGithubRestConnector(plan, config)
+	githubRestConn := r.BuildGithubRestConnector(plan, config, nil)
 	githubRestConnRequest := openapi.CreateOrUpdateRequest{
 		GithubRESTConnector: &githubRestConn,
 	}
@@ -331,7 +328,10 @@ func (r *GithubRestConnectionResource) CreateGithubRestConnection(ctx context.Co
 	return apiResp, nil
 }
 
-func (r *GithubRestConnectionResource) BuildGithubRestConnector(plan *GithubRestConnectorResourceModel, config *GithubRestConnectorResourceModel) openapi.GithubRESTConnector {
+func (r *GithubRestConnectionResource) BuildGithubRestConnector(plan *GithubRestConnectorResourceModel, config *GithubRestConnectorResourceModel, state *GithubRestConnectorResourceModel) openapi.GithubRESTConnector {
+	if state == nil {
+		state = &GithubRestConnectorResourceModel{}
+	}
 	var connectionJson string
 	if !config.ConnectionJSON.IsNull() && !config.ConnectionJSON.IsUnknown() {
 		connectionJson = config.ConnectionJSON.ValueString()
@@ -350,15 +350,15 @@ func (r *GithubRestConnectionResource) BuildGithubRestConnector(plan *GithubRest
 		BaseConnector: openapi.BaseConnector{
 			Connectiontype:        "GithubRest",
 			ConnectionName:        plan.ConnectionName.ValueString(),
-			ConnectionDescription: util.StringPointerOrEmpty(plan.Description),
-			DefaultSavRole:        util.StringPointerOrEmpty(plan.DefaultSavRoles),
-			EmailTemplate:         util.StringPointerOrEmpty(plan.EmailTemplate),
+			ConnectionDescription: util.StringPointerForUpdate(plan.Description, state.Description),
+			DefaultSavRole:        util.StringPointerForUpdate(plan.DefaultSavRoles, state.DefaultSavRoles),
+			EmailTemplate:         util.StringPointerForUpdate(plan.EmailTemplate, state.EmailTemplate),
 		},
 		ConnectionJSON:          util.StringPointerOrEmpty(types.StringValue(connectionJson)),
-		ImportAccountEntJSON:    util.StringPointerOrEmpty(plan.ImportAccountEntJSON),
+		ImportAccountEntJSON:    util.StringPointerForUpdate(plan.ImportAccountEntJSON, state.ImportAccountEntJSON),
 		ACCESS_TOKENS:           util.StringPointerOrEmpty(types.StringValue(accessTokens)),
-		ORGANIZATION_LIST:       util.StringPointerOrEmpty(plan.Organization_List),
-		STATUS_THRESHOLD_CONFIG: util.StringPointerOrEmpty(plan.Status_Threshold_Config),
+		ORGANIZATION_LIST:       util.StringPointerForUpdate(plan.Organization_List, state.Organization_List),
+		STATUS_THRESHOLD_CONFIG: util.StringPointerForUpdate(plan.Status_Threshold_Config, state.Status_Threshold_Config),
 	}
 
 	if plan.VaultConnection.ValueString() != "" {
@@ -513,13 +513,13 @@ func (r *GithubRestConnectionResource) UpdateModelFromReadResponse(state *Github
 	state.ID = types.StringValue(fmt.Sprintf("%d", *apiResp.GithubRESTConnectionResponse.Connectionkey))
 
 	// Update all fields from API response
-	state.ConnectionName = util.SafeStringDatasource(apiResp.GithubRESTConnectionResponse.Connectionname)
-	state.Description = util.SafeStringDatasource(apiResp.GithubRESTConnectionResponse.Description)
-	state.DefaultSavRoles = PreserveOrderIfSemanticallyEqual(state.DefaultSavRoles, util.SafeStringDatasource(apiResp.GithubRESTConnectionResponse.Defaultsavroles))
-	state.EmailTemplate = util.SafeStringDatasource(apiResp.GithubRESTConnectionResponse.Emailtemplate)
-	state.ImportAccountEntJSON = util.SafeStringDatasource(apiResp.GithubRESTConnectionResponse.Connectionattributes.ImportAccountEntJSON)
-	state.Organization_List = util.SafeStringDatasource(apiResp.GithubRESTConnectionResponse.Connectionattributes.ORGANIZATION_LIST)
-	state.Status_Threshold_Config = util.SafeStringDatasource(apiResp.GithubRESTConnectionResponse.Connectionattributes.STATUS_THRESHOLD_CONFIG)
+	state.ConnectionName = util.SafeStringNullIfEmpty(apiResp.GithubRESTConnectionResponse.Connectionname)
+	state.Description = util.SafeStringNullIfEmpty(apiResp.GithubRESTConnectionResponse.Description)
+	state.DefaultSavRoles = PreserveOrderIfSemanticallyEqual(state.DefaultSavRoles, util.SafeStringNullIfEmpty(apiResp.GithubRESTConnectionResponse.Defaultsavroles))
+	state.EmailTemplate = util.SafeStringNullIfEmpty(apiResp.GithubRESTConnectionResponse.Emailtemplate)
+	state.ImportAccountEntJSON = NormalizeJSONStringValue(state.ImportAccountEntJSON, util.SafeStringNullIfEmpty(apiResp.GithubRESTConnectionResponse.Connectionattributes.ImportAccountEntJSON))
+	state.Organization_List = util.SafeStringNullIfEmpty(apiResp.GithubRESTConnectionResponse.Connectionattributes.ORGANIZATION_LIST)
+	state.Status_Threshold_Config = NormalizeJSONStringValue(state.Status_Threshold_Config, util.SafeStringNullIfEmpty(apiResp.GithubRESTConnectionResponse.Connectionattributes.STATUS_THRESHOLD_CONFIG))
 }
 
 func (r *GithubRestConnectionResource) ValidateGithubRestConnectionResponse(apiResp *openapi.GetConnectionDetailsResponse) error {
@@ -604,7 +604,7 @@ func (r *GithubRestConnectionResource) Update(ctx context.Context, req resource.
 	ctx = opCtx.AddContextToLogger(ctx)
 
 	// Use interface pattern instead of direct API client creation
-	updateResp, err := r.UpdateGithubRestConnection(ctx, &plan, &config)
+	updateResp, err := r.UpdateGithubRestConnection(ctx, &plan, &config, &state)
 	if err != nil {
 		opCtx.LogOperationError(ctx, "GitHub REST connection update failed", "", err)
 		resp.Diagnostics.AddError(
@@ -648,7 +648,7 @@ func (r *GithubRestConnectionResource) Update(ctx context.Context, req resource.
 		map[string]interface{}{"connection_key": plan.ConnectionKey.ValueInt64()})
 }
 
-func (r *GithubRestConnectionResource) UpdateGithubRestConnection(ctx context.Context, plan *GithubRestConnectorResourceModel, config *GithubRestConnectorResourceModel) (*openapi.CreateOrUpdateResponse, error) {
+func (r *GithubRestConnectionResource) UpdateGithubRestConnection(ctx context.Context, plan *GithubRestConnectorResourceModel, config *GithubRestConnectorResourceModel, state *GithubRestConnectorResourceModel) (*openapi.CreateOrUpdateResponse, error) {
 	connectionName := plan.ConnectionName.ValueString()
 	opCtx := errorsutil.CreateOperationContext(errorsutil.ConnectorTypeGithubREST, "update", connectionName)
 
@@ -657,7 +657,7 @@ func (r *GithubRestConnectionResource) UpdateGithubRestConnection(ctx context.Co
 
 	opCtx.LogOperationStart(logCtx, "Starting GitHub REST connection update")
 
-	githubRestConn := r.BuildGithubRestConnector(plan, config)
+	githubRestConn := r.BuildGithubRestConnector(plan, config, state)
 
 	githubRestConnRequest := openapi.CreateOrUpdateRequest{
 		GithubRESTConnector: &githubRestConn,

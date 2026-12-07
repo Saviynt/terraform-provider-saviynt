@@ -46,7 +46,7 @@ var requestFormDisplayToUpdateValue = map[string]string{
 	"Request Form Radio Button":            "RADIOBUTN",
 	"Request Form CheckBox":                "CHECKBOXN",
 	"Request Form Read Only Table":         "READONLYTABLE",
-	// "NONE_BUT_CREATETASK" (int value 9) is not explicitly mapped in response, so not included
+	"Request Form None But Create Task":    "NONE_BUT_CREATETASK",
 }
 
 func TranslateValueWithDefault(input string) *string {

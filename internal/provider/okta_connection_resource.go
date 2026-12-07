@@ -109,22 +109,18 @@ func OktaConnectorSchema() map[string]schema.Attribute {
 		},
 		"account_field_mappings": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Maps Okta user fields to Saviynt account fields.",
 		},
 		"user_field_mappings": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: " Maps Okta user fields to Saviynt user fields.",
 		},
 		"entitlement_types_mappings": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: " Maps Okta entitlements to Saviynt entitlement types.",
 		},
 		"import_inactive_apps": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: " Controls import of inactive/disabled Okta applications.",
 		},
 		"okta_application_securitysystem": schema.StringAttribute{
@@ -133,42 +129,34 @@ func OktaConnectorSchema() map[string]schema.Attribute {
 		},
 		"okta_groups_filter": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Filter criteria for selective group import from Okta.",
 		},
 		"app_account_field_mappings": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Maps Okta application user fields to Saviynt account field.",
 		},
 		"status_threshold_config": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON config for status mapping, thresholds, and bulk operation safety controls.",
 		},
 		"audit_filter": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Filter for importing specific audit events.",
 		},
 		"modify_user_data_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: " JSON configuration for user data modification operations during provisioning.",
 		},
 		"activate_endpoint": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Auto-enables disabled endpoints based on application status.",
 		},
 		"config_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "General connector configuration including timeouts, retries, and connector-specific settings.",
 		},
 		"pam_config": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Privileged Access Management configuration for PAM operations and bootstrap processes.",
 		},
 	}
@@ -232,7 +220,10 @@ func (r *OktaConnectionResource) SetProvider(provider client.SaviyntProviderInte
 	r.provider = provider
 }
 
-func (r *OktaConnectionResource) BuildOktaConnector(plan *OktaConnectorResourceModel, config *OktaConnectorResourceModel) openapi.OktaConnector {
+func (r *OktaConnectionResource) BuildOktaConnector(plan *OktaConnectorResourceModel, config *OktaConnectorResourceModel, state *OktaConnectorResourceModel) openapi.OktaConnector {
+	if state == nil {
+		state = &OktaConnectorResourceModel{}
+	}
 	var authToken string
 	if !config.AuthToken.IsNull() && !config.AuthToken.IsUnknown() {
 		authToken = config.AuthToken.ValueString()
@@ -246,27 +237,27 @@ func (r *OktaConnectionResource) BuildOktaConnector(plan *OktaConnectorResourceM
 			Connectiontype: "Okta",
 			ConnectionName: plan.ConnectionName.ValueString(),
 			//optional field
-			ConnectionDescription: util.StringPointerOrEmpty(plan.Description),
-			DefaultSavRole:        util.StringPointerOrEmpty(plan.DefaultSavRoles),
-			EmailTemplate:         util.StringPointerOrEmpty(plan.EmailTemplate),
+			ConnectionDescription: util.StringPointerForUpdate(plan.Description, state.Description),
+			DefaultSavRole:        util.StringPointerForUpdate(plan.DefaultSavRoles, state.DefaultSavRoles),
+			EmailTemplate:         util.StringPointerForUpdate(plan.EmailTemplate, state.EmailTemplate),
 		},
 		//required field
 		IMPORTURL:                       plan.ImportUrl.ValueString(),
 		AUTHTOKEN:                       authToken,
 		OKTA_APPLICATION_SECURITYSYSTEM: plan.OktaApplicationSecuritySystem.ValueString(),
 		//optional field
-		ACCOUNTFIELDMAPPINGS:     util.StringPointerOrEmpty(plan.AccountFieldMappings),
-		USERFIELDMAPPINGS:        util.StringPointerOrEmpty(plan.UserFieldMappings),
-		ENTITLEMENTTYPESMAPPINGS: util.StringPointerOrEmpty(plan.EntitlementTypesMappings),
-		IMPORT_INACTIVE_APPS:     util.StringPointerOrEmpty(plan.ImportInactiveApps),
-		OKTA_GROUPS_FILTER:       util.StringPointerOrEmpty(plan.OktaGroupsFilter),
-		APPACCOUNTFIELDMAPPINGS:  util.StringPointerOrEmpty(plan.AppAccountFieldMappings),
-		STATUS_THRESHOLD_CONFIG:  util.StringPointerOrEmpty(plan.StatusThresholdConfig),
-		AUDIT_FILTER:             util.StringPointerOrEmpty(plan.AuditFilter),
-		MODIFYUSERDATAJSON:       util.StringPointerOrEmpty(plan.ModifyUserDataJson),
-		ACTIVATE_ENDPOINT:        util.StringPointerOrEmpty(plan.ActivateEndpoint),
-		ConfigJSON:               util.StringPointerOrEmpty(plan.ConfigJson),
-		PAM_CONFIG:               util.StringPointerOrEmpty(plan.PamConfig),
+		ACCOUNTFIELDMAPPINGS:     util.StringPointerForUpdate(plan.AccountFieldMappings, state.AccountFieldMappings),
+		USERFIELDMAPPINGS:        util.StringPointerForUpdate(plan.UserFieldMappings, state.UserFieldMappings),
+		ENTITLEMENTTYPESMAPPINGS: util.StringPointerForUpdate(plan.EntitlementTypesMappings, state.EntitlementTypesMappings),
+		IMPORT_INACTIVE_APPS:     util.StringPointerForUpdate(plan.ImportInactiveApps, state.ImportInactiveApps),
+		OKTA_GROUPS_FILTER:       util.StringPointerForUpdate(plan.OktaGroupsFilter, state.OktaGroupsFilter),
+		APPACCOUNTFIELDMAPPINGS:  util.StringPointerForUpdate(plan.AppAccountFieldMappings, state.AppAccountFieldMappings),
+		STATUS_THRESHOLD_CONFIG:  util.StringPointerForUpdate(plan.StatusThresholdConfig, state.StatusThresholdConfig),
+		AUDIT_FILTER:             util.StringPointerForUpdate(plan.AuditFilter, state.AuditFilter),
+		MODIFYUSERDATAJSON:       util.StringPointerForUpdate(plan.ModifyUserDataJson, state.ModifyUserDataJson),
+		ACTIVATE_ENDPOINT:        util.StringPointerForUpdate(plan.ActivateEndpoint, state.ActivateEndpoint),
+		ConfigJSON:               util.StringPointerForUpdate(plan.ConfigJson, state.ConfigJson),
+		PAM_CONFIG:               util.StringPointerForUpdate(plan.PamConfig, state.PamConfig),
 	}
 
 	if plan.VaultConnection.ValueString() != "" {
@@ -351,7 +342,7 @@ func (r *OktaConnectionResource) CreateOktaConnection(ctx context.Context, plan 
 	// 	return nil, fmt.Errorf("either auth_token or auth_token_wo must be set")
 	// }
 
-	oktaConn := r.BuildOktaConnector(plan, config)
+	oktaConn := r.BuildOktaConnector(plan, config, nil)
 	createReq := openapi.CreateOrUpdateRequest{
 		OktaConnector: &oktaConn,
 	}
@@ -462,7 +453,7 @@ func (r *OktaConnectionResource) ReadOktaConnection(ctx context.Context, connect
 	return apiResp, nil
 }
 
-func (r *OktaConnectionResource) UpdateOktaConnection(ctx context.Context, plan *OktaConnectorResourceModel, config *OktaConnectorResourceModel) (*openapi.CreateOrUpdateResponse, error) {
+func (r *OktaConnectionResource) UpdateOktaConnection(ctx context.Context, plan *OktaConnectorResourceModel, config *OktaConnectorResourceModel, state *OktaConnectorResourceModel) (*openapi.CreateOrUpdateResponse, error) {
 	connectionName := plan.ConnectionName.ValueString()
 	opCtx := errorsutil.CreateOperationContext(errorsutil.ConnectorTypeOkta, "update", connectionName)
 
@@ -478,7 +469,7 @@ func (r *OktaConnectionResource) UpdateOktaConnection(ctx context.Context, plan 
 	// 	return nil, fmt.Errorf("either auth_token or auth_token_wo must be set")
 	// }
 
-	oktaConn := r.BuildOktaConnector(plan, config)
+	oktaConn := r.BuildOktaConnector(plan, config, state)
 
 	updateReq := openapi.CreateOrUpdateRequest{
 		OktaConnector: &oktaConn,
@@ -529,24 +520,24 @@ func (r *OktaConnectionResource) UpdateOktaConnection(ctx context.Context, plan 
 func (r *OktaConnectionResource) UpdateModelFromReadResponse(state *OktaConnectorResourceModel, apiResp *openapi.GetConnectionDetailsResponse) {
 	state.ConnectionKey = types.Int64Value(int64(*apiResp.OktaConnectionResponse.Connectionkey))
 	state.ID = types.StringValue(fmt.Sprintf("%d", *apiResp.OktaConnectionResponse.Connectionkey))
-	state.ConnectionName = util.SafeStringDatasource(apiResp.OktaConnectionResponse.Connectionname)
-	state.Description = util.SafeStringDatasource(apiResp.OktaConnectionResponse.Description)
-	state.DefaultSavRoles = PreserveOrderIfSemanticallyEqual(state.DefaultSavRoles, util.SafeStringDatasource(apiResp.OktaConnectionResponse.Defaultsavroles))
-	state.EmailTemplate = util.SafeStringDatasource(apiResp.OktaConnectionResponse.Emailtemplate)
-	state.ImportUrl = util.SafeStringDatasource(apiResp.OktaConnectionResponse.Connectionattributes.IMPORTURL)
-	state.OktaApplicationSecuritySystem = util.SafeStringDatasource(apiResp.OktaConnectionResponse.Connectionattributes.OKTA_APPLICATION_SECURITYSYSTEM)
-	state.AccountFieldMappings = util.SafeStringDatasource(apiResp.OktaConnectionResponse.Connectionattributes.ACCOUNTFIELDMAPPINGS)
-	state.UserFieldMappings = util.SafeStringDatasource(apiResp.OktaConnectionResponse.Connectionattributes.USERFIELDMAPPINGS)
-	state.EntitlementTypesMappings = util.SafeStringDatasource(apiResp.OktaConnectionResponse.Connectionattributes.ENTITLEMENTTYPESMAPPINGS)
-	state.ImportInactiveApps = util.SafeStringDatasource(apiResp.OktaConnectionResponse.Connectionattributes.IMPORT_INACTIVE_APPS)
-	state.OktaGroupsFilter = util.SafeStringDatasource(apiResp.OktaConnectionResponse.Connectionattributes.OKTA_GROUPS_FILTER)
-	state.AppAccountFieldMappings = util.SafeStringDatasource(apiResp.OktaConnectionResponse.Connectionattributes.APPACCOUNTFIELDMAPPINGS)
-	state.StatusThresholdConfig = util.SafeStringDatasource(apiResp.OktaConnectionResponse.Connectionattributes.STATUS_THRESHOLD_CONFIG)
-	state.AuditFilter = util.SafeStringDatasource(apiResp.OktaConnectionResponse.Connectionattributes.AUDIT_FILTER)
-	state.ModifyUserDataJson = util.SafeStringDatasource(apiResp.OktaConnectionResponse.Connectionattributes.MODIFYUSERDATAJSON)
-	state.ActivateEndpoint = util.SafeStringDatasource(apiResp.OktaConnectionResponse.Connectionattributes.ACTIVATE_ENDPOINT)
-	state.ConfigJson = util.SafeStringDatasource(apiResp.OktaConnectionResponse.Connectionattributes.ConfigJSON)
-	state.PamConfig = util.SafeStringDatasource(apiResp.OktaConnectionResponse.Connectionattributes.PAM_CONFIG)
+	state.ConnectionName = util.SafeStringNullIfEmpty(apiResp.OktaConnectionResponse.Connectionname)
+	state.Description = util.SafeStringNullIfEmpty(apiResp.OktaConnectionResponse.Description)
+	state.DefaultSavRoles = PreserveOrderIfSemanticallyEqual(state.DefaultSavRoles, util.SafeStringNullIfEmpty(apiResp.OktaConnectionResponse.Defaultsavroles))
+	state.EmailTemplate = util.SafeStringNullIfEmpty(apiResp.OktaConnectionResponse.Emailtemplate)
+	state.ImportUrl = util.SafeStringNullIfEmpty(apiResp.OktaConnectionResponse.Connectionattributes.IMPORTURL)
+	state.OktaApplicationSecuritySystem = util.SafeStringNullIfEmpty(apiResp.OktaConnectionResponse.Connectionattributes.OKTA_APPLICATION_SECURITYSYSTEM)
+	state.AccountFieldMappings = util.SafeStringNullIfEmpty(apiResp.OktaConnectionResponse.Connectionattributes.ACCOUNTFIELDMAPPINGS)
+	state.UserFieldMappings = util.SafeStringNullIfEmpty(apiResp.OktaConnectionResponse.Connectionattributes.USERFIELDMAPPINGS)
+	state.EntitlementTypesMappings = util.SafeStringNullIfEmpty(apiResp.OktaConnectionResponse.Connectionattributes.ENTITLEMENTTYPESMAPPINGS)
+	state.ImportInactiveApps = util.SafeStringNullIfEmpty(apiResp.OktaConnectionResponse.Connectionattributes.IMPORT_INACTIVE_APPS)
+	state.OktaGroupsFilter = util.SafeStringNullIfEmpty(apiResp.OktaConnectionResponse.Connectionattributes.OKTA_GROUPS_FILTER)
+	state.AppAccountFieldMappings = util.SafeStringNullIfEmpty(apiResp.OktaConnectionResponse.Connectionattributes.APPACCOUNTFIELDMAPPINGS)
+	state.StatusThresholdConfig = NormalizeJSONStringValue(state.StatusThresholdConfig, util.SafeStringNullIfEmpty(apiResp.OktaConnectionResponse.Connectionattributes.STATUS_THRESHOLD_CONFIG))
+	state.AuditFilter = util.SafeStringNullIfEmpty(apiResp.OktaConnectionResponse.Connectionattributes.AUDIT_FILTER)
+	state.ModifyUserDataJson = NormalizeJSONStringValue(state.ModifyUserDataJson, util.SafeStringNullIfEmpty(apiResp.OktaConnectionResponse.Connectionattributes.MODIFYUSERDATAJSON))
+	state.ActivateEndpoint = util.SafeStringNullIfEmpty(apiResp.OktaConnectionResponse.Connectionattributes.ACTIVATE_ENDPOINT)
+	state.ConfigJson = NormalizeJSONStringValue(state.ConfigJson, util.SafeStringNullIfEmpty(apiResp.OktaConnectionResponse.Connectionattributes.ConfigJSON))
+	state.PamConfig = NormalizeJSONStringValue(state.PamConfig, util.SafeStringNullIfEmpty(apiResp.OktaConnectionResponse.Connectionattributes.PAM_CONFIG))
 }
 
 func (r *OktaConnectionResource) ValidateOktaConnectionResponse(apiResp *openapi.GetConnectionDetailsResponse) error {
@@ -746,7 +737,7 @@ func (r *OktaConnectionResource) Update(ctx context.Context, req resource.Update
 	ctx = opCtx.AddContextToLogger(ctx)
 
 	// Use interface pattern instead of direct API client creation
-	updateResp, err := r.UpdateOktaConnection(ctx, &plan, &config)
+	updateResp, err := r.UpdateOktaConnection(ctx, &plan, &config, &state)
 	if err != nil {
 		opCtx.LogOperationError(ctx, "Okta connection update failed", "", err)
 		resp.Diagnostics.AddError(

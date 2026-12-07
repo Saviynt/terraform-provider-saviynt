@@ -61,6 +61,7 @@ type SecuritySystemDetails struct {
 	Connectionparameters               types.String   `tfsdk:"connection_parameters"`
 	AutomatedProvisioning              types.String   `tfsdk:"automated_provisioning"`
 	UseOpenConnector                   types.String   `tfsdk:"use_open_connector"`
+	CreateTaskAction                   types.String   `tfsdk:"create_task_action"`
 	ManageEntity                       types.String   `tfsdk:"manage_entity"`
 	PersistentData                     types.String   `tfsdk:"persistent_data"`
 	DefaultSystem                      types.String   `tfsdk:"default_system"`
@@ -188,6 +189,7 @@ func (d *securitySystemsDataSource) Schema(ctx context.Context, req datasource.S
 						"connection_parameters":                 schema.StringAttribute{Computed: true, Description: "Query or parameters to restrict endpoint access to specific users."},
 						"automated_provisioning":                schema.StringAttribute{Computed: true, Description: "Enables automated provisioning if set to true."},
 						"use_open_connector":                    schema.StringAttribute{Computed: true, Description: "Enables connectivity using open-source connectors such as REST if set to true."},
+						"create_task_action":                    schema.StringAttribute{Computed: true, Description: "Action to perform when the task is created. Only \"EntitlementsOnly\" is currently supported; the backend maps this onto the hostname attribute."},
 						"manage_entity":                         schema.StringAttribute{Computed: true, Description: "Indicates if entity management is enabled for the security system."},
 						"persistent_data":                       schema.StringAttribute{Computed: true, Description: "Indicates whether persistent data storage is enabled for the security system."},
 						"default_system":                        schema.StringAttribute{Computed: true, Description: "Sets this security system as the default system for account searches when set to true."},
@@ -462,6 +464,9 @@ func (d *securitySystemsDataSource) UpdateModelFromSecuritySystemsResponse(state
 				PolicyRule:                         util.SafeString(item.PolicyRule),
 				Port:                               util.SafeString(item.Port),
 				InherentSodReportFields:            util.StringsToTypeStrings(item.InherentSODReportFields),
+				CreateTaskAction:                   util.SafeString(item.CreateTaskAction),
+				ManageEntity:                       util.SafeString(item.ManageEntity),
+				PersistentData:                     util.SafeString(item.PersistentData),
 			}
 			state.Results = append(state.Results, securitySystemState)
 		}
