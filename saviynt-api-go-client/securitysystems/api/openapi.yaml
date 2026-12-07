@@ -36,6 +36,9 @@ paths:
           - `provisioningTries`: (string) Number of provisioning attempts allowed before failure.
           - `instantprovision`: (string) If `true`, prevents users from submitting duplicate provisioning requests.
           - `provisioningcomments`: (string) Additional comments related to provisioning actions.
+          - `createTaskAction`: (string) Action to perform when the task is created. Only `"EntitlementsOnly"` is currently accepted.
+          - `manageEntity`: (string) Specify `"true"` to enable Manage Entity on the security system.
+          - `persistentData`: (string) Specify `"true"` to enable Persistent Data on the security system.
       operationId: createSecuritySystem
       parameters: []
       requestBody:
@@ -140,6 +143,9 @@ paths:
           - `serviceDeskConnection`: (string) Specifies the Service Desk connection for ticketing system integration.
           - `externalRiskConnectionJson`: (string) Contains JSON configuration for external risk connections and is applicable only for few connections like SAP.
           - `InherentSODReportFields`: (string)  You can use this option used to filter out columns in SOD.
+          - `createTaskAction`: (string) Action to perform when the task is created. Only `"EntitlementsOnly"` is currently accepted.
+          - `manageEntity`: (string) Specify `"true"` to enable Manage Entity on the security system.
+          - `persistentData`: (string) Specify `"true"` to enable Persistent Data on the security system.
       operationId: updateSecuritySystem
       parameters: []
       requestBody:
@@ -375,6 +381,18 @@ components:
           type: string
         provisioningcomments:
           description: Specify relevant comments for performing provisioning.
+          example: "true"
+          type: string
+        createTaskAction:
+          description: Action to perform when the task is created. Only "EntitlementsOnly" is currently accepted and is mapped onto hostname.
+          example: EntitlementsOnly
+          type: string
+        manageEntity:
+          description: Specify "true" to enable Manage Entity on the security system.
+          example: "true"
+          type: string
+        persistentData:
+          description: Specify "true" to enable Persistent Data on the security system.
           example: "true"
           type: string
       required:
@@ -628,6 +646,18 @@ components:
           items:
             type: string
           type: array
+        createTaskAction:
+          description: Action to perform when the task is created. Only "EntitlementsOnly" is currently accepted and is mapped onto hostname.
+          example: EntitlementsOnly
+          type: string
+        manageEntity:
+          description: Specify "true" to enable Manage Entity on the security system.
+          example: "true"
+          type: string
+        persistentData:
+          description: Specify "true" to enable Persistent Data on the security system.
+          example: "true"
+          type: string
       required:
       - displayName
       - systemname
@@ -846,5 +876,17 @@ components:
           type: array
         status:
           example: enabled
+          type: string
+        createTaskAction:
+          description: Action to perform when the task is created. Server mirrors hostname when "EntitlementsOnly" is set.
+          example: EntitlementsOnly
+          type: string
+        manageEntity:
+          description: Manage Entity toggle on the security system.
+          example: "true"
+          type: string
+        persistentData:
+          description: Persistent Data toggle on the security system.
+          example: "true"
           type: string
       type: object

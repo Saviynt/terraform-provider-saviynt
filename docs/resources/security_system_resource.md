@@ -31,6 +31,12 @@ resource "saviynt_security_system_resource" "example" {
   instant_provision               = "true"
   provisioning_tries              = "3"
   provisioning_comments           = "Auto-provisioned by Terraform"
+
+  # TER-300: only "EntitlementsOnly" is accepted by the backend today; setting
+  # this takes precedence over any `hostname` value above.
+  create_task_action = "EntitlementsOnly"
+  manage_entity      = "true"
+  persistent_data    = "true"
 }
 ```
 
@@ -50,12 +56,15 @@ resource "saviynt_security_system_resource" "example" {
 - `automated_provisioning` (String) Specify true to enable automated provisioning.
 - `connection_parameters` (String) Query to filter the access and display of the endpoint to specific users. If you do not define a query, the endpoint is displayed for all users
 - `connectionname` (String) Select the connection name for performing reconciliation of identity objects from third-party application.
+- `create_task_action` (String) Action to perform when the task is created. Only "EntitlementsOnly" is currently supported; the backend maps this onto the hostname attribute and setting it takes precedence over any hostname value.
 - `external_risk_connection_json` (String) Contains JSON configuration for external risk connections and is applicable only for a few connections like SAP.
 - `firefighterid_request_access_workflow` (String) Firefighter ID Request Access Workflow.
 - `firefighterid_workflow` (String) Firefighter ID Workflow.
 - `hostname` (String) Security system for which you want to create an endpoint.
 - `inherent_sod_report_fields` (Set of String) You can use this option used to filter out columns in SOD.
 - `instant_provision` (String) Use this flag to prevent users from raising duplicate requests for the same applications.
+- `manage_entity` (String) Specify "true" to enable Manage Entity on the security system. Any value other than "true"/"false" is silently coerced to false by the backend, so the provider restricts input to those two values.
+- `persistent_data` (String) Specify "true" to enable Persistent Data on the security system. Any value other than "true"/"false" is silently coerced to false by the backend, so the provider restricts input to those two values.
 - `policy_rule` (String) Use this setting to assign the password policy for the security system.
 - `policy_rule_service_account` (String) Use this setting to assign the password policy which will be used to set the service account passwords for the security system.
 - `port` (String) Description for the endpoint.

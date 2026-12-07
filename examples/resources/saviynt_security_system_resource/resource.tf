@@ -16,4 +16,10 @@ resource "saviynt_security_system_resource" "example" {
   instant_provision               = "true"
   provisioning_tries              = "3"
   provisioning_comments           = "Auto-provisioned by Terraform"
+
+  # TER-300: only "EntitlementsOnly" is accepted by the backend today; setting
+  # this takes precedence over any `hostname` value above.
+  create_task_action = "EntitlementsOnly"
+  manage_entity      = "true"
+  persistent_data    = "true"
 }

@@ -124,7 +124,7 @@ resource "saviynt_entitlement_type_resource" "example" {
 - `order_index` (Number) Index to determine the order of processing or display.
 - `recon` (Boolean) Recon
 - `request_dates_conf_json` (String) Configuration in JSON for handling request dates.
-- `request_option` (String) Defines how the entitlement should be presented or requested.
+- `request_option` (String) Defines how the entitlement should be presented or requested. Valid values: `SINGLE`, `MULTIPLE`, `TABLE`, `TABLENOREMOVE`, `FREEFORMTEXT`, `RADIOBUTN`, `CHECKBOXN`, `READONLYTABLE`, `NONE`, `NONE_BUT_CREATETASK`, `SHOW_BUT_NOTREUESTABLESINGLE`, `SHOW_BUT_NOTREUESTABLEMULTIPLE`.
 - `required_in_request` (Boolean) Flag indicating if this field is required in the request.
 - `required_in_service_request` (Boolean) Flag indicating if this field is required in service request.
 - `selected_query_service_account` (String) Query to fetch selected service accounts.
