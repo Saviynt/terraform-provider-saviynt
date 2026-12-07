@@ -130,12 +130,10 @@ func ADConnectorResourceSchema() map[string]schema.Attribute {
 		},
 		"url": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "LDAP or target system URL. Example: \"ldap://uscentral.com:8972/\"",
 		},
 		"username": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "System admin username.",
 		},
 		"password": schema.StringAttribute{
@@ -156,267 +154,214 @@ func ADConnectorResourceSchema() map[string]schema.Attribute {
 		},
 		"ldap_or_ad": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Type of Endpoint - LDAP or AD. Default is 'AD'. Example: \"AD\"",
 		},
 		"entitlement_attribute": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Attribute used for entitlements. Example: \"memberOf\"",
 		},
 		"check_for_unique": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Uniqueness validation rule JSON. Example: '{\"sAMAccountName\":\"${task.accountName}\"}'",
 		},
 		"group_search_base_dn": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Base DN for group search. Example: \"CN=Users,DC=Saviynt,DC=ABC,DC=Com\"",
 		},
 		"create_update_mappings": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Mapping for group creation/updation (JSON string). Example: '{\"cn\":\"${role?.customproperty27}\",\"objectCategory\":\"CN=Group,CN=Schema,CN=Configuration,...}'",
 		},
 		"incremental_config": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Incremental import configuration.",
 		},
 		"max_changenumber": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Maximum change number. Example: \"4\"",
 		},
 		"read_operational_attributes": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Flag for reading operational attributes. Example: \"FALSE\"",
 		},
 		"base": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "LDAP base DN. Example: \"CN=Users,DC=Saviynt,DC=ABC,DC=Com\"",
 		},
 		"dc_locator": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Domain controller locator.",
 		},
 		"status_threshold_config": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON configuration for status thresholds. Example: '{\"statusAndThresholdConfig\":{...}}'",
 		},
 		"remove_account_action": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Action on account removal. Example: '{\"removeAction\":\"DELETE\"}'",
 		},
 		"account_attribute": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Mapping for LDAP user to EIC account attribute. Example: '[\"ACCOUNTID::objectGUID#Binary\", \"NAME::sAMAccountName#String\", ...]'",
 		},
 		"account_name_rule": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Rule to generate account name. Example: \"uid=${task.accountName.toString().toLowerCase()},ou=People,dc=racf,dc=com\"",
 		},
 		"advsearch": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Advanced search settings.",
 		},
 		"setdefaultpagesize": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Default page size setting. Example: \"FALSE\"",
 		},
 		"reset_and_change_passwrd_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON for reset/change password actions. Example: '{\"RESET\":{\"pwdLastSet\":\"0\",\"title\":\"password reset\"},\"CHANGE\":{\"pwdLastSet\":\"-1\",\"title\":\"password changed\"}}'",
 		},
 		"reuse_inactive_account": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Reuse inactive account flag. Example: \"TRUE\"",
 		},
 		"import_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON import configuration. Example: '{\"envproperties\":{\"com.sun.jndi.ldap.connect.timeout\":\"10000\",...}}'",
 		},
 		"support_empty_string": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Flag for sending empty values. Example: \"FALSE\"",
 		},
 		"enable_account_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON configuration to enable account actions. Example: '{\"USEDNFROMACCOUNT\":\"NO\", ...}'",
 		},
 		"page_size": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "LDAP page size. Example: \"1000\"",
 		},
 		"user_attribute": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Mapping for LDAP user to EIC user attribute. Example: '[\"USERNAME::sAMAccountName#String\", ...]'",
 		},
 		"default_user_role": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Default SAV Role for imported users. Example: \"ROLE_TASK_ADMIN\"",
 		},
 		"searchfilter": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "LDAP search filter for users. Example: \"OU=Users,DC=domainname,DC=com\"",
 		},
 		"endpoints_filter": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Configuration for child endpoints.",
 		},
 		"create_account_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to create an account. Example: '{\"cn\":\"${cn}\",\"displayname\":\"${user.displayname}\", ...}'",
 		},
 		"update_account_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to update an account. Example: '{\"uid\":\"${task.accountName.toString().toLowerCase()}\", ...}'",
 		},
 		"reuse_account_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to reuse an account. Example: '{\"ATTRIBUTESTOCHECK\":{\"userAccountControl\":\"514\",...}}'",
 		},
 		"enforce_tree_deletion": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Enforce tree deletion flag. Example: \"TRUE\"",
 		},
 		"advance_filter_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Advanced filter JSON configuration.",
 		},
 		"filter": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Simple filter string.",
 		},
 		"objectfilter": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "LDAP object filter. Example: \"(objectClass=inetorgperson)\"",
 		},
 		"update_user_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to update a user. Example: '{\"mail\":\"${user.email}\", ...}'",
 		},
 		"set_random_password": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Option to set a random password.",
 		},
 		"password_min_length": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Minimum password length. Example: \"8\"",
 		},
 		"password_max_length": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Maximum password length. Example: \"12\"",
 		},
 		"password_noofcapsalpha": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Number of capital letters required. Example: \"2\"",
 		},
 		"password_noofsplchars": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Number of special characters required. Example: \"1\"",
 		},
 		"password_noofdigits": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Number of digits required. Example: \"5\"",
 		},
 		"group_import_mapping": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON mapping for LDAP groups. Example: '{\"entitlementTypeName\":\"memberOf\", ...}'",
 		},
 		"unlock_account_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to unlock accounts. Example: '{\"lockoutTime\":\"0\"}'",
 		},
 		"status_key_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON for account status keys. Example: '{\"STATUS_ACTIVE\":[\"512\",\"544\"], ...}'",
 		},
 		"disable_account_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to disable an account. Example: '{\"userAccountControl\":\"546\", ...}'",
 		},
 		"modify_user_data_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON for inline user data transformation.",
 		},
 		"org_base": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Organization BASE for provisioning.",
 		},
 		"organization_attribute": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Organization attributes.",
 		},
 		"create_org_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON for organization creation.",
 		},
 		"update_org_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON for organization update.",
 		},
 		"config_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON for connection timeout configuration. Example: '{\"connectionTimeoutConfig\":{\"connectionTimeout\":10,\"readTimeout\":50,\"retryWait\":2,\"retryCount\":3}}'",
 		},
 		"pam_config": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON for PAM bootstrap configuration. Example: '{\"Connection\":\"AD\",...}'",
 		},
 		"enable_group_management": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Enable group management. Example: \"TRUE\"",
 		},
 		"org_import_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON for organization import configuration.",
 		},
 	}
@@ -480,7 +425,10 @@ func (r *AdConnectionResource) SetProvider(provider client.SaviyntProviderInterf
 	r.provider = provider
 }
 
-func (r *AdConnectionResource) BuildADConnector(plan *ADConnectorResourceModel, config *ADConnectorResourceModel) openapi.ADConnector {
+func (r *AdConnectionResource) BuildADConnector(plan *ADConnectorResourceModel, config *ADConnectorResourceModel, state *ADConnectorResourceModel) openapi.ADConnector {
+	if state == nil {
+		state = &ADConnectorResourceModel{}
+	}
 	var password string
 	if !config.Password.IsNull() && !config.Password.IsUnknown() {
 		password = config.Password.ValueString()
@@ -493,68 +441,68 @@ func (r *AdConnectionResource) BuildADConnector(plan *ADConnectorResourceModel, 
 			Connectiontype: "AD",
 			ConnectionName: plan.ConnectionName.ValueString(),
 			//optional field
-			ConnectionDescription: util.StringPointerOrEmpty(plan.Description),
-			DefaultSavRole:        util.StringPointerOrEmpty(plan.DefaultSavRoles),
-			EmailTemplate:         util.StringPointerOrEmpty(plan.EmailTemplate),
+			ConnectionDescription: util.StringPointerForUpdate(plan.Description, state.Description),
+			DefaultSavRole:        util.StringPointerForUpdate(plan.DefaultSavRoles, state.DefaultSavRoles),
+			EmailTemplate:         util.StringPointerForUpdate(plan.EmailTemplate, state.EmailTemplate),
 		},
 		//required field
 		PASSWORD: password,
 		//optional field
-		URL:                         util.StringPointerOrEmpty(plan.URL),
-		USERNAME:                    util.StringPointerOrEmpty(plan.Username),
-		LDAP_OR_AD:                  util.StringPointerOrEmpty(plan.LdapOrAd),
-		ENTITLEMENT_ATTRIBUTE:       util.StringPointerOrEmpty(plan.EntitlementAttribute),
-		CHECKFORUNIQUE:              util.StringPointerOrEmpty(plan.CheckForUnique),
-		GroupSearchBaseDN:           util.StringPointerOrEmpty(plan.GroupSearchBaseDN),
-		CreateUpdateMappings:        util.StringPointerOrEmpty(plan.CreateUpdateMappings),
-		INCREMENTAL_CONFIG:          util.StringPointerOrEmpty(plan.IncrementalConfig),
-		MAX_CHANGENUMBER:            util.StringPointerOrEmpty(plan.MaxChangeNumber),
-		READ_OPERATIONAL_ATTRIBUTES: util.StringPointerOrEmpty(plan.ReadOperationalAttributes),
-		BASE:                        util.StringPointerOrEmpty(plan.Base),
-		DC_LOCATOR:                  util.StringPointerOrEmpty(plan.DcLocator),
-		STATUS_THRESHOLD_CONFIG:     util.StringPointerOrEmpty(plan.StatusThresholdConfig),
-		REMOVEACCOUNTACTION:         util.StringPointerOrEmpty(plan.RemoveAccountAction),
-		ACCOUNT_ATTRIBUTE:           util.StringPointerOrEmpty(plan.AccountAttribute),
-		ACCOUNTNAMERULE:             util.StringPointerOrEmpty(plan.AccountNameRule),
-		ADVSEARCH:                   util.StringPointerOrEmpty(plan.Advsearch),
-		SETDEFAULTPAGESIZE:          util.StringPointerOrEmpty(plan.Setdefaultpagesize),
-		RESETANDCHANGEPASSWRDJSON:   util.StringPointerOrEmpty(plan.ResetAndChangePasswrdJson),
-		REUSEINACTIVEACCOUNT:        util.StringPointerOrEmpty(plan.ReuseInactiveAccount),
-		IMPORTJSON:                  util.StringPointerOrEmpty(plan.ImportJson),
-		SUPPORTEMPTYSTRING:          util.StringPointerOrEmpty(plan.SupportEmptyString),
-		ENABLEACCOUNTJSON:           util.StringPointerOrEmpty(plan.EnableAccountJson),
-		PAGE_SIZE:                   util.StringPointerOrEmpty(plan.PageSize),
-		USER_ATTRIBUTE:              util.StringPointerOrEmpty(plan.UserAttribute),
-		DEFAULT_USER_ROLE:           util.StringPointerOrEmpty(plan.DefaultUserRole),
-		SEARCHFILTER:                util.StringPointerOrEmpty(plan.Searchfilter),
-		ENDPOINTS_FILTER:            util.StringPointerOrEmpty(plan.EndpointsFilter),
-		CREATEACCOUNTJSON:           util.StringPointerOrEmpty(plan.CreateAccountJson),
-		UPDATEACCOUNTJSON:           util.StringPointerOrEmpty(plan.UpdateAccountJson),
-		REUSEACCOUNTJSON:            util.StringPointerOrEmpty(plan.ReuseAccountJson),
-		ENFORCE_TREE_DELETION:       util.StringPointerOrEmpty(plan.EnforceTreeDeletion),
-		ADVANCE_FILTER_JSON:         util.StringPointerOrEmpty(plan.AdvanceFilterJson),
-		FILTER:                      util.StringPointerOrEmpty(plan.Filter),
-		OBJECTFILTER:                util.StringPointerOrEmpty(plan.Objectfilter),
-		UPDATEUSERJSON:              util.StringPointerOrEmpty(plan.UpdateUserJson),
-		SETRANDOMPASSWORD:           util.StringPointerOrEmpty(plan.Setrandompassword),
-		PASSWORD_MIN_LENGTH:         util.StringPointerOrEmpty(plan.PasswordMinLength),
-		PASSWORD_MAX_LENGTH:         util.StringPointerOrEmpty(plan.PasswordMaxLength),
-		PASSWORD_NOOFCAPSALPHA:      util.StringPointerOrEmpty(plan.PasswordNoofcapsalpha),
-		PASSWORD_NOOFSPLCHARS:       util.StringPointerOrEmpty(plan.PasswordNoofsplchars),
-		PASSWORD_NOOFDIGITS:         util.StringPointerOrEmpty(plan.PasswordNoofdigits),
-		GroupImportMapping:          util.StringPointerOrEmpty(plan.GroupImportMapping),
-		UNLOCKACCOUNTJSON:           util.StringPointerOrEmpty(plan.UnlockAccountJson),
-		STATUSKEYJSON:               util.StringPointerOrEmpty(plan.StatusKeyJson),
-		DISABLEACCOUNTJSON:          util.StringPointerOrEmpty(plan.DisableAccountJson),
-		MODIFYUSERDATAJSON:          util.StringPointerOrEmpty(plan.ModifyUserdataJson),
-		ORG_BASE:                    util.StringPointerOrEmpty(plan.OrgBase),
-		ORGANIZATION_ATTRIBUTE:      util.StringPointerOrEmpty(plan.OrganizationAttribute),
-		CREATEORGJSON:               util.StringPointerOrEmpty(plan.Createorgjson),
-		UPDATEORGJSON:               util.StringPointerOrEmpty(plan.Updateorgjson),
-		ConfigJSON:                  util.StringPointerOrEmpty(plan.ConfigJson),
-		PAM_CONFIG:                  util.StringPointerOrEmpty(plan.PamConfig),
-		ENABLEGROUPMANAGEMENT:       util.StringPointerOrEmpty(plan.EnableGroupManagement),
-		ORGIMPORTJSON:               util.StringPointerOrEmpty(plan.OrgImportJson),
+		URL:                         util.StringPointerForUpdate(plan.URL, state.URL),
+		USERNAME:                    util.StringPointerForUpdate(plan.Username, state.Username),
+		LDAP_OR_AD:                  util.StringPointerForUpdate(plan.LdapOrAd, state.LdapOrAd),
+		ENTITLEMENT_ATTRIBUTE:       util.StringPointerForUpdate(plan.EntitlementAttribute, state.EntitlementAttribute),
+		CHECKFORUNIQUE:              util.StringPointerForUpdate(plan.CheckForUnique, state.CheckForUnique),
+		GroupSearchBaseDN:           util.StringPointerForUpdate(plan.GroupSearchBaseDN, state.GroupSearchBaseDN),
+		CreateUpdateMappings:        util.StringPointerForUpdate(plan.CreateUpdateMappings, state.CreateUpdateMappings),
+		INCREMENTAL_CONFIG:          util.StringPointerForUpdate(plan.IncrementalConfig, state.IncrementalConfig),
+		MAX_CHANGENUMBER:            util.StringPointerForUpdate(plan.MaxChangeNumber, state.MaxChangeNumber),
+		READ_OPERATIONAL_ATTRIBUTES: util.StringPointerForUpdate(plan.ReadOperationalAttributes, state.ReadOperationalAttributes),
+		BASE:                        util.StringPointerForUpdate(plan.Base, state.Base),
+		DC_LOCATOR:                  util.StringPointerForUpdate(plan.DcLocator, state.DcLocator),
+		STATUS_THRESHOLD_CONFIG:     util.StringPointerForUpdate(plan.StatusThresholdConfig, state.StatusThresholdConfig),
+		REMOVEACCOUNTACTION:         util.StringPointerForUpdate(plan.RemoveAccountAction, state.RemoveAccountAction),
+		ACCOUNT_ATTRIBUTE:           util.StringPointerForUpdate(plan.AccountAttribute, state.AccountAttribute),
+		ACCOUNTNAMERULE:             util.StringPointerForUpdate(plan.AccountNameRule, state.AccountNameRule),
+		ADVSEARCH:                   util.StringPointerForUpdate(plan.Advsearch, state.Advsearch),
+		SETDEFAULTPAGESIZE:          util.StringPointerForUpdate(plan.Setdefaultpagesize, state.Setdefaultpagesize),
+		RESETANDCHANGEPASSWRDJSON:   util.StringPointerForUpdate(plan.ResetAndChangePasswrdJson, state.ResetAndChangePasswrdJson),
+		REUSEINACTIVEACCOUNT:        util.StringPointerForUpdate(plan.ReuseInactiveAccount, state.ReuseInactiveAccount),
+		IMPORTJSON:                  util.StringPointerForUpdate(plan.ImportJson, state.ImportJson),
+		SUPPORTEMPTYSTRING:          util.StringPointerForUpdate(plan.SupportEmptyString, state.SupportEmptyString),
+		ENABLEACCOUNTJSON:           util.StringPointerForUpdate(plan.EnableAccountJson, state.EnableAccountJson),
+		PAGE_SIZE:                   util.StringPointerForUpdate(plan.PageSize, state.PageSize),
+		USER_ATTRIBUTE:              util.StringPointerForUpdate(plan.UserAttribute, state.UserAttribute),
+		DEFAULT_USER_ROLE:           util.StringPointerForUpdate(plan.DefaultUserRole, state.DefaultUserRole),
+		SEARCHFILTER:                util.StringPointerForUpdate(plan.Searchfilter, state.Searchfilter),
+		ENDPOINTS_FILTER:            util.StringPointerForUpdate(plan.EndpointsFilter, state.EndpointsFilter),
+		CREATEACCOUNTJSON:           util.StringPointerForUpdate(plan.CreateAccountJson, state.CreateAccountJson),
+		UPDATEACCOUNTJSON:           util.StringPointerForUpdate(plan.UpdateAccountJson, state.UpdateAccountJson),
+		REUSEACCOUNTJSON:            util.StringPointerForUpdate(plan.ReuseAccountJson, state.ReuseAccountJson),
+		ENFORCE_TREE_DELETION:       util.StringPointerForUpdate(plan.EnforceTreeDeletion, state.EnforceTreeDeletion),
+		ADVANCE_FILTER_JSON:         util.StringPointerForUpdate(plan.AdvanceFilterJson, state.AdvanceFilterJson),
+		FILTER:                      util.StringPointerForUpdate(plan.Filter, state.Filter),
+		OBJECTFILTER:                util.StringPointerForUpdate(plan.Objectfilter, state.Objectfilter),
+		UPDATEUSERJSON:              util.StringPointerForUpdate(plan.UpdateUserJson, state.UpdateUserJson),
+		SETRANDOMPASSWORD:           util.StringPointerForUpdate(plan.Setrandompassword, state.Setrandompassword),
+		PASSWORD_MIN_LENGTH:         util.StringPointerForUpdate(plan.PasswordMinLength, state.PasswordMinLength),
+		PASSWORD_MAX_LENGTH:         util.StringPointerForUpdate(plan.PasswordMaxLength, state.PasswordMaxLength),
+		PASSWORD_NOOFCAPSALPHA:      util.StringPointerForUpdate(plan.PasswordNoofcapsalpha, state.PasswordNoofcapsalpha),
+		PASSWORD_NOOFSPLCHARS:       util.StringPointerForUpdate(plan.PasswordNoofsplchars, state.PasswordNoofsplchars),
+		PASSWORD_NOOFDIGITS:         util.StringPointerForUpdate(plan.PasswordNoofdigits, state.PasswordNoofdigits),
+		GroupImportMapping:          util.StringPointerForUpdate(plan.GroupImportMapping, state.GroupImportMapping),
+		UNLOCKACCOUNTJSON:           util.StringPointerForUpdate(plan.UnlockAccountJson, state.UnlockAccountJson),
+		STATUSKEYJSON:               util.StringPointerForUpdate(plan.StatusKeyJson, state.StatusKeyJson),
+		DISABLEACCOUNTJSON:          util.StringPointerForUpdate(plan.DisableAccountJson, state.DisableAccountJson),
+		MODIFYUSERDATAJSON:          util.StringPointerForUpdate(plan.ModifyUserdataJson, state.ModifyUserdataJson),
+		ORG_BASE:                    util.StringPointerForUpdate(plan.OrgBase, state.OrgBase),
+		ORGANIZATION_ATTRIBUTE:      util.StringPointerForUpdate(plan.OrganizationAttribute, state.OrganizationAttribute),
+		CREATEORGJSON:               util.StringPointerForUpdate(plan.Createorgjson, state.Createorgjson),
+		UPDATEORGJSON:               util.StringPointerForUpdate(plan.Updateorgjson, state.Updateorgjson),
+		ConfigJSON:                  util.StringPointerForUpdate(plan.ConfigJson, state.ConfigJson),
+		PAM_CONFIG:                  util.StringPointerForUpdate(plan.PamConfig, state.PamConfig),
+		ENABLEGROUPMANAGEMENT:       util.StringPointerForUpdate(plan.EnableGroupManagement, state.EnableGroupManagement),
+		ORGIMPORTJSON:               util.StringPointerForUpdate(plan.OrgImportJson, state.OrgImportJson),
 	}
 
 	if plan.VaultConnection.ValueString() != "" {
@@ -679,7 +627,7 @@ func (r *AdConnectionResource) CreateADConnection(ctx context.Context, plan *ADC
 	// 	return nil, fmt.Errorf("either password or password_wo must be set")
 	// }
 
-	adConn := r.BuildADConnector(plan, config)
+	adConn := r.BuildADConnector(plan, config, nil)
 	createReq := openapi.CreateOrUpdateRequest{
 		ADConnector: &adConn,
 	}
@@ -781,7 +729,7 @@ func (r *AdConnectionResource) ReadADConnection(ctx context.Context, connectionN
 	return apiResp, nil
 }
 
-func (r *AdConnectionResource) UpdateADConnection(ctx context.Context, plan *ADConnectorResourceModel, config *ADConnectorResourceModel) (*openapi.CreateOrUpdateResponse, error) {
+func (r *AdConnectionResource) UpdateADConnection(ctx context.Context, plan *ADConnectorResourceModel, config *ADConnectorResourceModel, state *ADConnectorResourceModel) (*openapi.CreateOrUpdateResponse, error) {
 	connectionName := plan.ConnectionName.ValueString()
 	opCtx := errorsutil.CreateOperationContext(errorsutil.ConnectorTypeAD, "update", connectionName)
 
@@ -797,7 +745,7 @@ func (r *AdConnectionResource) UpdateADConnection(ctx context.Context, plan *ADC
 	// 	return nil, fmt.Errorf("either password or password_wo must be set")
 	// }
 
-	adConn := r.BuildADConnector(plan, config)
+	adConn := r.BuildADConnector(plan, config, state)
 
 	updateReq := openapi.CreateOrUpdateRequest{
 		ADConnector: &adConn,
@@ -848,65 +796,65 @@ func (r *AdConnectionResource) UpdateADConnection(ctx context.Context, plan *ADC
 func (r *AdConnectionResource) UpdateModelFromReadResponse(state *ADConnectorResourceModel, apiResp *openapi.GetConnectionDetailsResponse) {
 	state.ConnectionKey = types.Int64Value(int64(*apiResp.ADConnectionResponse.Connectionkey))
 	state.ID = types.StringValue(fmt.Sprintf("%d", *apiResp.ADConnectionResponse.Connectionkey))
-	state.ConnectionName = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionname)
-	state.Description = util.SafeStringDatasource(apiResp.ADConnectionResponse.Description)
-	state.DefaultSavRoles = PreserveOrderIfSemanticallyEqual(state.DefaultSavRoles, util.SafeStringDatasource(apiResp.ADConnectionResponse.Defaultsavroles))
-	state.EmailTemplate = util.SafeStringDatasource(apiResp.ADConnectionResponse.Emailtemplate)
-	state.URL = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.URL)
-	state.Advsearch = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.ADVSEARCH)
-	state.CreateAccountJson = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.CREATEACCOUNTJSON)
-	state.DisableAccountJson = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.DISABLEACCOUNTJSON)
-	state.GroupSearchBaseDN = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.GroupSearchBaseDN)
-	state.PasswordNoofsplchars = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.PASSWORD_NOOFSPLCHARS)
-	state.PasswordNoofdigits = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.PASSWORD_NOOFDIGITS)
-	state.StatusKeyJson = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.STATUSKEYJSON)
-	state.Searchfilter = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.SEARCHFILTER)
-	state.ConfigJson = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.ConfigJSON)
-	state.RemoveAccountAction = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.REMOVEACCOUNTACTION)
-	state.AccountAttribute = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.ACCOUNT_ATTRIBUTE)
-	state.AccountNameRule = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.ACCOUNTNAMERULE)
-	state.Username = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.USERNAME)
-	state.LdapOrAd = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.LDAP_OR_AD)
-	state.EntitlementAttribute = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.ENTITLEMENT_ATTRIBUTE)
-	state.Setrandompassword = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.SETRANDOMPASSWORD)
-	state.PasswordMinLength = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.PASSWORD_MIN_LENGTH)
-	state.PasswordMaxLength = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.PASSWORD_MAX_LENGTH)
-	state.PasswordNoofcapsalpha = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.PASSWORD_NOOFCAPSALPHA)
-	state.Setdefaultpagesize = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.SETDEFAULTPAGESIZE)
-	state.ReuseInactiveAccount = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.REUSEINACTIVEACCOUNT)
-	state.ImportJson = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.IMPORTJSON)
-	state.CreateUpdateMappings = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.CreateUpdateMappings)
-	state.AdvanceFilterJson = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.ADVANCE_FILTER_JSON)
-	state.PamConfig = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.PAM_CONFIG)
-	state.PageSize = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.PAGE_SIZE)
-	state.Base = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.BASE)
-	state.DcLocator = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.DC_LOCATOR)
-	state.StatusThresholdConfig = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.STATUS_THRESHOLD_CONFIG)
-	state.ResetAndChangePasswrdJson = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.RESETANDCHANGEPASSWRDJSON)
-	state.SupportEmptyString = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.SUPPORTEMPTYSTRING)
-	state.ReadOperationalAttributes = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.READ_OPERATIONAL_ATTRIBUTES)
-	state.EnableAccountJson = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.ENABLEACCOUNTJSON)
-	state.UserAttribute = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.USER_ATTRIBUTE)
-	state.DefaultUserRole = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.DEFAULT_USER_ROLE)
-	state.EndpointsFilter = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.ENDPOINTS_FILTER)
-	state.UpdateAccountJson = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.UPDATEACCOUNTJSON)
-	state.ReuseAccountJson = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.REUSEACCOUNTJSON)
-	state.EnforceTreeDeletion = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.ENFORCE_TREE_DELETION)
-	state.Filter = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.FILTER)
-	state.Objectfilter = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.OBJECTFILTER)
-	state.UpdateUserJson = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.UPDATEUSERJSON)
-	state.GroupImportMapping = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.GroupImportMapping)
-	state.UnlockAccountJson = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.UNLOCKACCOUNTJSON)
-	state.ModifyUserdataJson = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.MODIFYUSERDATAJSON)
-	state.OrgBase = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.ORG_BASE)
-	state.OrganizationAttribute = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.ORGANIZATION_ATTRIBUTE)
-	state.Createorgjson = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.CREATEORGJSON)
-	state.Updateorgjson = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.UPDATEORGJSON)
-	state.MaxChangeNumber = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.MAX_CHANGENUMBER)
-	state.IncrementalConfig = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.INCREMENTAL_CONFIG)
-	state.CheckForUnique = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.CHECKFORUNIQUE)
-	state.EnableGroupManagement = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.ENABLEGROUPMANAGEMENT)
-	state.OrgImportJson = util.SafeStringDatasource(apiResp.ADConnectionResponse.Connectionattributes.ORGIMPORTJSON)
+	state.ConnectionName = util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionname)
+	state.Description = util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Description)
+	state.DefaultSavRoles = PreserveOrderIfSemanticallyEqual(state.DefaultSavRoles, util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Defaultsavroles))
+	state.EmailTemplate = util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Emailtemplate)
+	state.URL = util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.URL)
+	state.Advsearch = util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.ADVSEARCH)
+	state.CreateAccountJson = NormalizeJSONStringValue(state.CreateAccountJson, util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.CREATEACCOUNTJSON))
+	state.DisableAccountJson = NormalizeJSONStringValue(state.DisableAccountJson, util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.DISABLEACCOUNTJSON))
+	state.GroupSearchBaseDN = util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.GroupSearchBaseDN)
+	state.PasswordNoofsplchars = util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.PASSWORD_NOOFSPLCHARS)
+	state.PasswordNoofdigits = util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.PASSWORD_NOOFDIGITS)
+	state.StatusKeyJson = NormalizeJSONStringValue(state.StatusKeyJson, util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.STATUSKEYJSON))
+	state.Searchfilter = util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.SEARCHFILTER)
+	state.ConfigJson = NormalizeJSONStringValue(state.ConfigJson, util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.ConfigJSON))
+	state.RemoveAccountAction = NormalizeJSONStringValue(state.RemoveAccountAction, util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.REMOVEACCOUNTACTION))
+	state.AccountAttribute = util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.ACCOUNT_ATTRIBUTE)
+	state.AccountNameRule = util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.ACCOUNTNAMERULE)
+	state.Username = util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.USERNAME)
+	state.LdapOrAd = util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.LDAP_OR_AD)
+	state.EntitlementAttribute = util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.ENTITLEMENT_ATTRIBUTE)
+	state.Setrandompassword = util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.SETRANDOMPASSWORD)
+	state.PasswordMinLength = util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.PASSWORD_MIN_LENGTH)
+	state.PasswordMaxLength = util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.PASSWORD_MAX_LENGTH)
+	state.PasswordNoofcapsalpha = util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.PASSWORD_NOOFCAPSALPHA)
+	state.Setdefaultpagesize = util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.SETDEFAULTPAGESIZE)
+	state.ReuseInactiveAccount = util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.REUSEINACTIVEACCOUNT)
+	state.ImportJson = NormalizeJSONStringValue(state.ImportJson, util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.IMPORTJSON))
+	state.CreateUpdateMappings = NormalizeJSONStringValue(state.CreateUpdateMappings, util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.CreateUpdateMappings))
+	state.AdvanceFilterJson = NormalizeJSONStringValue(state.AdvanceFilterJson, util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.ADVANCE_FILTER_JSON))
+	state.PamConfig = NormalizeJSONStringValue(state.PamConfig, util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.PAM_CONFIG))
+	state.PageSize = util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.PAGE_SIZE)
+	state.Base = util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.BASE)
+	state.DcLocator = util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.DC_LOCATOR)
+	state.StatusThresholdConfig = NormalizeJSONStringValue(state.StatusThresholdConfig, util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.STATUS_THRESHOLD_CONFIG))
+	state.ResetAndChangePasswrdJson = NormalizeJSONStringValue(state.ResetAndChangePasswrdJson, util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.RESETANDCHANGEPASSWRDJSON))
+	state.SupportEmptyString = util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.SUPPORTEMPTYSTRING)
+	state.ReadOperationalAttributes = util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.READ_OPERATIONAL_ATTRIBUTES)
+	state.EnableAccountJson = NormalizeJSONStringValue(state.EnableAccountJson, util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.ENABLEACCOUNTJSON))
+	state.UserAttribute = util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.USER_ATTRIBUTE)
+	state.DefaultUserRole = util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.DEFAULT_USER_ROLE)
+	state.EndpointsFilter = util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.ENDPOINTS_FILTER)
+	state.UpdateAccountJson = NormalizeJSONStringValue(state.UpdateAccountJson, util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.UPDATEACCOUNTJSON))
+	state.ReuseAccountJson = NormalizeJSONStringValue(state.ReuseAccountJson, util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.REUSEACCOUNTJSON))
+	state.EnforceTreeDeletion = util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.ENFORCE_TREE_DELETION)
+	state.Filter = util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.FILTER)
+	state.Objectfilter = util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.OBJECTFILTER)
+	state.UpdateUserJson = NormalizeJSONStringValue(state.UpdateUserJson, util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.UPDATEUSERJSON))
+	state.GroupImportMapping = NormalizeJSONStringValue(state.GroupImportMapping, util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.GroupImportMapping))
+	state.UnlockAccountJson = NormalizeJSONStringValue(state.UnlockAccountJson, util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.UNLOCKACCOUNTJSON))
+	state.ModifyUserdataJson = NormalizeJSONStringValue(state.ModifyUserdataJson, util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.MODIFYUSERDATAJSON))
+	state.OrgBase = util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.ORG_BASE)
+	state.OrganizationAttribute = util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.ORGANIZATION_ATTRIBUTE)
+	state.Createorgjson = NormalizeJSONStringValue(state.Createorgjson, util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.CREATEORGJSON))
+	state.Updateorgjson = NormalizeJSONStringValue(state.Updateorgjson, util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.UPDATEORGJSON))
+	state.MaxChangeNumber = util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.MAX_CHANGENUMBER)
+	state.IncrementalConfig = NormalizeJSONStringValue(state.IncrementalConfig, util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.INCREMENTAL_CONFIG))
+	state.CheckForUnique = util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.CHECKFORUNIQUE)
+	state.EnableGroupManagement = util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.ENABLEGROUPMANAGEMENT)
+	state.OrgImportJson = NormalizeJSONStringValue(state.OrgImportJson, util.SafeStringNullIfEmpty(apiResp.ADConnectionResponse.Connectionattributes.ORGIMPORTJSON))
 }
 
 func (r *AdConnectionResource) ValidateADConnectionResponse(apiResp *openapi.GetConnectionDetailsResponse) error {
@@ -1105,7 +1053,7 @@ func (r *AdConnectionResource) Update(ctx context.Context, req resource.UpdateRe
 	ctx = opCtx.AddContextToLogger(ctx)
 
 	// Use interface pattern instead of direct API client creation
-	updateResp, err := r.UpdateADConnection(ctx, &plan, &config)
+	updateResp, err := r.UpdateADConnection(ctx, &plan, &config, &state)
 	if err != nil {
 		opCtx.LogOperationError(ctx, "AD connection update failed", "", err)
 		resp.Diagnostics.AddError(

@@ -1,6 +1,12 @@
 // Copyright (c) 2025 Saviynt Inc.
 // SPDX-License-Identifier: MPL-2.0
 
+// Note: as of v0.3.13, removing any optional attribute below from this block
+// (for example deleting the `ecc_or_s4hana` line after a prior apply) will
+// produce a plan diff like `ecc_or_s4hana = "ECC" -> null` and the next apply
+// will clear the value in Saviynt. Prior versions silently retained the old
+// value — to clear it you had to set the attribute to "" explicitly.
+
 resource "saviynt_sap_connection_resource" "ss" {
   connection_name             = "Terraform_Sap_Connection"
   message_server              = "FALSE"

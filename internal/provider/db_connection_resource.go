@@ -139,52 +139,42 @@ func DBConnectorResourceSchema() map[string]schema.Attribute {
 		},
 		"connection_properties": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Properties that need to be added when connecting to the database",
 		},
 		"password_min_length": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Specify the minimum length for the random password",
 		},
 		"password_max_length": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Specify the maximum length for the random password",
 		},
 		"password_no_of_caps_alpha": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Specify the number of uppercase alphabets required for the random password",
 		},
 		"password_no_of_digits": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Specify the number of digits required for the random password",
 		},
 		"password_no_of_spl_chars": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Specify the number of special characters required for the random password",
 		},
 		"create_account_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to specify the queries/stored procedures used to create a new account (e.g., randomPassword, task, user, accountName, role, endpoint, etc.)",
 		},
 		"update_account_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to specify the queries/stored procedures used to update an existing account",
 		},
 		"grant_access_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to specify the queries/stored procedures used to provide access",
 		},
 		"revoke_access_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to specify the queries/stored procedures used to revoke access",
 		},
 		"change_pass_json": schema.StringAttribute{
@@ -205,98 +195,79 @@ func DBConnectorResourceSchema() map[string]schema.Attribute {
 		},
 		"delete_account_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to specify the queries/stored procedures used to delete an account",
 		},
 		"enable_account_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to specify the queries/stored procedures used to enable an account",
 		},
 		"disable_account_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to specify the queries/stored procedures used to disable an account",
 		},
 		"account_exists_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to specify the query used to check whether an account exists",
 		},
 		"update_user_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to specify the queries/stored procedures used to update user information",
 		},
 		"accounts_import": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Accounts Import XML file content",
 		},
 		"entitlement_value_import": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Entitlement Value Import XML file content",
 		},
 		"role_owner_import": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Role Owner Import XML file content",
 		},
 		"roles_import": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Roles Import XML file content",
 		},
 		"system_import": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "System Import XML file content",
 		},
 		"user_import": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "User Import XML file content",
 		},
 		"modify_user_data_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Property for MODIFYUSERDATAJSON",
 		},
 		"status_threshold_config": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Configuration for status and threshold (e.g., statusColumn, activeStatus, accountThresholdValue, etc.)",
 		},
 		"max_pagination_size": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Defines the maximum number of records to be processed per page",
 		},
 		"cli_command_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to specify commands executable on the target server",
 		},
 		//TER-176
 		"create_entitlement_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: " JSON to specify the Queries/stored procedures which will be used to Create the New Entitlements. Objects Exposed - (entitlementMgmtObj, task, user, endpoint and all the objects defined in Dynamic Attributes).",
 		},
 		"delete_entitlement_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: " JSON to specify the Queries/stored procedures which will be used to Delete the Entitlements. Objects Exposed - (entitlementMgmtObj, task, user, endpoint and all the objects defined in Dynamic Attributes).",
 		},
 		"entitlement_exist_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to specify the Query which will be used to check whether an entitlement exists. Objects Exposed - (entitlementMgmtObj, task, user, endpoint and all the objects defined in Dynamic Attributes).",
 		},
 		"update_entitlement_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: " JSON to specify the Queries/stored procedures which will be used to Update the Entitlements. Objects Exposed - (entitlementMgmtObj, task, user, endpoint and all the objects defined in Dynamic Attributes).",
 		},
 	}
@@ -481,7 +452,7 @@ func (r *DBConnectionResource) CreateDBConnection(ctx context.Context, plan *DBC
 	// 	return nil, fmt.Errorf("either password or password_wo must be set")
 	// }
 
-	dbConn := r.BuildDBConnector(plan, config)
+	dbConn := r.BuildDBConnector(plan, config, nil)
 	dbConnRequest := openapi.CreateOrUpdateRequest{
 		DBConnector: &dbConn,
 	}
@@ -528,7 +499,10 @@ func (r *DBConnectionResource) CreateDBConnection(ctx context.Context, plan *DBC
 }
 
 // BuildDBConnector builds the DB connector object
-func (r *DBConnectionResource) BuildDBConnector(plan *DBConnectorResourceModel, config *DBConnectorResourceModel) openapi.DBConnector {
+func (r *DBConnectionResource) BuildDBConnector(plan *DBConnectorResourceModel, config *DBConnectorResourceModel, state *DBConnectorResourceModel) openapi.DBConnector {
+	if state == nil {
+		state = &DBConnectorResourceModel{}
+	}
 	var password string
 	if !config.Password.IsNull() && !config.Password.IsUnknown() {
 		password = config.Password.ValueString()
@@ -547,9 +521,9 @@ func (r *DBConnectionResource) BuildDBConnector(plan *DBConnectorResourceModel, 
 		BaseConnector: openapi.BaseConnector{
 			Connectiontype:        "DB",
 			ConnectionName:        plan.ConnectionName.ValueString(),
-			ConnectionDescription: util.StringPointerOrEmpty(plan.Description),
-			DefaultSavRole:        util.StringPointerOrEmpty(plan.DefaultSavRoles),
-			EmailTemplate:         util.StringPointerOrEmpty(plan.EmailTemplate),
+			ConnectionDescription: util.StringPointerForUpdate(plan.Description, state.Description),
+			DefaultSavRole:        util.StringPointerForUpdate(plan.DefaultSavRoles, state.DefaultSavRoles),
+			EmailTemplate:         util.StringPointerForUpdate(plan.EmailTemplate, state.EmailTemplate),
 		},
 		// Required fields
 		URL:        plan.URL.ValueString(),
@@ -558,44 +532,44 @@ func (r *DBConnectionResource) BuildDBConnector(plan *DBConnectorResourceModel, 
 		DRIVERNAME: plan.DriverName.ValueString(),
 
 		// Optional configuration fields
-		CONNECTIONPROPERTIES:   util.StringPointerOrEmpty(plan.ConnectionProperties),
-		PASSWORD_MIN_LENGTH:    util.StringPointerOrEmpty(plan.PasswordMinLength),
-		PASSWORD_MAX_LENGTH:    util.StringPointerOrEmpty(plan.PasswordMaxLength),
-		PASSWORD_NOOFCAPSALPHA: util.StringPointerOrEmpty(plan.PasswordNoOfCapsAlpha),
-		PASSWORD_NOOFDIGITS:    util.StringPointerOrEmpty(plan.PasswordNoOfDigits),
-		PASSWORD_NOOFSPLCHARS:  util.StringPointerOrEmpty(plan.PasswordNoOfSplChars),
+		CONNECTIONPROPERTIES:   util.StringPointerForUpdate(plan.ConnectionProperties, state.ConnectionProperties),
+		PASSWORD_MIN_LENGTH:    util.StringPointerForUpdate(plan.PasswordMinLength, state.PasswordMinLength),
+		PASSWORD_MAX_LENGTH:    util.StringPointerForUpdate(plan.PasswordMaxLength, state.PasswordMaxLength),
+		PASSWORD_NOOFCAPSALPHA: util.StringPointerForUpdate(plan.PasswordNoOfCapsAlpha, state.PasswordNoOfCapsAlpha),
+		PASSWORD_NOOFDIGITS:    util.StringPointerForUpdate(plan.PasswordNoOfDigits, state.PasswordNoOfDigits),
+		PASSWORD_NOOFSPLCHARS:  util.StringPointerForUpdate(plan.PasswordNoOfSplChars, state.PasswordNoOfSplChars),
 
 		// Account management JSON configurations
-		CREATEACCOUNTJSON:  util.StringPointerOrEmpty(plan.CreateAccountJson),
-		UPDATEACCOUNTJSON:  util.StringPointerOrEmpty(plan.UpdateAccountJson),
-		GRANTACCESSJSON:    util.StringPointerOrEmpty(plan.GrantAccessJson),
-		REVOKEACCESSJSON:   util.StringPointerOrEmpty(plan.RevokeAccessJson),
+		CREATEACCOUNTJSON:  util.StringPointerForUpdate(plan.CreateAccountJson, state.CreateAccountJson),
+		UPDATEACCOUNTJSON:  util.StringPointerForUpdate(plan.UpdateAccountJson, state.UpdateAccountJson),
+		GRANTACCESSJSON:    util.StringPointerForUpdate(plan.GrantAccessJson, state.GrantAccessJson),
+		REVOKEACCESSJSON:   util.StringPointerForUpdate(plan.RevokeAccessJson, state.RevokeAccessJson),
 		CHANGEPASSJSON:     util.StringPointerOrEmpty(types.StringValue(changePassJson)),
-		DELETEACCOUNTJSON:  util.StringPointerOrEmpty(plan.DeleteAccountJson),
-		ENABLEACCOUNTJSON:  util.StringPointerOrEmpty(plan.EnableAccountJson),
-		DISABLEACCOUNTJSON: util.StringPointerOrEmpty(plan.DisableAccountJson),
-		ACCOUNTEXISTSJSON:  util.StringPointerOrEmpty(plan.AccountExistsJson),
-		UPDATEUSERJSON:     util.StringPointerOrEmpty(plan.UpdateUserJson),
-		MODIFYUSERDATAJSON: util.StringPointerOrEmpty(plan.ModifyUserDataJson),
+		DELETEACCOUNTJSON:  util.StringPointerForUpdate(plan.DeleteAccountJson, state.DeleteAccountJson),
+		ENABLEACCOUNTJSON:  util.StringPointerForUpdate(plan.EnableAccountJson, state.EnableAccountJson),
+		DISABLEACCOUNTJSON: util.StringPointerForUpdate(plan.DisableAccountJson, state.DisableAccountJson),
+		ACCOUNTEXISTSJSON:  util.StringPointerForUpdate(plan.AccountExistsJson, state.AccountExistsJson),
+		UPDATEUSERJSON:     util.StringPointerForUpdate(plan.UpdateUserJson, state.UpdateUserJson),
+		MODIFYUSERDATAJSON: util.StringPointerForUpdate(plan.ModifyUserDataJson, state.ModifyUserDataJson),
 
 		// Import configurations
-		ACCOUNTSIMPORT:         util.StringPointerOrEmpty(plan.AccountsImport),
-		ENTITLEMENTVALUEIMPORT: util.StringPointerOrEmpty(plan.EntitlementValueImport),
-		ROLEOWNERIMPORT:        util.StringPointerOrEmpty(plan.RoleOwnerImport),
-		ROLESIMPORT:            util.StringPointerOrEmpty(plan.RolesImport),
-		SYSTEMIMPORT:           util.StringPointerOrEmpty(plan.SystemImport),
-		USERIMPORT:             util.StringPointerOrEmpty(plan.UserImport),
+		ACCOUNTSIMPORT:         util.StringPointerForUpdate(plan.AccountsImport, state.AccountsImport),
+		ENTITLEMENTVALUEIMPORT: util.StringPointerForUpdate(plan.EntitlementValueImport, state.EntitlementValueImport),
+		ROLEOWNERIMPORT:        util.StringPointerForUpdate(plan.RoleOwnerImport, state.RoleOwnerImport),
+		ROLESIMPORT:            util.StringPointerForUpdate(plan.RolesImport, state.RolesImport),
+		SYSTEMIMPORT:           util.StringPointerForUpdate(plan.SystemImport, state.SystemImport),
+		USERIMPORT:             util.StringPointerForUpdate(plan.UserImport, state.UserImport),
 
 		// Additional configurations
-		STATUS_THRESHOLD_CONFIG: util.StringPointerOrEmpty(plan.StatusThresholdConfig),
-		MAX_PAGINATION_SIZE:     util.StringPointerOrEmpty(plan.MaxPaginationSize),
-		CLI_COMMAND_JSON:        util.StringPointerOrEmpty(plan.CliCommandJson),
+		STATUS_THRESHOLD_CONFIG: util.StringPointerForUpdate(plan.StatusThresholdConfig, state.StatusThresholdConfig),
+		MAX_PAGINATION_SIZE:     util.StringPointerForUpdate(plan.MaxPaginationSize, state.MaxPaginationSize),
+		CLI_COMMAND_JSON:        util.StringPointerForUpdate(plan.CliCommandJson, state.CliCommandJson),
 
 		// Entitlement management (TER-176)
-		CREATEENTITLEMENTJSON: util.StringPointerOrEmpty(plan.CreateEntitlementJson),
-		DELETEENTITLEMENTJSON: util.StringPointerOrEmpty(plan.DeleteEntitlementJson),
-		ENTITLEMENTEXISTJSON:  util.StringPointerOrEmpty(plan.EntitlementExistJson),
-		UPDATEENTITLEMENTJSON: util.StringPointerOrEmpty(plan.UpdateEntitlementJson),
+		CREATEENTITLEMENTJSON: util.StringPointerForUpdate(plan.CreateEntitlementJson, state.CreateEntitlementJson),
+		DELETEENTITLEMENTJSON: util.StringPointerForUpdate(plan.DeleteEntitlementJson, state.DeleteEntitlementJson),
+		ENTITLEMENTEXISTJSON:  util.StringPointerForUpdate(plan.EntitlementExistJson, state.EntitlementExistJson),
+		UPDATEENTITLEMENTJSON: util.StringPointerForUpdate(plan.UpdateEntitlementJson, state.UpdateEntitlementJson),
 	}
 
 	// Handle vault configuration
@@ -803,16 +777,16 @@ func (r *DBConnectionResource) UpdateModelFromReadResponse(state *DBConnectorRes
 		state.PasswordNoOfSplChars = util.SafeStringDatasource(attrs.PASSWORD_NOOFSPLCHARS)
 
 		// Account management JSON configurations
-		state.CreateAccountJson = util.SafeStringDatasource(attrs.CREATEACCOUNTJSON)
-		state.UpdateAccountJson = util.SafeStringDatasource(attrs.UPDATEACCOUNTJSON)
-		state.GrantAccessJson = util.SafeStringDatasource(attrs.GRANTACCESSJSON)
-		state.RevokeAccessJson = util.SafeStringDatasource(attrs.REVOKEACCESSJSON)
-		state.DeleteAccountJson = util.SafeStringDatasource(attrs.DELETEACCOUNTJSON)
-		state.EnableAccountJson = util.SafeStringDatasource(attrs.ENABLEACCOUNTJSON)
-		state.DisableAccountJson = util.SafeStringDatasource(attrs.DISABLEACCOUNTJSON)
-		state.AccountExistsJson = util.SafeStringDatasource(attrs.ACCOUNTEXISTSJSON)
-		state.UpdateUserJson = util.SafeStringDatasource(attrs.UPDATEUSERJSON)
-		state.ModifyUserDataJson = util.SafeStringDatasource(attrs.MODIFYUSERDATAJSON)
+		state.CreateAccountJson = NormalizeJSONStringValue(state.CreateAccountJson, util.SafeStringDatasource(attrs.CREATEACCOUNTJSON))
+		state.UpdateAccountJson = NormalizeJSONStringValue(state.UpdateAccountJson, util.SafeStringDatasource(attrs.UPDATEACCOUNTJSON))
+		state.GrantAccessJson = NormalizeJSONStringValue(state.GrantAccessJson, util.SafeStringDatasource(attrs.GRANTACCESSJSON))
+		state.RevokeAccessJson = NormalizeJSONStringValue(state.RevokeAccessJson, util.SafeStringDatasource(attrs.REVOKEACCESSJSON))
+		state.DeleteAccountJson = NormalizeJSONStringValue(state.DeleteAccountJson, util.SafeStringDatasource(attrs.DELETEACCOUNTJSON))
+		state.EnableAccountJson = NormalizeJSONStringValue(state.EnableAccountJson, util.SafeStringDatasource(attrs.ENABLEACCOUNTJSON))
+		state.DisableAccountJson = NormalizeJSONStringValue(state.DisableAccountJson, util.SafeStringDatasource(attrs.DISABLEACCOUNTJSON))
+		state.AccountExistsJson = NormalizeJSONStringValue(state.AccountExistsJson, util.SafeStringDatasource(attrs.ACCOUNTEXISTSJSON))
+		state.UpdateUserJson = NormalizeJSONStringValue(state.UpdateUserJson, util.SafeStringDatasource(attrs.UPDATEUSERJSON))
+		state.ModifyUserDataJson = NormalizeJSONStringValue(state.ModifyUserDataJson, util.SafeStringDatasource(attrs.MODIFYUSERDATAJSON))
 
 		// Import configurations
 		state.AccountsImport = util.SafeStringDatasource(attrs.ACCOUNTSIMPORT)
@@ -823,15 +797,15 @@ func (r *DBConnectionResource) UpdateModelFromReadResponse(state *DBConnectorRes
 		state.UserImport = util.SafeStringDatasource(attrs.USERIMPORT)
 
 		// Additional configurations
-		state.StatusThresholdConfig = util.SafeStringDatasource(attrs.STATUS_THRESHOLD_CONFIG)
+		state.StatusThresholdConfig = NormalizeJSONStringValue(state.StatusThresholdConfig, util.SafeStringDatasource(attrs.STATUS_THRESHOLD_CONFIG))
 		state.MaxPaginationSize = util.SafeStringDatasource(attrs.MAX_PAGINATION_SIZE)
-		state.CliCommandJson = util.SafeStringDatasource(attrs.CLI_COMMAND_JSON)
+		state.CliCommandJson = NormalizeJSONStringValue(state.CliCommandJson, util.SafeStringDatasource(attrs.CLI_COMMAND_JSON))
 
 		// Entitlement management (TER-176)
-		state.CreateEntitlementJson = util.SafeStringDatasource(attrs.CREATEENTITLEMENTJSON)
-		state.DeleteEntitlementJson = util.SafeStringDatasource(attrs.DELETEENTITLEMENTJSON)
-		state.EntitlementExistJson = util.SafeStringDatasource(attrs.ENTITLEMENTEXISTJSON)
-		state.UpdateEntitlementJson = util.SafeStringDatasource(attrs.UPDATEENTITLEMENTJSON)
+		state.CreateEntitlementJson = NormalizeJSONStringValue(state.CreateEntitlementJson, util.SafeStringDatasource(attrs.CREATEENTITLEMENTJSON))
+		state.DeleteEntitlementJson = NormalizeJSONStringValue(state.DeleteEntitlementJson, util.SafeStringDatasource(attrs.DELETEENTITLEMENTJSON))
+		state.EntitlementExistJson = NormalizeJSONStringValue(state.EntitlementExistJson, util.SafeStringDatasource(attrs.ENTITLEMENTEXISTJSON))
+		state.UpdateEntitlementJson = NormalizeJSONStringValue(state.UpdateEntitlementJson, util.SafeStringDatasource(attrs.UPDATEENTITLEMENTJSON))
 	}
 }
 
@@ -915,7 +889,7 @@ func (r *DBConnectionResource) Update(ctx context.Context, req resource.UpdateRe
 	}
 
 	// Use interface pattern instead of direct API client creation
-	updateResp, err := r.UpdateDBConnection(ctx, &plan, &config)
+	updateResp, err := r.UpdateDBConnection(ctx, &plan, &config, &state)
 	if err != nil {
 		opCtx.LogOperationError(ctx, "DB connection update failed", "", err)
 		resp.Diagnostics.AddError(
@@ -960,7 +934,7 @@ func (r *DBConnectionResource) Update(ctx context.Context, req resource.UpdateRe
 }
 
 // UpdateDBConnection updates a DB connection
-func (r *DBConnectionResource) UpdateDBConnection(ctx context.Context, plan *DBConnectorResourceModel, config *DBConnectorResourceModel) (*openapi.CreateOrUpdateResponse, error) {
+func (r *DBConnectionResource) UpdateDBConnection(ctx context.Context, plan *DBConnectorResourceModel, config *DBConnectorResourceModel, state *DBConnectorResourceModel) (*openapi.CreateOrUpdateResponse, error) {
 	connectionName := plan.ConnectionName.ValueString()
 	opCtx := errorsutil.CreateOperationContext(errorsutil.ConnectorTypeDB, "update", connectionName)
 
@@ -975,7 +949,7 @@ func (r *DBConnectionResource) UpdateDBConnection(ctx context.Context, plan *DBC
 	// 	return nil, fmt.Errorf("either password or password_wo must be set")
 	// }
 
-	dbConn := r.BuildDBConnector(plan, config)
+	dbConn := r.BuildDBConnector(plan, config, state)
 
 	dbConnRequest := openapi.CreateOrUpdateRequest{
 		DBConnector: &dbConn,

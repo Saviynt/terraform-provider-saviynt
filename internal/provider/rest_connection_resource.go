@@ -117,143 +117,115 @@ func RestConnectorResourceSchema() map[string]schema.Attribute {
 		},
 		"import_user_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON for importing users.",
 		},
 		"import_account_ent_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON for importing accounts and entitlements.",
 		},
 		"status_threshold_config": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON configuration for status thresholds.",
 		},
 		"create_account_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to create an account.",
 		},
 		"update_account_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to update an account.",
 		},
 		"enable_account_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON configuration to enable an account.",
 		},
 		"disable_account_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON configuration to disable an account.",
 		},
 		"add_access_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to add access.",
 		},
 		"remove_access_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to remove access.",
 		},
 		"update_user_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to update a user.",
 		},
 		"change_pass_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to change a user's password.",
 		},
 		"remove_account_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to remove an account.",
 		},
 		"ticket_status_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to check ticket status.",
 		},
 		"create_ticket_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to create a ticket.",
 		},
 		"endpoints_filter": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "Filter criteria for endpoints.",
 		},
 		"passwd_policy_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON defining the password policy.",
 		},
 		"config_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "General configuration JSON for the REST connector.",
 		},
 		"add_ffid_access_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to add FFID access.",
 		},
 		"remove_ffid_access_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to remove FFID access.",
 		},
 		"modify_user_data_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON for modifying user data.",
 		},
 		"send_otp_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to send OTP.",
 		},
 		"validate_otp_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "JSON to validate OTP.",
 		},
 		"pam_config": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "PAM configuration JSON.",
 		},
 		//TER-176
 		"application_discovery_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "The ApplicationDiscoveryJSON attribute is specifically implemented for ServiceNow application discovery, allowing automated discovery and import of applications from ServiceNow instances.",
 		},
 		"create_entitlement_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "The three entitlement JSON attributes (Create, Update, Delete) are part of a comprehensive entitlement management system for REST connectors, with supporting constants and service classes.",
 		},
 		"delete_entitlement_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "The three entitlement JSON attributes (Create, Update, Delete) are part of a comprehensive entitlement management system for REST connectors, with supporting constants and service classes.",
 		},
 		"update_entitlement_json": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "The three entitlement JSON attributes (Create, Update, Delete) are part of a comprehensive entitlement management system for REST connectors, with supporting constants and service classes.",
 		},
 		"app_type": schema.StringAttribute{
 			Optional:    true,
-			Computed:    true,
 			Description: "For CUA configuration",
 		},
 	}
@@ -362,7 +334,7 @@ func (r *RestConnectionResource) CreateRESTConnection(ctx context.Context, plan 
 	// Build REST connection create request
 	tflog.Debug(ctx, "Building REST connection create request")
 
-	restConn := r.BuildRESTConnector(plan, config)
+	restConn := r.BuildRESTConnector(plan, config, nil)
 	restConnRequest := openapi.CreateOrUpdateRequest{
 		RESTConnector: &restConn,
 	}
@@ -411,7 +383,10 @@ func (r *RestConnectionResource) CreateRESTConnection(ctx context.Context, plan 
 	return apiResp, nil
 }
 
-func (r *RestConnectionResource) BuildRESTConnector(plan *RestConnectorResourceModel, config *RestConnectorResourceModel) openapi.RESTConnector {
+func (r *RestConnectionResource) BuildRESTConnector(plan *RestConnectorResourceModel, config *RestConnectorResourceModel, state *RestConnectorResourceModel) openapi.RESTConnector {
+	if state == nil {
+		state = &RestConnectorResourceModel{}
+	}
 	var connectionJson string
 	if !config.ConnectionJSON.IsNull() && !config.ConnectionJSON.IsUnknown() {
 		connectionJson = config.ConnectionJSON.ValueString()
@@ -425,42 +400,42 @@ func (r *RestConnectionResource) BuildRESTConnector(plan *RestConnectorResourceM
 			Connectiontype: "REST",
 			ConnectionName: plan.ConnectionName.ValueString(),
 			//optional fields
-			ConnectionDescription: util.StringPointerOrEmpty(plan.Description),
-			DefaultSavRole:        util.StringPointerOrEmpty(plan.DefaultSavRoles),
-			EmailTemplate:         util.StringPointerOrEmpty(plan.EmailTemplate),
+			ConnectionDescription: util.StringPointerForUpdate(plan.Description, state.Description),
+			DefaultSavRole:        util.StringPointerForUpdate(plan.DefaultSavRoles, state.DefaultSavRoles),
+			EmailTemplate:         util.StringPointerForUpdate(plan.EmailTemplate, state.EmailTemplate),
 		},
 		//optional fields
 		ConnectionJSON:          util.StringPointerOrEmpty(types.StringValue(connectionJson)),
-		ImportUserJSON:          util.StringPointerOrEmpty(plan.ImportUserJson),
-		ImportAccountEntJSON:    util.StringPointerOrEmpty(plan.ImportAccountEntJson),
-		STATUS_THRESHOLD_CONFIG: util.StringPointerOrEmpty(plan.StatusThresholdConfig),
-		CreateAccountJSON:       util.StringPointerOrEmpty(plan.CreateAccountJson),
-		UpdateAccountJSON:       util.StringPointerOrEmpty(plan.UpdateAccountJson),
-		EnableAccountJSON:       util.StringPointerOrEmpty(plan.EnableAccountJson),
-		DisableAccountJSON:      util.StringPointerOrEmpty(plan.DisableAccountJson),
-		AddAccessJSON:           util.StringPointerOrEmpty(plan.AddAccessJson),
-		RemoveAccessJSON:        util.StringPointerOrEmpty(plan.RemoveAccessJson),
-		UpdateUserJSON:          util.StringPointerOrEmpty(plan.UpdateUserJson),
-		ChangePassJSON:          util.StringPointerOrEmpty(plan.ChangePassJson),
-		RemoveAccountJSON:       util.StringPointerOrEmpty(plan.RemoveAccountJson),
-		TicketStatusJSON:        util.StringPointerOrEmpty(plan.TicketStatusJson),
-		CreateTicketJSON:        util.StringPointerOrEmpty(plan.CreateTicketJson),
-		ENDPOINTS_FILTER:        util.StringPointerOrEmpty(plan.EndpointsFilter),
-		PasswdPolicyJSON:        util.StringPointerOrEmpty(plan.PasswdPolicyJson),
-		ConfigJSON:              util.StringPointerOrEmpty(plan.ConfigJSON),
-		AddFFIDAccessJSON:       util.StringPointerOrEmpty(plan.AddFFIDAccessJson),
-		RemoveFFIDAccessJSON:    util.StringPointerOrEmpty(plan.RemoveFFIDAccessJson),
-		MODIFYUSERDATAJSON:      util.StringPointerOrEmpty(plan.ModifyUserdataJson),
-		SendOtpJSON:             util.StringPointerOrEmpty(plan.SendOtpJson),
-		ValidateOtpJSON:         util.StringPointerOrEmpty(plan.ValidateOtpJson),
-		PAM_CONFIG:              util.StringPointerOrEmpty(plan.PamConfig),
+		ImportUserJSON:          util.StringPointerForUpdate(plan.ImportUserJson, state.ImportUserJson),
+		ImportAccountEntJSON:    util.StringPointerForUpdate(plan.ImportAccountEntJson, state.ImportAccountEntJson),
+		STATUS_THRESHOLD_CONFIG: util.StringPointerForUpdate(plan.StatusThresholdConfig, state.StatusThresholdConfig),
+		CreateAccountJSON:       util.StringPointerForUpdate(plan.CreateAccountJson, state.CreateAccountJson),
+		UpdateAccountJSON:       util.StringPointerForUpdate(plan.UpdateAccountJson, state.UpdateAccountJson),
+		EnableAccountJSON:       util.StringPointerForUpdate(plan.EnableAccountJson, state.EnableAccountJson),
+		DisableAccountJSON:      util.StringPointerForUpdate(plan.DisableAccountJson, state.DisableAccountJson),
+		AddAccessJSON:           util.StringPointerForUpdate(plan.AddAccessJson, state.AddAccessJson),
+		RemoveAccessJSON:        util.StringPointerForUpdate(plan.RemoveAccessJson, state.RemoveAccessJson),
+		UpdateUserJSON:          util.StringPointerForUpdate(plan.UpdateUserJson, state.UpdateUserJson),
+		ChangePassJSON:          util.StringPointerForUpdate(plan.ChangePassJson, state.ChangePassJson),
+		RemoveAccountJSON:       util.StringPointerForUpdate(plan.RemoveAccountJson, state.RemoveAccountJson),
+		TicketStatusJSON:        util.StringPointerForUpdate(plan.TicketStatusJson, state.TicketStatusJson),
+		CreateTicketJSON:        util.StringPointerForUpdate(plan.CreateTicketJson, state.CreateTicketJson),
+		ENDPOINTS_FILTER:        util.StringPointerForUpdate(plan.EndpointsFilter, state.EndpointsFilter),
+		PasswdPolicyJSON:        util.StringPointerForUpdate(plan.PasswdPolicyJson, state.PasswdPolicyJson),
+		ConfigJSON:              util.StringPointerForUpdate(plan.ConfigJSON, state.ConfigJSON),
+		AddFFIDAccessJSON:       util.StringPointerForUpdate(plan.AddFFIDAccessJson, state.AddFFIDAccessJson),
+		RemoveFFIDAccessJSON:    util.StringPointerForUpdate(plan.RemoveFFIDAccessJson, state.RemoveFFIDAccessJson),
+		MODIFYUSERDATAJSON:      util.StringPointerForUpdate(plan.ModifyUserdataJson, state.ModifyUserdataJson),
+		SendOtpJSON:             util.StringPointerForUpdate(plan.SendOtpJson, state.SendOtpJson),
+		ValidateOtpJSON:         util.StringPointerForUpdate(plan.ValidateOtpJson, state.ValidateOtpJson),
+		PAM_CONFIG:              util.StringPointerForUpdate(plan.PamConfig, state.PamConfig),
 		//TER-176
-		ApplicationDiscoveryJSON: util.StringPointerOrEmpty(plan.ApplicationDiscoveryJson),
-		CreateEntitlementJSON:    util.StringPointerOrEmpty(plan.CreateEntitlementJson),
-		DeleteEntitlementJSON:    util.StringPointerOrEmpty(plan.DeleteEntitlementJson),
-		UpdateEntitlementJSON:    util.StringPointerOrEmpty(plan.UpdateEntitlementJson),
+		ApplicationDiscoveryJSON: util.StringPointerForUpdate(plan.ApplicationDiscoveryJson, state.ApplicationDiscoveryJson),
+		CreateEntitlementJSON:    util.StringPointerForUpdate(plan.CreateEntitlementJson, state.CreateEntitlementJson),
+		DeleteEntitlementJSON:    util.StringPointerForUpdate(plan.DeleteEntitlementJson, state.DeleteEntitlementJson),
+		UpdateEntitlementJSON:    util.StringPointerForUpdate(plan.UpdateEntitlementJson, state.UpdateEntitlementJson),
 
-		AppType: util.StringPointerOrEmpty(plan.AppType),
+		AppType: util.StringPointerForUpdate(plan.AppType, state.AppType),
 	}
 
 	if plan.VaultConnection.ValueString() != "" {
@@ -575,40 +550,40 @@ func (r *RestConnectionResource) UpdateModelFromReadResponse(state *RestConnecto
 	state.ID = types.StringValue(fmt.Sprintf("%d", *apiResp.RESTConnectionResponse.Connectionkey))
 
 	// Update all fields from API response
-	state.ConnectionName = util.SafeStringDatasource(apiResp.RESTConnectionResponse.Connectionname)
-	state.Description = util.SafeStringDatasource(apiResp.RESTConnectionResponse.Description)
-	state.DefaultSavRoles = PreserveOrderIfSemanticallyEqual(state.DefaultSavRoles, util.SafeStringDatasource(apiResp.RESTConnectionResponse.Defaultsavroles))
-	state.EmailTemplate = util.SafeStringDatasource(apiResp.RESTConnectionResponse.Emailtemplate)
-	state.ImportUserJson = util.SafeStringDatasource(apiResp.RESTConnectionResponse.Connectionattributes.ImportUserJSON)
-	state.ImportAccountEntJson = util.SafeStringDatasource(apiResp.RESTConnectionResponse.Connectionattributes.ImportAccountEntJSON)
-	state.StatusThresholdConfig = util.SafeStringDatasource(apiResp.RESTConnectionResponse.Connectionattributes.STATUS_THRESHOLD_CONFIG)
-	state.CreateAccountJson = util.SafeStringDatasource(apiResp.RESTConnectionResponse.Connectionattributes.CreateAccountJSON)
-	state.UpdateAccountJson = util.SafeStringDatasource(apiResp.RESTConnectionResponse.Connectionattributes.UpdateAccountJSON)
-	state.EnableAccountJson = util.SafeStringDatasource(apiResp.RESTConnectionResponse.Connectionattributes.EnableAccountJSON)
-	state.DisableAccountJson = util.SafeStringDatasource(apiResp.RESTConnectionResponse.Connectionattributes.DisableAccountJSON)
-	state.AddAccessJson = util.SafeStringDatasource(apiResp.RESTConnectionResponse.Connectionattributes.AddAccessJSON)
-	state.RemoveAccessJson = util.SafeStringDatasource(apiResp.RESTConnectionResponse.Connectionattributes.RemoveAccessJSON)
-	state.UpdateUserJson = util.SafeStringDatasource(apiResp.RESTConnectionResponse.Connectionattributes.UpdateUserJSON)
-	state.ChangePassJson = util.SafeStringDatasource(apiResp.RESTConnectionResponse.Connectionattributes.ChangePassJSON)
-	state.RemoveAccountJson = util.SafeStringDatasource(apiResp.RESTConnectionResponse.Connectionattributes.RemoveAccountJSON)
-	state.TicketStatusJson = util.SafeStringDatasource(apiResp.RESTConnectionResponse.Connectionattributes.TicketStatusJSON)
-	state.CreateTicketJson = util.SafeStringDatasource(apiResp.RESTConnectionResponse.Connectionattributes.CreateTicketJSON)
-	state.EndpointsFilter = util.SafeStringDatasource(apiResp.RESTConnectionResponse.Connectionattributes.ENDPOINTS_FILTER)
-	state.PasswdPolicyJson = util.SafeStringDatasource(apiResp.RESTConnectionResponse.Connectionattributes.PasswdPolicyJSON)
-	state.ConfigJSON = util.SafeStringDatasource(apiResp.RESTConnectionResponse.Connectionattributes.ConfigJSON)
-	state.AddFFIDAccessJson = util.SafeStringDatasource(apiResp.RESTConnectionResponse.Connectionattributes.AddFFIDAccessJSON)
-	state.RemoveFFIDAccessJson = util.SafeStringDatasource(apiResp.RESTConnectionResponse.Connectionattributes.RemoveFFIDAccessJSON)
-	state.ModifyUserdataJson = util.SafeStringDatasource(apiResp.RESTConnectionResponse.Connectionattributes.MODIFYUSERDATAJSON)
-	state.SendOtpJson = util.SafeStringDatasource(apiResp.RESTConnectionResponse.Connectionattributes.SendOtpJSON)
-	state.ValidateOtpJson = util.SafeStringDatasource(apiResp.RESTConnectionResponse.Connectionattributes.ValidateOtpJSON)
-	state.PamConfig = util.SafeStringDatasource(apiResp.RESTConnectionResponse.Connectionattributes.PAM_CONFIG)
+	state.ConnectionName = util.SafeStringNullIfEmpty(apiResp.RESTConnectionResponse.Connectionname)
+	state.Description = util.SafeStringNullIfEmpty(apiResp.RESTConnectionResponse.Description)
+	state.DefaultSavRoles = PreserveOrderIfSemanticallyEqual(state.DefaultSavRoles, util.SafeStringNullIfEmpty(apiResp.RESTConnectionResponse.Defaultsavroles))
+	state.EmailTemplate = util.SafeStringNullIfEmpty(apiResp.RESTConnectionResponse.Emailtemplate)
+	state.ImportUserJson = NormalizeJSONStringValue(state.ImportUserJson, util.SafeStringNullIfEmpty(apiResp.RESTConnectionResponse.Connectionattributes.ImportUserJSON))
+	state.ImportAccountEntJson = NormalizeJSONStringValue(state.ImportAccountEntJson, util.SafeStringNullIfEmpty(apiResp.RESTConnectionResponse.Connectionattributes.ImportAccountEntJSON))
+	state.StatusThresholdConfig = NormalizeJSONStringValue(state.StatusThresholdConfig, util.SafeStringNullIfEmpty(apiResp.RESTConnectionResponse.Connectionattributes.STATUS_THRESHOLD_CONFIG))
+	state.CreateAccountJson = NormalizeJSONStringValue(state.CreateAccountJson, util.SafeStringNullIfEmpty(apiResp.RESTConnectionResponse.Connectionattributes.CreateAccountJSON))
+	state.UpdateAccountJson = NormalizeJSONStringValue(state.UpdateAccountJson, util.SafeStringNullIfEmpty(apiResp.RESTConnectionResponse.Connectionattributes.UpdateAccountJSON))
+	state.EnableAccountJson = NormalizeJSONStringValue(state.EnableAccountJson, util.SafeStringNullIfEmpty(apiResp.RESTConnectionResponse.Connectionattributes.EnableAccountJSON))
+	state.DisableAccountJson = NormalizeJSONStringValue(state.DisableAccountJson, util.SafeStringNullIfEmpty(apiResp.RESTConnectionResponse.Connectionattributes.DisableAccountJSON))
+	state.AddAccessJson = NormalizeJSONStringValue(state.AddAccessJson, util.SafeStringNullIfEmpty(apiResp.RESTConnectionResponse.Connectionattributes.AddAccessJSON))
+	state.RemoveAccessJson = NormalizeJSONStringValue(state.RemoveAccessJson, util.SafeStringNullIfEmpty(apiResp.RESTConnectionResponse.Connectionattributes.RemoveAccessJSON))
+	state.UpdateUserJson = NormalizeJSONStringValue(state.UpdateUserJson, util.SafeStringNullIfEmpty(apiResp.RESTConnectionResponse.Connectionattributes.UpdateUserJSON))
+	state.ChangePassJson = NormalizeJSONStringValue(state.ChangePassJson, util.SafeStringNullIfEmpty(apiResp.RESTConnectionResponse.Connectionattributes.ChangePassJSON))
+	state.RemoveAccountJson = NormalizeJSONStringValue(state.RemoveAccountJson, util.SafeStringNullIfEmpty(apiResp.RESTConnectionResponse.Connectionattributes.RemoveAccountJSON))
+	state.TicketStatusJson = NormalizeJSONStringValue(state.TicketStatusJson, util.SafeStringNullIfEmpty(apiResp.RESTConnectionResponse.Connectionattributes.TicketStatusJSON))
+	state.CreateTicketJson = NormalizeJSONStringValue(state.CreateTicketJson, util.SafeStringNullIfEmpty(apiResp.RESTConnectionResponse.Connectionattributes.CreateTicketJSON))
+	state.EndpointsFilter = util.SafeStringNullIfEmpty(apiResp.RESTConnectionResponse.Connectionattributes.ENDPOINTS_FILTER)
+	state.PasswdPolicyJson = NormalizeJSONStringValue(state.PasswdPolicyJson, util.SafeStringNullIfEmpty(apiResp.RESTConnectionResponse.Connectionattributes.PasswdPolicyJSON))
+	state.ConfigJSON = NormalizeJSONStringValue(state.ConfigJSON, util.SafeStringNullIfEmpty(apiResp.RESTConnectionResponse.Connectionattributes.ConfigJSON))
+	state.AddFFIDAccessJson = NormalizeJSONStringValue(state.AddFFIDAccessJson, util.SafeStringNullIfEmpty(apiResp.RESTConnectionResponse.Connectionattributes.AddFFIDAccessJSON))
+	state.RemoveFFIDAccessJson = NormalizeJSONStringValue(state.RemoveFFIDAccessJson, util.SafeStringNullIfEmpty(apiResp.RESTConnectionResponse.Connectionattributes.RemoveFFIDAccessJSON))
+	state.ModifyUserdataJson = NormalizeJSONStringValue(state.ModifyUserdataJson, util.SafeStringNullIfEmpty(apiResp.RESTConnectionResponse.Connectionattributes.MODIFYUSERDATAJSON))
+	state.SendOtpJson = NormalizeJSONStringValue(state.SendOtpJson, util.SafeStringNullIfEmpty(apiResp.RESTConnectionResponse.Connectionattributes.SendOtpJSON))
+	state.ValidateOtpJson = NormalizeJSONStringValue(state.ValidateOtpJson, util.SafeStringNullIfEmpty(apiResp.RESTConnectionResponse.Connectionattributes.ValidateOtpJSON))
+	state.PamConfig = NormalizeJSONStringValue(state.PamConfig, util.SafeStringNullIfEmpty(apiResp.RESTConnectionResponse.Connectionattributes.PAM_CONFIG))
 	//TER-176
-	state.ApplicationDiscoveryJson = util.SafeStringDatasource(apiResp.RESTConnectionResponse.Connectionattributes.ApplicationDiscoveryJSON)
-	state.CreateEntitlementJson = util.SafeStringDatasource(apiResp.RESTConnectionResponse.Connectionattributes.CreateEntitlementJSON)
-	state.DeleteEntitlementJson = util.SafeStringDatasource(apiResp.RESTConnectionResponse.Connectionattributes.DeleteEntitlementJSON)
-	state.UpdateEntitlementJson = util.SafeStringDatasource(apiResp.RESTConnectionResponse.Connectionattributes.UpdateEntitlementJSON)
+	state.ApplicationDiscoveryJson = NormalizeJSONStringValue(state.ApplicationDiscoveryJson, util.SafeStringNullIfEmpty(apiResp.RESTConnectionResponse.Connectionattributes.ApplicationDiscoveryJSON))
+	state.CreateEntitlementJson = NormalizeJSONStringValue(state.CreateEntitlementJson, util.SafeStringNullIfEmpty(apiResp.RESTConnectionResponse.Connectionattributes.CreateEntitlementJSON))
+	state.DeleteEntitlementJson = NormalizeJSONStringValue(state.DeleteEntitlementJson, util.SafeStringNullIfEmpty(apiResp.RESTConnectionResponse.Connectionattributes.DeleteEntitlementJSON))
+	state.UpdateEntitlementJson = NormalizeJSONStringValue(state.UpdateEntitlementJson, util.SafeStringNullIfEmpty(apiResp.RESTConnectionResponse.Connectionattributes.UpdateEntitlementJSON))
 
-	state.AppType = util.SafeStringDatasource(apiResp.RESTConnectionResponse.Connectionattributes.AppType)
+	state.AppType = util.SafeStringNullIfEmpty(apiResp.RESTConnectionResponse.Connectionattributes.AppType)
 }
 
 func (r *RestConnectionResource) ValidateRESTConnectionResponse(apiResp *openapi.GetConnectionDetailsResponse) error {
@@ -618,7 +593,7 @@ func (r *RestConnectionResource) ValidateRESTConnectionResponse(apiResp *openapi
 	return nil
 }
 
-func (r *RestConnectionResource) UpdateRESTConnection(ctx context.Context, plan *RestConnectorResourceModel, config *RestConnectorResourceModel) (*openapi.CreateOrUpdateResponse, error) {
+func (r *RestConnectionResource) UpdateRESTConnection(ctx context.Context, plan *RestConnectorResourceModel, config *RestConnectorResourceModel, state *RestConnectorResourceModel) (*openapi.CreateOrUpdateResponse, error) {
 	connectionName := plan.ConnectionName.ValueString()
 	opCtx := errorsutil.CreateOperationContext(errorsutil.ConnectorTypeREST, "update", connectionName)
 
@@ -630,7 +605,7 @@ func (r *RestConnectionResource) UpdateRESTConnection(ctx context.Context, plan 
 	// Build REST connection update request
 	tflog.Debug(logCtx, "Building REST connection update request")
 
-	restConn := r.BuildRESTConnector(plan, config)
+	restConn := r.BuildRESTConnector(plan, config, state)
 
 	restConnRequest := openapi.CreateOrUpdateRequest{
 		RESTConnector: &restConn,
@@ -890,7 +865,7 @@ func (r *RestConnectionResource) Update(ctx context.Context, req resource.Update
 	ctx = opCtx.AddContextToLogger(ctx)
 
 	// Use interface pattern instead of direct API client creation
-	updateResp, err := r.UpdateRESTConnection(ctx, &plan, &config)
+	updateResp, err := r.UpdateRESTConnection(ctx, &plan, &config, &state)
 	if err != nil {
 		opCtx.LogOperationError(ctx, "REST connection update failed", "", err)
 		resp.Diagnostics.AddError(
