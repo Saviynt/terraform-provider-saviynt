@@ -263,6 +263,7 @@ func (p *SaviyntProvider) DataSources(ctx context.Context) []func() datasource.D
 		NewPrivilegeDataSource,
 		NewWorkdaySOAPConnectionsDataSource,
 		NewSFTPConnectionsDataSource,
+		NewDatasetDataSource,
 	}
 }
 
@@ -305,6 +306,10 @@ func (p *SaviyntProvider) Resources(ctx context.Context) []func() resource.Resou
 		NewSFTPConnectionResource,
 		NewJobControlResource,
 		NewFileTransferJobResource,
+		NewDatasetResource,
+		NewDatasetContentResource,
+		NewDatasetRowResource,
+		NewDatasetValuesUpdateResource,
 	}
 }
 
