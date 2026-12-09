@@ -40,6 +40,11 @@ Following resources are available for management:
 - [Entitlements](docs/resources/entitlement_resource.md)
 - [Privileges](docs/resources/privilege_resource.md)
 - [File Upload](docs/resources/file_upload_resource.md)
+- DataSets
+  - [DataSet (metadata, DB and ES)](docs/resources/dataset_resource.md)
+  - [DataSet Content (CSV + JSON file upload, auto-detected)](docs/resources/dataset_content_resource.md)
+  - [DataSet Row (per-row CRUD, DB)](docs/resources/dataset_row_resource.md)
+  - [DataSet Values Update (bulk action, DB)](docs/resources/dataset_values_update_resource.md)
 - Connections
   - [Active Directory(AD)](docs/resources/ad_connection_resource.md)
   - [REST](docs/resources/rest_connection_resource.md)
@@ -87,9 +92,9 @@ Check out the [Latest Saviynt Provider Docs](https://registry.terraform.io/provi
 
 | Supported Saviynt EIC Versions | Terraform Provider Version |
 | -------------------------- | ------------------------------ |
-| `25.C` | Latest Version: `v0.3.12`<br> Supported Version(s): `v0.2.13` - `v0.3.12`|
-| `25.B` | Latest Version: `v0.3.12`<br> Supported Version(s): `v0.2.8` - `v0.3.12`|
-| `25.A` | Latest Version: `v0.3.12`<br> Supported Version(s): `v0.2.8` - `v0.3.12`|
+| `25.C` | Latest Version: `v0.4`<br> Supported Version(s): `v0.2.13` - `v0.4`|
+| `25.B` | Latest Version: `v0.4`<br> Supported Version(s): `v0.2.8` - `v0.4`|
+| `25.A` | Latest Version: `v0.4`<br> Supported Version(s): `v0.2.8` - `v0.4`|
 
 --- 
 
