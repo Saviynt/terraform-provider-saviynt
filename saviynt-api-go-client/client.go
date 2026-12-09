@@ -18,6 +18,7 @@ import (
 	"time"
 
 	"github.com/saviynt/saviynt-api-go-client/connections"
+	"github.com/saviynt/saviynt-api-go-client/dataset"
 	"github.com/saviynt/saviynt-api-go-client/delegatedadministration"
 	"github.com/saviynt/saviynt-api-go-client/dynamicattributes"
 	"github.com/saviynt/saviynt-api-go-client/email"
@@ -55,6 +56,8 @@ type Client struct {
 	utilityClient                 *utility.APIClient
 	Connections                   *connections.ConnectionsAPIService
 	connectionsClient             *connections.APIClient
+	Dataset                       *dataset.DatasetAPIService
+	datasetClient                 *dataset.APIClient
 	Roles                         *roles.RolesAPIService
 	rolesClient                   *roles.APIClient
 	DelegatedAdministration       *delegatedadministration.DelegatedAdministrationAPIService
@@ -100,6 +103,8 @@ func newClientHTTPClient(serverURL string, username *string, httpClient *http.Cl
 	c.Utility = c.utilityClient.UtilityAPI
 	c.connectionsClient = newClientConnections(c.APIBaseURL(), c.httpClient)
 	c.Connections = c.connectionsClient.ConnectionsAPI
+	c.datasetClient = newClientDataset(c.APIBaseURL(), c.httpClient)
+	c.Dataset = c.datasetClient.DatasetAPI
 	c.rolesClient = newClientRoles(c.APIBaseURL(), c.httpClient)
 	c.Roles = c.rolesClient.RolesAPI
 	c.delegatedAdministrationClient = newClientDelegatedAdministration(c.APIBaseURL(), c.httpClient)
@@ -271,6 +276,13 @@ func newClientEntitlementType(apiBaseURL string, httpClient *http.Client) *entit
 	cfg.HTTPClient = httpClient
 	cfg.Servers = entitlementtype.ServerConfigurations{{URL: apiBaseURL}}
 	return entitlementtype.NewAPIClient(cfg)
+}
+
+func newClientDataset(apiBaseURL string, httpClient *http.Client) *dataset.APIClient {
+	cfg := dataset.NewConfiguration()
+	cfg.HTTPClient = httpClient
+	cfg.Servers = dataset.ServerConfigurations{{URL: apiBaseURL}}
+	return dataset.NewAPIClient(cfg)
 }
 
 func newClientFileDirectory(apiBaseURL string, httpClient *http.Client) *filedirectory.APIClient {
