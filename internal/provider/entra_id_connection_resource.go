@@ -24,6 +24,8 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
@@ -122,6 +124,9 @@ func EntraIdConnectorResourceSchema() map[string]schema.Attribute {
 		"id": schema.StringAttribute{
 			Computed:    true,
 			Description: "Resource ID.",
+			PlanModifiers: []planmodifier.String{
+				stringplanmodifier.UseStateForUnknown(),
+			},
 		},
 		"client_id": schema.StringAttribute{
 			Required:    true,
@@ -181,22 +186,27 @@ func EntraIdConnectorResourceSchema() map[string]schema.Attribute {
 		},
 		"authentication_endpoint": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Authentication endpoint URL.",
 		},
 		"microsoft_graph_endpoint": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Microsoft Graph API endpoint.",
 		},
 		"azure_management_endpoint": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Azure management endpoint URL.",
 		},
 		"import_user_json": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "JSON configuration for importing users.",
 		},
 		"create_users": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Flag or configuration for creating users.",
 		},
 		"windows_connector_json": schema.StringAttribute{
@@ -217,70 +227,87 @@ func EntraIdConnectorResourceSchema() map[string]schema.Attribute {
 		},
 		"create_new_endpoints": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Configuration to create new endpoints.Value accpetd are YES/NO.",
 		},
 		"managed_account_type": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Type of managed accounts.",
 		},
 		"account_attributes": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Attributes for account configuration.",
 		},
 		"service_account_attributes": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Attributes for service account configuration.",
 		},
 		"delta_tokens_json": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Delta tokens JSON data.",
 		},
 		"account_import_fields": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Fields to import for accounts.",
 		},
 		"import_depth": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Depth level for import.",
 		},
 		"entitlement_attribute": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Attribute used for entitlement.",
 		},
 		"create_account_json": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "JSON template to create an account.",
 		},
 		"update_account_json": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "JSON template to update an account.",
 		},
 		"enable_account_json": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "JSON template to enable an account.",
 		},
 		"disable_account_json": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "JSON template to disable an account.",
 		},
 		"add_access_json": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "JSON template to add access.",
 		},
 		"remove_access_json": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "JSON template to remove access.",
 		},
 		"update_user_json": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "JSON template to update user.",
 		},
 		"change_pass_json": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "JSON template to change password.",
 		},
 		"remove_account_json": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "JSON template to remove account.",
 		},
 		"connection_json": schema.StringAttribute{
@@ -301,74 +328,92 @@ func EntraIdConnectorResourceSchema() map[string]schema.Attribute {
 		},
 		"create_group_json": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "JSON to create group.",
 		},
 		"update_group_json": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "JSON to update group.",
 		},
 		"add_access_to_entitlement_json": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "JSON to add access to entitlement.",
 		},
 		"remove_access_from_entitlement_json": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "JSON to remove access from entitlement.",
 		},
 		"delete_group_json": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "JSON to delete group.",
 		},
 		"create_service_principal_json": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "JSON to create service principal.",
 		},
 		"update_service_principal_json": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "JSON to update service principal.",
 		},
 		"remove_service_principal_json": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "JSON to remove service principal.",
 		},
 		"entitlement_filter_json": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Filter JSON for entitlements.",
 		},
 		"create_team_json": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "JSON to create team.",
 		},
 		"create_channel_json": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "JSON to create channel.",
 		},
 		"status_threshold_config": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Configuration for status thresholds.",
 		},
 		"accounts_filter": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Filter for accounts.",
 		},
 		"pam_config": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "PAM configuration.",
 		},
 		"endpoints_filter": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Endpoints filter configuration.",
 		},
 		"config_json": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Main config JSON.",
 		},
 		"modify_user_data_json": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "JSON to modify user data.",
 		},
 		"enhanced_directory_roles": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Configuration for enhanced directory roles.",
 		},
 	}
@@ -432,10 +477,7 @@ func (r *EntraIdConnectionResource) SetProvider(provider client.SaviyntProviderI
 	r.provider = provider
 }
 
-func (r *EntraIdConnectionResource) BuildEntraIdConnector(plan *EntraIdConnectorResourceModel, config *EntraIdConnectorResourceModel, state *EntraIdConnectorResourceModel) openapi.EntraIDConnector {
-	if state == nil {
-		state = &EntraIdConnectorResourceModel{}
-	}
+func (r *EntraIdConnectionResource) BuildEntraIdConnector(plan *EntraIdConnectorResourceModel, config *EntraIdConnectorResourceModel) openapi.EntraIDConnector {
 	var clientSecret string
 	if !config.ClientSecret.IsNull() && !config.ClientSecret.IsUnknown() {
 		clientSecret = config.ClientSecret.ValueString()
@@ -477,9 +519,9 @@ func (r *EntraIdConnectionResource) BuildEntraIdConnector(plan *EntraIdConnector
 			Connectiontype: "AzureAD",
 			ConnectionName: plan.ConnectionName.ValueString(),
 			//optional fields
-			ConnectionDescription: util.StringPointerForUpdate(plan.Description, state.Description),
-			DefaultSavRole:        util.StringPointerForUpdate(plan.DefaultSavRoles, state.DefaultSavRoles),
-			EmailTemplate:         util.StringPointerForUpdate(plan.EmailTemplate, state.EmailTemplate),
+			ConnectionDescription: util.StringPointerOrEmpty(plan.Description),
+			DefaultSavRole:        util.StringPointerOrEmpty(plan.DefaultSavRoles),
+			EmailTemplate:         util.StringPointerOrEmpty(plan.EmailTemplate),
 		},
 		//required fields
 		CLIENT_ID:     plan.ClientId.ValueString(),
@@ -488,48 +530,48 @@ func (r *EntraIdConnectionResource) BuildEntraIdConnector(plan *EntraIdConnector
 		//optional fields
 		ACCESS_TOKEN:                    util.StringPointerOrEmpty(types.StringValue(accessToken)),
 		AZURE_MGMT_ACCESS_TOKEN:         util.StringPointerOrEmpty(types.StringValue(azureMgmtAccessToken)),
-		AUTHENTICATION_ENDPOINT:         util.StringPointerForUpdate(plan.AuthenticationEndpoint, state.AuthenticationEndpoint),
-		MICROSOFT_GRAPH_ENDPOINT:        util.StringPointerForUpdate(plan.MicrosoftGraphEndpoint, state.MicrosoftGraphEndpoint),
-		AZURE_MANAGEMENT_ENDPOINT:       util.StringPointerForUpdate(plan.AzureManagementEndpoint, state.AzureManagementEndpoint),
-		ImportUserJSON:                  util.StringPointerForUpdate(plan.ImportUserJson, state.ImportUserJson),
-		CREATEUSERS:                     util.StringPointerForUpdate(plan.CreateUsers, state.CreateUsers),
+		AUTHENTICATION_ENDPOINT:         util.StringPointerOrEmpty(plan.AuthenticationEndpoint),
+		MICROSOFT_GRAPH_ENDPOINT:        util.StringPointerOrEmpty(plan.MicrosoftGraphEndpoint),
+		AZURE_MANAGEMENT_ENDPOINT:       util.StringPointerOrEmpty(plan.AzureManagementEndpoint),
+		ImportUserJSON:                  util.StringPointerOrEmpty(plan.ImportUserJson),
+		CREATEUSERS:                     util.StringPointerOrEmpty(plan.CreateUsers),
 		WINDOWS_CONNECTOR_JSON:          util.StringPointerOrEmpty(types.StringValue(windowsConnectorJson)),
-		CREATE_NEW_ENDPOINTS:            util.StringPointerForUpdate(plan.CreateNewEndpoints, state.CreateNewEndpoints),
-		MANAGED_ACCOUNT_TYPE:            util.StringPointerForUpdate(plan.ManagedAccountType, state.ManagedAccountType),
-		ACCOUNT_ATTRIBUTES:              util.StringPointerForUpdate(plan.AccountAttributes, state.AccountAttributes),
-		SERVICE_ACCOUNT_ATTRIBUTES:      util.StringPointerForUpdate(plan.ServiceAccountAttributes, state.ServiceAccountAttributes),
-		DELTATOKENSJSON:                 util.StringPointerForUpdate(plan.DeltaTokensJson, state.DeltaTokensJson),
-		ACCOUNT_IMPORT_FIELDS:           util.StringPointerForUpdate(plan.AccountImportFields, state.AccountImportFields),
-		IMPORT_DEPTH:                    util.StringPointerForUpdate(plan.ImportDepth, state.ImportDepth),
-		ENTITLEMENT_ATTRIBUTE:           util.StringPointerForUpdate(plan.EntitlementAttribute, state.EntitlementAttribute),
-		CreateAccountJSON:               util.StringPointerForUpdate(plan.CreateAccountJson, state.CreateAccountJson),
-		UpdateAccountJSON:               util.StringPointerForUpdate(plan.UpdateAccountJson, state.UpdateAccountJson),
-		EnableAccountJSON:               util.StringPointerForUpdate(plan.EnableAccountJson, state.EnableAccountJson),
-		DisableAccountJSON:              util.StringPointerForUpdate(plan.DisableAccountJson, state.DisableAccountJson),
-		AddAccessJSON:                   util.StringPointerForUpdate(plan.AddAccessJson, state.AddAccessJson),
-		RemoveAccessJSON:                util.StringPointerForUpdate(plan.RemoveAccessJson, state.RemoveAccessJson),
-		UpdateUserJSON:                  util.StringPointerForUpdate(plan.UpdateUserJson, state.UpdateUserJson),
-		ChangePassJSON:                  util.StringPointerForUpdate(plan.ChangePassJson, state.ChangePassJson),
-		RemoveAccountJSON:               util.StringPointerForUpdate(plan.RemoveAccountJson, state.RemoveAccountJson),
+		CREATE_NEW_ENDPOINTS:            util.StringPointerOrEmpty(plan.CreateNewEndpoints),
+		MANAGED_ACCOUNT_TYPE:            util.StringPointerOrEmpty(plan.ManagedAccountType),
+		ACCOUNT_ATTRIBUTES:              util.StringPointerOrEmpty(plan.AccountAttributes),
+		SERVICE_ACCOUNT_ATTRIBUTES:      util.StringPointerOrEmpty(plan.ServiceAccountAttributes),
+		DELTATOKENSJSON:                 util.StringPointerOrEmpty(plan.DeltaTokensJson),
+		ACCOUNT_IMPORT_FIELDS:           util.StringPointerOrEmpty(plan.AccountImportFields),
+		IMPORT_DEPTH:                    util.StringPointerOrEmpty(plan.ImportDepth),
+		ENTITLEMENT_ATTRIBUTE:           util.StringPointerOrEmpty(plan.EntitlementAttribute),
+		CreateAccountJSON:               util.StringPointerOrEmpty(plan.CreateAccountJson),
+		UpdateAccountJSON:               util.StringPointerOrEmpty(plan.UpdateAccountJson),
+		EnableAccountJSON:               util.StringPointerOrEmpty(plan.EnableAccountJson),
+		DisableAccountJSON:              util.StringPointerOrEmpty(plan.DisableAccountJson),
+		AddAccessJSON:                   util.StringPointerOrEmpty(plan.AddAccessJson),
+		RemoveAccessJSON:                util.StringPointerOrEmpty(plan.RemoveAccessJson),
+		UpdateUserJSON:                  util.StringPointerOrEmpty(plan.UpdateUserJson),
+		ChangePassJSON:                  util.StringPointerOrEmpty(plan.ChangePassJson),
+		RemoveAccountJSON:               util.StringPointerOrEmpty(plan.RemoveAccountJson),
 		ConnectionJSON:                  util.StringPointerOrEmpty(types.StringValue(connectionJson)),
-		CreateGroupJSON:                 util.StringPointerForUpdate(plan.CreateGroupJson, state.CreateGroupJson),
-		UpdateGroupJSON:                 util.StringPointerForUpdate(plan.UpdateGroupJson, state.UpdateGroupJson),
-		AddAccessToEntitlementJSON:      util.StringPointerForUpdate(plan.AddAccessToEntitlementJson, state.AddAccessToEntitlementJson),
-		RemoveAccessFromEntitlementJSON: util.StringPointerForUpdate(plan.RemoveAccessFromEntitlementJson, state.RemoveAccessFromEntitlementJson),
-		DeleteGroupJSON:                 util.StringPointerForUpdate(plan.DeleteGroupJson, state.DeleteGroupJson),
-		CreateServicePrincipalJSON:      util.StringPointerForUpdate(plan.CreateServicePrincipalJson, state.CreateServicePrincipalJson),
-		UpdateServicePrincipalJSON:      util.StringPointerForUpdate(plan.UpdateServicePrincipalJson, state.UpdateServicePrincipalJson),
-		RemoveServicePrincipalJSON:      util.StringPointerForUpdate(plan.RemoveServicePrincipalJson, state.RemoveServicePrincipalJson),
-		ENTITLEMENT_FILTER_JSON:         util.StringPointerForUpdate(plan.EntitlementFilterJson, state.EntitlementFilterJson),
-		CreateTeamJSON:                  util.StringPointerForUpdate(plan.CreateTeamJson, state.CreateTeamJson),
-		CreateChannelJSON:               util.StringPointerForUpdate(plan.CreateChannelJson, state.CreateChannelJson),
-		STATUS_THRESHOLD_CONFIG:         util.StringPointerForUpdate(plan.StatusThresholdConfig, state.StatusThresholdConfig),
-		ACCOUNTS_FILTER:                 util.StringPointerForUpdate(plan.AccountsFilter, state.AccountsFilter),
-		PAM_CONFIG:                      util.StringPointerForUpdate(plan.PamConfig, state.PamConfig),
-		ENDPOINTS_FILTER:                util.StringPointerForUpdate(plan.EndpointsFilter, state.EndpointsFilter),
-		ConfigJSON:                      util.StringPointerForUpdate(plan.ConfigJson, state.ConfigJson),
-		MODIFYUSERDATAJSON:              util.StringPointerForUpdate(plan.ModifyUserdataJson, state.ModifyUserdataJson),
-		ENHANCEDDIRECTORYROLES:          util.StringPointerForUpdate(plan.EnhancedDirectoryRoles, state.EnhancedDirectoryRoles),
+		CreateGroupJSON:                 util.StringPointerOrEmpty(plan.CreateGroupJson),
+		UpdateGroupJSON:                 util.StringPointerOrEmpty(plan.UpdateGroupJson),
+		AddAccessToEntitlementJSON:      util.StringPointerOrEmpty(plan.AddAccessToEntitlementJson),
+		RemoveAccessFromEntitlementJSON: util.StringPointerOrEmpty(plan.RemoveAccessFromEntitlementJson),
+		DeleteGroupJSON:                 util.StringPointerOrEmpty(plan.DeleteGroupJson),
+		CreateServicePrincipalJSON:      util.StringPointerOrEmpty(plan.CreateServicePrincipalJson),
+		UpdateServicePrincipalJSON:      util.StringPointerOrEmpty(plan.UpdateServicePrincipalJson),
+		RemoveServicePrincipalJSON:      util.StringPointerOrEmpty(plan.RemoveServicePrincipalJson),
+		ENTITLEMENT_FILTER_JSON:         util.StringPointerOrEmpty(plan.EntitlementFilterJson),
+		CreateTeamJSON:                  util.StringPointerOrEmpty(plan.CreateTeamJson),
+		CreateChannelJSON:               util.StringPointerOrEmpty(plan.CreateChannelJson),
+		STATUS_THRESHOLD_CONFIG:         util.StringPointerOrEmpty(plan.StatusThresholdConfig),
+		ACCOUNTS_FILTER:                 util.StringPointerOrEmpty(plan.AccountsFilter),
+		PAM_CONFIG:                      util.StringPointerOrEmpty(plan.PamConfig),
+		ENDPOINTS_FILTER:                util.StringPointerOrEmpty(plan.EndpointsFilter),
+		ConfigJSON:                      util.StringPointerOrEmpty(plan.ConfigJson),
+		MODIFYUSERDATAJSON:              util.StringPointerOrEmpty(plan.ModifyUserdataJson),
+		ENHANCEDDIRECTORYROLES:          util.StringPointerOrEmpty(plan.EnhancedDirectoryRoles),
 	}
 
 	if plan.VaultConnection.ValueString() != "" {
@@ -587,7 +629,7 @@ func (r *EntraIdConnectionResource) CreateEntraIdConnection(ctx context.Context,
 	// 	return nil, fmt.Errorf("either client_secret or client_secret_wo must be set")
 	// }
 
-	entraIdConn := r.BuildEntraIdConnector(plan, config, nil)
+	entraIdConn := r.BuildEntraIdConnector(plan, config)
 	createReq := openapi.CreateOrUpdateRequest{
 		EntraIDConnector: &entraIdConn,
 	}
@@ -641,6 +683,7 @@ func (r *EntraIdConnectionResource) ReadEntraIdConnection(ctx context.Context, c
 
 	// Execute read operation with retry logic
 	var apiResp *openapi.GetConnectionDetailsResponse
+	var readHttpResp *http.Response
 
 	err := r.provider.AuthenticatedAPICallWithRetry(ctx, "read_entraid_connection", func(token string) error {
 		connectionOps := r.connectionFactory.CreateConnectionOperations(r.client.APIBaseURL(), token)
@@ -648,9 +691,14 @@ func (r *EntraIdConnectionResource) ReadEntraIdConnection(ctx context.Context, c
 		if httpResp != nil && httpResp.StatusCode == 401 {
 			return fmt.Errorf("401 unauthorized")
 		}
+		readHttpResp = httpResp
 		apiResp = resp
 		return err
 	})
+
+	if err != nil && readHttpResp != nil && readHttpResp.StatusCode == 412 {
+		return nil, errorsutil.ErrConnectionNotFound
+	}
 
 	if err != nil {
 		errorCode := entraIdErrorCodes.ReadFailed()
@@ -679,7 +727,7 @@ func (r *EntraIdConnectionResource) ReadEntraIdConnection(ctx context.Context, c
 	return apiResp, nil
 }
 
-func (r *EntraIdConnectionResource) UpdateEntraIdConnection(ctx context.Context, plan *EntraIdConnectorResourceModel, config *EntraIdConnectorResourceModel, state *EntraIdConnectorResourceModel) (*openapi.CreateOrUpdateResponse, error) {
+func (r *EntraIdConnectionResource) UpdateEntraIdConnection(ctx context.Context, plan *EntraIdConnectorResourceModel, config *EntraIdConnectorResourceModel) (*openapi.CreateOrUpdateResponse, error) {
 	connectionName := plan.ConnectionName.ValueString()
 	opCtx := errorsutil.CreateOperationContext(errorsutil.ConnectorTypeEntraID, "update", connectionName)
 	logCtx := opCtx.AddContextToLogger(ctx)
@@ -693,7 +741,7 @@ func (r *EntraIdConnectionResource) UpdateEntraIdConnection(ctx context.Context,
 	// 	return nil, fmt.Errorf("either client_secret or client_secret_wo must be set")
 	// }
 
-	entraIdConn := r.BuildEntraIdConnector(plan, config, state) // Reuse the same request builder
+	entraIdConn := r.BuildEntraIdConnector(plan, config) // Reuse the same request builder
 
 	updateReq := openapi.CreateOrUpdateRequest{
 		EntraIDConnector: &entraIdConn,
@@ -797,10 +845,10 @@ func (r *EntraIdConnectionResource) UpdateModelFromReadResponse(state *EntraIdCo
 	// Set basic connection info
 	state.ConnectionKey = types.Int64Value(int64(*apiResp.EntraIDConnectionResponse.Connectionkey))
 	state.ID = types.StringValue(fmt.Sprintf("%d", *apiResp.EntraIDConnectionResponse.Connectionkey))
-	state.ConnectionName = util.SafeStringNullIfEmpty(apiResp.EntraIDConnectionResponse.Connectionname)
-	state.Description = util.SafeStringNullIfEmpty(apiResp.EntraIDConnectionResponse.Description)
-	state.DefaultSavRoles = PreserveOrderIfSemanticallyEqual(state.DefaultSavRoles, util.SafeStringNullIfEmpty(apiResp.EntraIDConnectionResponse.Defaultsavroles))
-	state.EmailTemplate = util.SafeStringNullIfEmpty(apiResp.EntraIDConnectionResponse.Emailtemplate)
+	state.ConnectionName = util.SafeStringDatasource(apiResp.EntraIDConnectionResponse.Connectionname)
+	state.Description = util.SafeStringDatasource(apiResp.EntraIDConnectionResponse.Description)
+	state.DefaultSavRoles = PreserveOrderIfSemanticallyEqual(state.DefaultSavRoles, util.SafeStringDatasource(apiResp.EntraIDConnectionResponse.Defaultsavroles))
+	state.EmailTemplate = util.SafeStringDatasource(apiResp.EntraIDConnectionResponse.Emailtemplate)
 
 	// Map all EntraID-specific attributes from the connection attributes
 	if apiResp.EntraIDConnectionResponse.Connectionattributes != nil {
@@ -982,6 +1030,10 @@ func (r *EntraIdConnectionResource) Read(ctx context.Context, req resource.ReadR
 	// Use the helper method to read the connection
 	apiResp, err := r.ReadEntraIdConnection(ctx, connectionName)
 	if err != nil {
+		if err == errorsutil.ErrConnectionNotFound {
+			resp.State.RemoveResource(ctx)
+			return
+		}
 		opCtx.LogOperationError(ctx, "EntraID connection read failed", "", err)
 		resp.Diagnostics.AddError(
 			"EntraID Connection Read Failed",
@@ -1087,7 +1139,7 @@ func (r *EntraIdConnectionResource) Update(ctx context.Context, req resource.Upd
 	}
 
 	// Use the helper method to update the connection
-	updateResp, err := r.UpdateEntraIdConnection(ctx, &plan, &config, &state)
+	updateResp, err := r.UpdateEntraIdConnection(ctx, &plan, &config)
 	if err != nil {
 		opCtx.LogOperationError(ctx, "EntraID connection update failed", "", err)
 		resp.Diagnostics.AddError(

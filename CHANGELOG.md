@@ -1,4 +1,17 @@
-## 0.4 (released)
+## 0.4.1 (released)
+
+BUG FIXES:
+
+* **All Connection Resources:** Clarified attribute null-handling semantics across all connection resources. The provider follows standard Terraform conventions:
+  - **Omit an attribute** — the value is preserved in Saviynt as-is; Terraform will not show a diff for it.
+  - **Set an attribute** — Terraform actively manages the value and will detect and correct any drift.
+  - **Set an attribute to `""`** — explicitly clears the value in Saviynt on the next apply.
+
+* **All Connection Resources:** Fixed spurious `(known after apply)` entries for `id` and `connection_key` in `terraform plan` output whenever any attribute on a connection resource was changed. These two fields are provider-managed identifiers that never change after creation, but without a plan modifier Terraform marked them unknown on every update plan — cluttering the diff and making it harder to see what actually changed. Added `UseStateForUnknown()` plan modifiers to both fields across all 14 connection resource types. `msg` and `error_code` intentionally do not carry this modifier: both are set from the backend's live connection-test result, which runs on every save and can legitimately return a different value (e.g. `"Connection Failed"` when the target system is unreachable) — promising them stable in the plan would cause "Provider produced inconsistent result after apply" errors.
+
+* **All Connection Resources:** Fixed `terraform apply` failing with a read error when a connection resource exists in Terraform state but has been deleted from the Saviynt UI. Previously, the provider's Read path did not handle the backend's 412 "not found" response, causing an error that blocked Terraform from recovering. The provider now treats a 412 on Read as "resource no longer exists" — it removes the resource from state so the next `terraform apply` plans a fresh create, consistent with standard Terraform drift-recovery behaviour. Applies to all 14 connection resource types.
+
+## 0.4.0 (released)
 
 FEATURES:
 

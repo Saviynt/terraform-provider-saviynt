@@ -5,6 +5,8 @@ package provider
 
 import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/int64planmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
@@ -29,6 +31,9 @@ func BaseConnectorResourceSchema() map[string]schema.Attribute {
 		"connection_key": schema.Int64Attribute{
 			Computed:    true,
 			Description: "Unique identifier of the connection returned by the API. Example: 1909",
+			PlanModifiers: []planmodifier.Int64{
+				int64planmodifier.UseStateForUnknown(),
+			},
 		},
 		"connection_name": schema.StringAttribute{
 			Required:    true,
@@ -36,14 +41,17 @@ func BaseConnectorResourceSchema() map[string]schema.Attribute {
 		},
 		"description": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Description for the connection. Example: \"ORG_AD\"",
 		},
 		"defaultsavroles": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Default SAV roles for managing the connection. Example: \"ROLE_ORG\"",
 		},
 		"email_template": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Email template for notifications. Example: \"New Account Task Creation\"",
 		},
 		"vault_connection": schema.StringAttribute{

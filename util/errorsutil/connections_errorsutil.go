@@ -16,6 +16,13 @@ import (
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 )
 
+// ErrConnectionNotFound is returned by Read*Connection functions when the
+// backend responds with 412 (Saviynt's convention for "resource not found").
+// The Terraform Read method checks for this sentinel and calls
+// resp.State.RemoveResource() so Terraform plans a fresh create instead of
+// surfacing an error to the user.
+var ErrConnectionNotFound = fmt.Errorf("connection not found (412)")
+
 // ConnectorType represents the type of connector for error context
 type ConnectorType string
 
