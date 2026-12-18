@@ -25,6 +25,8 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
@@ -105,9 +107,13 @@ func WorkdaySOAPConnectorResourceSchema() map[string]schema.Attribute {
 		"id": schema.StringAttribute{
 			Computed:    true,
 			Description: "Resource ID.",
+			PlanModifiers: []planmodifier.String{
+				stringplanmodifier.UseStateForUnknown(),
+			},
 		},
 		"username": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Username for SOAP authentication.",
 		},
 		"password": schema.StringAttribute{
@@ -128,10 +134,12 @@ func WorkdaySOAPConnectorResourceSchema() map[string]schema.Attribute {
 		},
 		"soap_endpoint": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "SOAP endpoint URL for Workday. Example: \"https://wd2-impl-services1.workday.com/ccx/service/tenant/Human_Resources/v35.0\"",
 		},
 		"accounts_import_json": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "JSON configuration for accounts import.",
 		},
 		"change_pass_json": schema.StringAttribute{
@@ -152,6 +160,7 @@ func WorkdaySOAPConnectorResourceSchema() map[string]schema.Attribute {
 		},
 		"combined_create_request": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Combined create request configuration.",
 		},
 		"connection_json": schema.StringAttribute{
@@ -172,98 +181,122 @@ func WorkdaySOAPConnectorResourceSchema() map[string]schema.Attribute {
 		},
 		"create_account_json": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "JSON configuration for account creation.",
 		},
 		"custom_config": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Custom configuration JSON.",
 		},
 		"data_to_import": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Specification of data types to import. Example: \"Users,Accounts\"",
 		},
 		"date_format": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Date format for data processing. Example: \"yyyy-MM-dd\"",
 		},
 		"delete_account_json": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "JSON configuration for account deletion.",
 		},
 		"disable_account_json": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "JSON configuration for account disabling.",
 		},
 		"enable_account_json": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "JSON configuration for account enabling.",
 		},
 		"grant_access_json": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "JSON configuration for granting access.",
 		},
 		"hr_import_json": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "JSON configuration for HR data import.",
 		},
 		"modify_user_data_json": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "JSON configuration for modifying user data.",
 		},
 		"page_size": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Number of records per page. Example: \"100\"",
 		},
 		"pam_config": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "PAM configuration JSON.",
 		},
 		"password_max_length": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Maximum password length. Example: \"20\"",
 		},
 		"password_min_length": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Minimum password length. Example: \"8\"",
 		},
 		"password_noofcapsalpha": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Number of capital letters required in password. Example: \"1\"",
 		},
 		"password_noofdigits": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Number of digits required in password. Example: \"1\"",
 		},
 		"password_noofsplchars": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Number of special characters required in password. Example: \"1\"",
 		},
 		"password_type": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Type of password authentication. Example: \"BASIC\"",
 		},
 		"responsepath_pageresults": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Response path for page results.",
 		},
 		"responsepath_totalresults": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Response path for total results count.",
 		},
 		"responsepath_userlist": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Response path for user list.",
 		},
 		"revoke_access_json": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "JSON configuration for revoking access.",
 		},
 		"update_account_json": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "JSON configuration for account updates.",
 		},
 		"update_user_json": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "JSON configuration for user updates.",
 		},
 	}
@@ -327,10 +360,7 @@ func (r *WorkdaySOAPConnectionResource) SetProvider(provider client.SaviyntProvi
 	r.provider = provider
 }
 
-func (r *WorkdaySOAPConnectionResource) BuildWorkdaySOAPConnector(plan *WorkdaySOAPConnectorResourceModel, config *WorkdaySOAPConnectorResourceModel, state *WorkdaySOAPConnectorResourceModel) openapi.WorkdaySOAPConnector {
-	if state == nil {
-		state = &WorkdaySOAPConnectorResourceModel{}
-	}
+func (r *WorkdaySOAPConnectionResource) BuildWorkdaySOAPConnector(plan *WorkdaySOAPConnectorResourceModel, config *WorkdaySOAPConnectorResourceModel) openapi.WorkdaySOAPConnector {
 	var password string
 	if !config.Password.IsNull() && !config.Password.IsUnknown() {
 		password = config.Password.ValueString()
@@ -358,56 +388,56 @@ func (r *WorkdaySOAPConnectionResource) BuildWorkdaySOAPConnector(plan *WorkdayS
 			Connectiontype: "Workday-SOAP",
 			ConnectionName: plan.ConnectionName.ValueString(),
 			// Optional fields
-			ConnectionDescription: util.StringPointerForUpdate(plan.Description, state.Description),
-			DefaultSavRole:        util.StringPointerForUpdate(plan.DefaultSavRoles, state.DefaultSavRoles),
-			EmailTemplate:         util.StringPointerForUpdate(plan.EmailTemplate, state.EmailTemplate),
+			ConnectionDescription: util.StringPointerOrEmpty(plan.Description),
+			DefaultSavRole:        util.StringPointerOrEmpty(plan.DefaultSavRoles),
+			EmailTemplate:         util.StringPointerOrEmpty(plan.EmailTemplate),
 		},
 		// Authentication
-		USERNAME:      util.StringPointerForUpdate(plan.Username, state.Username),
+		USERNAME:      util.StringPointerOrEmpty(plan.Username),
 		PASSWORD:      &password,
-		SOAP_ENDPOINT: util.StringPointerForUpdate(plan.SoapEndpoint, state.SoapEndpoint),
+		SOAP_ENDPOINT: util.StringPointerOrEmpty(plan.SoapEndpoint),
 
 		// Data Import Configuration
-		ACCOUNTS_IMPORT_JSON: util.StringPointerForUpdate(plan.AccountsImportJson, state.AccountsImportJson),
-		HR_IMPORT_JSON:       util.StringPointerForUpdate(plan.HrImportJson, state.HrImportJson),
-		DATA_TO_IMPORT:       util.StringPointerForUpdate(plan.DataToImport, state.DataToImport),
-		PAGE_SIZE:            util.StringPointerForUpdate(plan.PageSize, state.PageSize),
-		DATEFORMAT:           util.StringPointerForUpdate(plan.DateFormat, state.DateFormat),
+		ACCOUNTS_IMPORT_JSON: util.StringPointerOrEmpty(plan.AccountsImportJson),
+		HR_IMPORT_JSON:       util.StringPointerOrEmpty(plan.HrImportJson),
+		DATA_TO_IMPORT:       util.StringPointerOrEmpty(plan.DataToImport),
+		PAGE_SIZE:            util.StringPointerOrEmpty(plan.PageSize),
+		DATEFORMAT:           util.StringPointerOrEmpty(plan.DateFormat),
 
 		// Account Management
-		CREATEACCOUNTJSON:  util.StringPointerForUpdate(plan.CreateAccountJson, state.CreateAccountJson),
-		UPDATEACCOUNTJSON:  util.StringPointerForUpdate(plan.UpdateAccountJson, state.UpdateAccountJson),
-		DELETEACCOUNTJSON:  util.StringPointerForUpdate(plan.DeleteAccountJson, state.DeleteAccountJson),
-		ENABLEACCOUNTJSON:  util.StringPointerForUpdate(plan.EnableAccountJson, state.EnableAccountJson),
-		DISABLEACCOUNTJSON: util.StringPointerForUpdate(plan.DisableAccountJson, state.DisableAccountJson),
+		CREATEACCOUNTJSON:  util.StringPointerOrEmpty(plan.CreateAccountJson),
+		UPDATEACCOUNTJSON:  util.StringPointerOrEmpty(plan.UpdateAccountJson),
+		DELETEACCOUNTJSON:  util.StringPointerOrEmpty(plan.DeleteAccountJson),
+		ENABLEACCOUNTJSON:  util.StringPointerOrEmpty(plan.EnableAccountJson),
+		DISABLEACCOUNTJSON: util.StringPointerOrEmpty(plan.DisableAccountJson),
 
 		// User Management
-		UPDATEUSERJSON:     util.StringPointerForUpdate(plan.UpdateUserJson, state.UpdateUserJson),
-		MODIFYUSERDATAJSON: util.StringPointerForUpdate(plan.ModifyUserDataJson, state.ModifyUserDataJson),
+		UPDATEUSERJSON:     util.StringPointerOrEmpty(plan.UpdateUserJson),
+		MODIFYUSERDATAJSON: util.StringPointerOrEmpty(plan.ModifyUserDataJson),
 
 		// Access Management
-		GRANTACCESSJSON:  util.StringPointerForUpdate(plan.GrantAccessJson, state.GrantAccessJson),
-		REVOKEACCESSJSON: util.StringPointerForUpdate(plan.RevokeAccessJson, state.RevokeAccessJson),
+		GRANTACCESSJSON:  util.StringPointerOrEmpty(plan.GrantAccessJson),
+		REVOKEACCESSJSON: util.StringPointerOrEmpty(plan.RevokeAccessJson),
 
 		// Password Management
 		CHANGEPASSJSON:         &changePassJson,
-		PASSWORD_TYPE:          util.StringPointerForUpdate(plan.PasswordType, state.PasswordType),
-		PASSWORD_MIN_LENGTH:    util.StringPointerForUpdate(plan.PasswordMinLength, state.PasswordMinLength),
-		PASSWORD_MAX_LENGTH:    util.StringPointerForUpdate(plan.PasswordMaxLength, state.PasswordMaxLength),
-		PASSWORD_NOOFCAPSALPHA: util.StringPointerForUpdate(plan.PasswordNoofCapsAlpha, state.PasswordNoofCapsAlpha),
-		PASSWORD_NOOFDIGITS:    util.StringPointerForUpdate(plan.PasswordNoofDigits, state.PasswordNoofDigits),
-		PASSWORD_NOOFSPLCHARS:  util.StringPointerForUpdate(plan.PasswordNoofSplChars, state.PasswordNoofSplChars),
+		PASSWORD_TYPE:          util.StringPointerOrEmpty(plan.PasswordType),
+		PASSWORD_MIN_LENGTH:    util.StringPointerOrEmpty(plan.PasswordMinLength),
+		PASSWORD_MAX_LENGTH:    util.StringPointerOrEmpty(plan.PasswordMaxLength),
+		PASSWORD_NOOFCAPSALPHA: util.StringPointerOrEmpty(plan.PasswordNoofCapsAlpha),
+		PASSWORD_NOOFDIGITS:    util.StringPointerOrEmpty(plan.PasswordNoofDigits),
+		PASSWORD_NOOFSPLCHARS:  util.StringPointerOrEmpty(plan.PasswordNoofSplChars),
 
 		// Response Path Configuration
-		RESPONSEPATH_USERLIST:     util.StringPointerForUpdate(plan.ResponsePathUserList, state.ResponsePathUserList),
-		RESPONSEPATH_PAGERESULTS:  util.StringPointerForUpdate(plan.ResponsePathPageResults, state.ResponsePathPageResults),
-		RESPONSEPATH_TOTALRESULTS: util.StringPointerForUpdate(plan.ResponsePathTotalResults, state.ResponsePathTotalResults),
+		RESPONSEPATH_USERLIST:     util.StringPointerOrEmpty(plan.ResponsePathUserList),
+		RESPONSEPATH_PAGERESULTS:  util.StringPointerOrEmpty(plan.ResponsePathPageResults),
+		RESPONSEPATH_TOTALRESULTS: util.StringPointerOrEmpty(plan.ResponsePathTotalResults),
 
 		// Advanced Configuration
 		CONNECTIONJSON:        &connectionJson,
-		CUSTOM_CONFIG:         util.StringPointerForUpdate(plan.CustomConfig, state.CustomConfig),
-		PAM_CONFIG:            util.StringPointerForUpdate(plan.PamConfig, state.PamConfig),
-		COMBINEDCREATEREQUEST: util.StringPointerForUpdate(plan.CombinedCreateRequest, state.CombinedCreateRequest),
+		CUSTOM_CONFIG:         util.StringPointerOrEmpty(plan.CustomConfig),
+		PAM_CONFIG:            util.StringPointerOrEmpty(plan.PamConfig),
+		COMBINEDCREATEREQUEST: util.StringPointerOrEmpty(plan.CombinedCreateRequest),
 	}
 
 	return workdaySOAPConn
@@ -495,7 +525,7 @@ func (r *WorkdaySOAPConnectionResource) CreateWorkdaySOAPConnection(ctx context.
 
 	// Build Workday SOAP connection create request
 	tflog.Debug(ctx, "Building Workday SOAP connection create request")
-	workdaySOAPConn := r.BuildWorkdaySOAPConnector(plan, config, nil)
+	workdaySOAPConn := r.BuildWorkdaySOAPConnector(plan, config)
 	createReq := openapi.CreateOrUpdateRequest{
 		WorkdaySOAPConnector: &workdaySOAPConn,
 	}
@@ -551,6 +581,7 @@ func (r *WorkdaySOAPConnectionResource) ReadWorkdaySOAPConnection(ctx context.Co
 	opCtx.LogOperationStart(logCtx, "Starting Workday SOAP connection read operation")
 
 	var apiResp *openapi.GetConnectionDetailsResponse
+	var readHttpResp *http.Response
 
 	// Execute read operation with retry logic
 	err := r.provider.AuthenticatedAPICallWithRetry(ctx, "read_workday_soap_connection", func(token string) error {
@@ -559,9 +590,14 @@ func (r *WorkdaySOAPConnectionResource) ReadWorkdaySOAPConnection(ctx context.Co
 		if httpResp != nil && httpResp.StatusCode == 401 {
 			return fmt.Errorf("401 unauthorized")
 		}
+		readHttpResp = httpResp
 		apiResp = resp
 		return err
 	})
+
+	if err != nil && readHttpResp != nil && readHttpResp.StatusCode == 412 {
+		return nil, errorsutil.ErrConnectionNotFound
+	}
 
 	if err != nil {
 		errorCode := workdaySOAPErrorCodes.ReadFailed()
@@ -604,7 +640,7 @@ func (r *WorkdaySOAPConnectionResource) ValidateWorkdaySOAPConnectionResponse(ap
 	return nil
 }
 
-func (r *WorkdaySOAPConnectionResource) UpdateWorkdaySOAPConnection(ctx context.Context, plan *WorkdaySOAPConnectorResourceModel, config *WorkdaySOAPConnectorResourceModel, state *WorkdaySOAPConnectorResourceModel) (*openapi.CreateOrUpdateResponse, error) {
+func (r *WorkdaySOAPConnectionResource) UpdateWorkdaySOAPConnection(ctx context.Context, plan *WorkdaySOAPConnectorResourceModel, config *WorkdaySOAPConnectorResourceModel) (*openapi.CreateOrUpdateResponse, error) {
 	connectionName := plan.ConnectionName.ValueString()
 	opCtx := errorsutil.CreateOperationContext(errorsutil.ConnectorTypeWorkdaySOAP, "update", connectionName)
 
@@ -616,7 +652,7 @@ func (r *WorkdaySOAPConnectionResource) UpdateWorkdaySOAPConnection(ctx context.
 	// Build Workday SOAP connection update request
 	tflog.Debug(logCtx, "Building Workday SOAP connection update request")
 
-	workdaySOAPConn := r.BuildWorkdaySOAPConnector(plan, config, state)
+	workdaySOAPConn := r.BuildWorkdaySOAPConnector(plan, config)
 
 	updateReq := openapi.CreateOrUpdateRequest{
 		WorkdaySOAPConnector: &workdaySOAPConn,
@@ -667,10 +703,10 @@ func (r *WorkdaySOAPConnectionResource) UpdateWorkdaySOAPConnection(ctx context.
 func (r *WorkdaySOAPConnectionResource) UpdateModelFromReadResponse(state *WorkdaySOAPConnectorResourceModel, apiResp *openapi.GetConnectionDetailsResponse) {
 	state.ConnectionKey = types.Int64Value(int64(*apiResp.WorkdaySOAPConnectionResponse.Connectionkey))
 	state.ID = types.StringValue(fmt.Sprintf("%d", *apiResp.WorkdaySOAPConnectionResponse.Connectionkey))
-	state.ConnectionName = util.SafeStringNullIfEmpty(apiResp.WorkdaySOAPConnectionResponse.Connectionname)
-	state.Description = util.SafeStringNullIfEmpty(apiResp.WorkdaySOAPConnectionResponse.Description)
-	state.DefaultSavRoles = PreserveOrderIfSemanticallyEqual(state.DefaultSavRoles, util.SafeStringNullIfEmpty(apiResp.WorkdaySOAPConnectionResponse.Defaultsavroles))
-	state.EmailTemplate = util.SafeStringNullIfEmpty(apiResp.WorkdaySOAPConnectionResponse.Emailtemplate)
+	state.ConnectionName = util.SafeStringDatasource(apiResp.WorkdaySOAPConnectionResponse.Connectionname)
+	state.Description = util.SafeStringDatasource(apiResp.WorkdaySOAPConnectionResponse.Description)
+	state.DefaultSavRoles = PreserveOrderIfSemanticallyEqual(state.DefaultSavRoles, util.SafeStringDatasource(apiResp.WorkdaySOAPConnectionResponse.Defaultsavroles))
+	state.EmailTemplate = util.SafeStringDatasource(apiResp.WorkdaySOAPConnectionResponse.Emailtemplate)
 
 	if apiResp.WorkdaySOAPConnectionResponse.Connectionattributes != nil {
 		attrs := apiResp.WorkdaySOAPConnectionResponse.Connectionattributes
@@ -791,6 +827,10 @@ func (r *WorkdaySOAPConnectionResource) Read(ctx context.Context, req resource.R
 	// Use interface pattern instead of direct API client creation
 	apiResp, err := r.ReadWorkdaySOAPConnection(ctx, connectionName)
 	if err != nil {
+		if err == errorsutil.ErrConnectionNotFound {
+			resp.State.RemoveResource(ctx)
+			return
+		}
 		opCtx.LogOperationError(ctx, "Workday SOAP connection read failed", "", err)
 		resp.Diagnostics.AddError(
 			"Workday SOAP Connection Read Failed",
@@ -894,7 +934,7 @@ func (r *WorkdaySOAPConnectionResource) Update(ctx context.Context, req resource
 	ctx = opCtx.AddContextToLogger(ctx)
 
 	// Use interface pattern instead of direct API client creation
-	updateResp, err := r.UpdateWorkdaySOAPConnection(ctx, &plan, &config, &state)
+	updateResp, err := r.UpdateWorkdaySOAPConnection(ctx, &plan, &config)
 	if err != nil {
 		opCtx.LogOperationError(ctx, "Workday SOAP connection update failed", "", err)
 		resp.Diagnostics.AddError(

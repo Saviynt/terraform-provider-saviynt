@@ -23,6 +23,8 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
@@ -87,9 +89,13 @@ func SalesforceConnectorResourceSchema() map[string]schema.Attribute {
 		"id": schema.StringAttribute{
 			Computed:    true,
 			Description: "Resource ID.",
+			PlanModifiers: []planmodifier.String{
+				stringplanmodifier.UseStateForUnknown(),
+			},
 		},
 		"client_id": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "The OAuth client ID for Salesforce.",
 		},
 		"client_secret": schema.StringAttribute{
@@ -126,54 +132,67 @@ func SalesforceConnectorResourceSchema() map[string]schema.Attribute {
 		},
 		"redirect_uri": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "The redirect URI used in OAuth flows. Example: https://@INSTANCE_NAME@.salesforce.com/services/oauth2/success",
 		},
 		"instance_url": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Salesforce instance base URL. Example: https://@INSTANCE_NAME@.salesforce.com",
 		},
 		"object_to_be_imported": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: `Comma-separated list of Salesforce objects to import. Example: "Profile,Role,Group,PermissionSet"`,
 		},
 		"feature_license_json": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "JSON mapping of feature licenses to permission fields in Salesforce.",
 		},
 		"custom_createaccount_url": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Custom URL used when creating a Salesforce account.",
 		},
 		"createaccountjson": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "JSON template used for account creation in Salesforce.",
 		},
 		"account_filter_query": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Query used to filter Salesforce accounts.",
 		},
 		"account_field_query": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Fields to retrieve for Salesforce accounts. Example: Id, Username, LastName, FirstName, etc.",
 		},
 		"field_mapping_json": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "JSON mapping of local fields to Salesforce fields with data types.",
 		},
 		"modifyaccountjson": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "JSON template used for modifying Salesforce accounts.",
 		},
 		"status_threshold_config": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "JSON configuration to define active/inactive thresholds and lock statuses.",
 		},
 		"customconfigjson": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Custom configuration options for Salesforce connector.",
 		},
 		"pam_config": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Privileged Access Management (PAM) configuration in JSON format.",
 		},
 	}
@@ -282,7 +301,7 @@ func (r *SalesforceConnectionResource) CreateSalesforceConnection(ctx context.Co
 	// Build Salesforce connection create request
 	tflog.Debug(ctx, "Building Salesforce connection create request")
 
-	salesforceConn := r.BuildSalesforceConnector(plan, config, nil)
+	salesforceConn := r.BuildSalesforceConnector(plan, config)
 	salesforceConnRequest := openapi.CreateOrUpdateRequest{
 		SalesforceConnector: &salesforceConn,
 	}
@@ -329,10 +348,7 @@ func (r *SalesforceConnectionResource) CreateSalesforceConnection(ctx context.Co
 	return apiResp, nil
 }
 
-func (r *SalesforceConnectionResource) BuildSalesforceConnector(plan *SalesforceConnectorResourceModel, config *SalesforceConnectorResourceModel, state *SalesforceConnectorResourceModel) openapi.SalesforceConnector {
-	if state == nil {
-		state = &SalesforceConnectorResourceModel{}
-	}
+func (r *SalesforceConnectionResource) BuildSalesforceConnector(plan *SalesforceConnectorResourceModel, config *SalesforceConnectorResourceModel) openapi.SalesforceConnector {
 	var clientSecret string
 	if !config.ClientSecret.IsNull() && !config.ClientSecret.IsUnknown() {
 		clientSecret = config.ClientSecret.ValueString()
@@ -351,26 +367,26 @@ func (r *SalesforceConnectionResource) BuildSalesforceConnector(plan *Salesforce
 		BaseConnector: openapi.BaseConnector{
 			Connectiontype:        "SalesForce",
 			ConnectionName:        plan.ConnectionName.ValueString(),
-			ConnectionDescription: util.StringPointerForUpdate(plan.Description, state.Description),
-			DefaultSavRole:        util.StringPointerForUpdate(plan.DefaultSavRoles, state.DefaultSavRoles),
-			EmailTemplate:         util.StringPointerForUpdate(plan.EmailTemplate, state.EmailTemplate),
+			ConnectionDescription: util.StringPointerOrEmpty(plan.Description),
+			DefaultSavRole:        util.StringPointerOrEmpty(plan.DefaultSavRoles),
+			EmailTemplate:         util.StringPointerOrEmpty(plan.EmailTemplate),
 		},
-		CLIENT_ID:                util.StringPointerForUpdate(plan.ClientId, state.ClientId),
+		CLIENT_ID:                util.StringPointerOrEmpty(plan.ClientId),
 		CLIENT_SECRET:            util.StringPointerOrEmpty(types.StringValue(clientSecret)),
 		REFRESH_TOKEN:            util.StringPointerOrEmpty(types.StringValue(refreshToken)),
-		REDIRECT_URI:             util.StringPointerForUpdate(plan.RedirectUri, state.RedirectUri),
-		INSTANCE_URL:             util.StringPointerForUpdate(plan.InstanceUrl, state.InstanceUrl),
-		OBJECT_TO_BE_IMPORTED:    util.StringPointerForUpdate(plan.ObjectToBeImported, state.ObjectToBeImported),
-		FEATURE_LICENSE_JSON:     util.StringPointerForUpdate(plan.FeatureLicenseJson, state.FeatureLicenseJson),
-		CUSTOM_CREATEACCOUNT_URL: util.StringPointerForUpdate(plan.CustomCreateaccountUrl, state.CustomCreateaccountUrl),
-		CREATEACCOUNTJSON:        util.StringPointerForUpdate(plan.Createaccountjson, state.Createaccountjson),
-		ACCOUNT_FILTER_QUERY:     util.StringPointerForUpdate(plan.AccountFilterQuery, state.AccountFilterQuery),
-		ACCOUNT_FIELD_QUERY:      util.StringPointerForUpdate(plan.AccountFieldQuery, state.AccountFieldQuery),
-		FIELD_MAPPING_JSON:       util.StringPointerForUpdate(plan.FieldMappingJson, state.FieldMappingJson),
-		MODIFYACCOUNTJSON:        util.StringPointerForUpdate(plan.Modifyaccountjson, state.Modifyaccountjson),
-		STATUS_THRESHOLD_CONFIG:  util.StringPointerForUpdate(plan.StatusThresholdConfig, state.StatusThresholdConfig),
-		CUSTOMCONFIGJSON:         util.StringPointerForUpdate(plan.Customconfigjson, state.Customconfigjson),
-		PAM_CONFIG:               util.StringPointerForUpdate(plan.PamConfig, state.PamConfig),
+		REDIRECT_URI:             util.StringPointerOrEmpty(plan.RedirectUri),
+		INSTANCE_URL:             util.StringPointerOrEmpty(plan.InstanceUrl),
+		OBJECT_TO_BE_IMPORTED:    util.StringPointerOrEmpty(plan.ObjectToBeImported),
+		FEATURE_LICENSE_JSON:     util.StringPointerOrEmpty(plan.FeatureLicenseJson),
+		CUSTOM_CREATEACCOUNT_URL: util.StringPointerOrEmpty(plan.CustomCreateaccountUrl),
+		CREATEACCOUNTJSON:        util.StringPointerOrEmpty(plan.Createaccountjson),
+		ACCOUNT_FILTER_QUERY:     util.StringPointerOrEmpty(plan.AccountFilterQuery),
+		ACCOUNT_FIELD_QUERY:      util.StringPointerOrEmpty(plan.AccountFieldQuery),
+		FIELD_MAPPING_JSON:       util.StringPointerOrEmpty(plan.FieldMappingJson),
+		MODIFYACCOUNTJSON:        util.StringPointerOrEmpty(plan.Modifyaccountjson),
+		STATUS_THRESHOLD_CONFIG:  util.StringPointerOrEmpty(plan.StatusThresholdConfig),
+		CUSTOMCONFIGJSON:         util.StringPointerOrEmpty(plan.Customconfigjson),
+		PAM_CONFIG:               util.StringPointerOrEmpty(plan.PamConfig),
 	}
 
 	if plan.VaultConnection.ValueString() != "" {
@@ -419,6 +435,7 @@ func (r *SalesforceConnectionResource) ReadSalesforceConnection(ctx context.Cont
 
 	// Execute read operation with retry logic
 	var apiResp *openapi.GetConnectionDetailsResponse
+	var readHttpResp *http.Response
 
 	err := r.provider.AuthenticatedAPICallWithRetry(ctx, "read_salesforce_connection", func(token string) error {
 		connectionOps := r.connectionFactory.CreateConnectionOperations(r.client.APIBaseURL(), token)
@@ -426,9 +443,13 @@ func (r *SalesforceConnectionResource) ReadSalesforceConnection(ctx context.Cont
 		if httpResp != nil && httpResp.StatusCode == 401 {
 			return fmt.Errorf("401 unauthorized")
 		}
+		readHttpResp = httpResp
 		apiResp = resp
 		return err
 	})
+	if err != nil && readHttpResp != nil && readHttpResp.StatusCode == 412 {
+		return nil, errorsutil.ErrConnectionNotFound
+	}
 	if err != nil {
 		errorCode := salesforceErrorCodes.ReadFailed()
 		opCtx.LogOperationError(logCtx, "Failed to read Salesforce connection", errorCode, err)
@@ -468,24 +489,24 @@ func (r *SalesforceConnectionResource) UpdateModelFromReadResponse(state *Salesf
 	state.ID = types.StringValue(fmt.Sprintf("%d", *apiResp.SalesforceConnectionResponse.Connectionkey))
 
 	// Update all fields from API response
-	state.ConnectionName = util.SafeStringNullIfEmpty(apiResp.SalesforceConnectionResponse.Connectionname)
-	state.Description = util.SafeStringNullIfEmpty(apiResp.SalesforceConnectionResponse.Description)
-	state.DefaultSavRoles = PreserveOrderIfSemanticallyEqual(state.DefaultSavRoles, util.SafeStringNullIfEmpty(apiResp.SalesforceConnectionResponse.Defaultsavroles))
-	state.EmailTemplate = util.SafeStringNullIfEmpty(apiResp.SalesforceConnectionResponse.Emailtemplate)
-	state.ObjectToBeImported = util.SafeStringNullIfEmpty(apiResp.SalesforceConnectionResponse.Connectionattributes.OBJECT_TO_BE_IMPORTED)
-	state.FeatureLicenseJson = NormalizeJSONStringValue(state.FeatureLicenseJson, util.SafeStringNullIfEmpty(apiResp.SalesforceConnectionResponse.Connectionattributes.FEATURE_LICENSE_JSON))
-	state.Createaccountjson = NormalizeJSONStringValue(state.Createaccountjson, util.SafeStringNullIfEmpty(apiResp.SalesforceConnectionResponse.Connectionattributes.CREATEACCOUNTJSON))
-	state.RedirectUri = util.SafeStringNullIfEmpty(apiResp.SalesforceConnectionResponse.Connectionattributes.REDIRECT_URI)
-	state.Modifyaccountjson = NormalizeJSONStringValue(state.Modifyaccountjson, util.SafeStringNullIfEmpty(apiResp.SalesforceConnectionResponse.Connectionattributes.MODIFYACCOUNTJSON))
-	state.ClientId = util.SafeStringNullIfEmpty(apiResp.SalesforceConnectionResponse.Connectionattributes.CLIENT_ID)
-	state.PamConfig = NormalizeJSONStringValue(state.PamConfig, util.SafeStringNullIfEmpty(apiResp.SalesforceConnectionResponse.Connectionattributes.PAM_CONFIG))
-	state.Customconfigjson = NormalizeJSONStringValue(state.Customconfigjson, util.SafeStringNullIfEmpty(apiResp.SalesforceConnectionResponse.Connectionattributes.CUSTOMCONFIGJSON))
-	state.FieldMappingJson = NormalizeJSONStringValue(state.FieldMappingJson, util.SafeStringNullIfEmpty(apiResp.SalesforceConnectionResponse.Connectionattributes.FIELD_MAPPING_JSON))
-	state.StatusThresholdConfig = NormalizeJSONStringValue(state.StatusThresholdConfig, util.SafeStringNullIfEmpty(apiResp.SalesforceConnectionResponse.Connectionattributes.STATUS_THRESHOLD_CONFIG))
-	state.AccountFieldQuery = util.SafeStringNullIfEmpty(apiResp.SalesforceConnectionResponse.Connectionattributes.ACCOUNT_FIELD_QUERY)
-	state.CustomCreateaccountUrl = util.SafeStringNullIfEmpty(apiResp.SalesforceConnectionResponse.Connectionattributes.CUSTOM_CREATEACCOUNT_URL)
-	state.AccountFilterQuery = util.SafeStringNullIfEmpty(apiResp.SalesforceConnectionResponse.Connectionattributes.ACCOUNT_FILTER_QUERY)
-	state.InstanceUrl = util.SafeStringNullIfEmpty(apiResp.SalesforceConnectionResponse.Connectionattributes.INSTANCE_URL)
+	state.ConnectionName = util.SafeStringDatasource(apiResp.SalesforceConnectionResponse.Connectionname)
+	state.Description = util.SafeStringDatasource(apiResp.SalesforceConnectionResponse.Description)
+	state.DefaultSavRoles = PreserveOrderIfSemanticallyEqual(state.DefaultSavRoles, util.SafeStringDatasource(apiResp.SalesforceConnectionResponse.Defaultsavroles))
+	state.EmailTemplate = util.SafeStringDatasource(apiResp.SalesforceConnectionResponse.Emailtemplate)
+	state.ObjectToBeImported = util.SafeStringDatasource(apiResp.SalesforceConnectionResponse.Connectionattributes.OBJECT_TO_BE_IMPORTED)
+	state.FeatureLicenseJson = NormalizeJSONStringValue(state.FeatureLicenseJson, util.SafeStringDatasource(apiResp.SalesforceConnectionResponse.Connectionattributes.FEATURE_LICENSE_JSON))
+	state.Createaccountjson = NormalizeJSONStringValue(state.Createaccountjson, util.SafeStringDatasource(apiResp.SalesforceConnectionResponse.Connectionattributes.CREATEACCOUNTJSON))
+	state.RedirectUri = util.SafeStringDatasource(apiResp.SalesforceConnectionResponse.Connectionattributes.REDIRECT_URI)
+	state.Modifyaccountjson = NormalizeJSONStringValue(state.Modifyaccountjson, util.SafeStringDatasource(apiResp.SalesforceConnectionResponse.Connectionattributes.MODIFYACCOUNTJSON))
+	state.ClientId = util.SafeStringDatasource(apiResp.SalesforceConnectionResponse.Connectionattributes.CLIENT_ID)
+	state.PamConfig = NormalizeJSONStringValue(state.PamConfig, util.SafeStringDatasource(apiResp.SalesforceConnectionResponse.Connectionattributes.PAM_CONFIG))
+	state.Customconfigjson = NormalizeJSONStringValue(state.Customconfigjson, util.SafeStringDatasource(apiResp.SalesforceConnectionResponse.Connectionattributes.CUSTOMCONFIGJSON))
+	state.FieldMappingJson = NormalizeJSONStringValue(state.FieldMappingJson, util.SafeStringDatasource(apiResp.SalesforceConnectionResponse.Connectionattributes.FIELD_MAPPING_JSON))
+	state.StatusThresholdConfig = NormalizeJSONStringValue(state.StatusThresholdConfig, util.SafeStringDatasource(apiResp.SalesforceConnectionResponse.Connectionattributes.STATUS_THRESHOLD_CONFIG))
+	state.AccountFieldQuery = util.SafeStringDatasource(apiResp.SalesforceConnectionResponse.Connectionattributes.ACCOUNT_FIELD_QUERY)
+	state.CustomCreateaccountUrl = util.SafeStringDatasource(apiResp.SalesforceConnectionResponse.Connectionattributes.CUSTOM_CREATEACCOUNT_URL)
+	state.AccountFilterQuery = util.SafeStringDatasource(apiResp.SalesforceConnectionResponse.Connectionattributes.ACCOUNT_FILTER_QUERY)
+	state.InstanceUrl = util.SafeStringDatasource(apiResp.SalesforceConnectionResponse.Connectionattributes.INSTANCE_URL)
 }
 
 func (r *SalesforceConnectionResource) ValidateSalesforceConnectionResponse(apiResp *openapi.GetConnectionDetailsResponse) error {
@@ -495,7 +516,7 @@ func (r *SalesforceConnectionResource) ValidateSalesforceConnectionResponse(apiR
 	return nil
 }
 
-func (r *SalesforceConnectionResource) UpdateSalesforceConnection(ctx context.Context, plan *SalesforceConnectorResourceModel, config *SalesforceConnectorResourceModel, state *SalesforceConnectorResourceModel) (*openapi.CreateOrUpdateResponse, error) {
+func (r *SalesforceConnectionResource) UpdateSalesforceConnection(ctx context.Context, plan *SalesforceConnectorResourceModel, config *SalesforceConnectorResourceModel) (*openapi.CreateOrUpdateResponse, error) {
 	connectionName := plan.ConnectionName.ValueString()
 	opCtx := errorsutil.CreateOperationContext(errorsutil.ConnectorTypeSalesforce, "update", connectionName)
 
@@ -507,7 +528,7 @@ func (r *SalesforceConnectionResource) UpdateSalesforceConnection(ctx context.Co
 	// Build Salesforce connection update request
 	tflog.Debug(logCtx, "Building Salesforce connection update request")
 
-	salesforceConn := r.BuildSalesforceConnector(plan, config, state)
+	salesforceConn := r.BuildSalesforceConnector(plan, config)
 
 	salesforceConnRequest := openapi.CreateOrUpdateRequest{
 		SalesforceConnector: &salesforceConn,
@@ -641,6 +662,10 @@ func (r *SalesforceConnectionResource) Read(ctx context.Context, req resource.Re
 	// Use interface pattern instead of direct API client creation
 	apiResp, err := r.ReadSalesforceConnection(ctx, connectionName)
 	if err != nil {
+		if err == errorsutil.ErrConnectionNotFound {
+			resp.State.RemoveResource(ctx)
+			return
+		}
 		opCtx.LogOperationError(ctx, "Salesforce connection read failed", "", err)
 		resp.Diagnostics.AddError(
 			"Salesforce Connection Read Failed",
@@ -745,7 +770,7 @@ func (r *SalesforceConnectionResource) Update(ctx context.Context, req resource.
 	ctx = opCtx.AddContextToLogger(ctx)
 
 	// Use interface pattern instead of direct API client creation
-	updateResp, err := r.UpdateSalesforceConnection(ctx, &plan, &config, &state)
+	updateResp, err := r.UpdateSalesforceConnection(ctx, &plan, &config)
 	if err != nil {
 		opCtx.LogOperationError(ctx, "Salesforce connection update failed", "", err)
 		resp.Diagnostics.AddError(

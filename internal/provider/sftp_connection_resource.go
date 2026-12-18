@@ -24,6 +24,8 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
@@ -81,6 +83,9 @@ func SFTPConnectorResourceSchema() map[string]schema.Attribute {
 		"id": schema.StringAttribute{
 			Computed:    true,
 			Description: "Resource ID.",
+			PlanModifiers: []planmodifier.String{
+				stringplanmodifier.UseStateForUnknown(),
+			},
 		},
 		"host_name": schema.StringAttribute{
 			Required:    true,
@@ -132,14 +137,17 @@ func SFTPConnectorResourceSchema() map[string]schema.Attribute {
 		},
 		"files_to_get": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Files to download from SFTP server. Example: \"*.csv\"",
 		},
 		"files_to_put": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "Files to upload to SFTP server. Example: \"upload/*.txt\"",
 		},
 		"pam_config": schema.StringAttribute{
 			Optional:    true,
+			Computed:    true,
 			Description: "PAM configuration for SFTP connection.",
 		},
 	}
@@ -203,10 +211,7 @@ func (r *SftpConnectionResource) SetProvider(provider client.SaviyntProviderInte
 	r.provider = provider
 }
 
-func (r *SftpConnectionResource) BuildSFTPConnector(plan *SFTPConnectorResourceModel, config *SFTPConnectorResourceModel, state *SFTPConnectorResourceModel) openapi.SFTPConnector {
-	if state == nil {
-		state = &SFTPConnectorResourceModel{}
-	}
+func (r *SftpConnectionResource) BuildSFTPConnector(plan *SFTPConnectorResourceModel, config *SFTPConnectorResourceModel) openapi.SFTPConnector {
 	var authCredentialValue string
 	if !config.AuthCredentialValue.IsNull() && !config.AuthCredentialValue.IsUnknown() {
 		authCredentialValue = config.AuthCredentialValue.ValueString()
@@ -228,8 +233,8 @@ func (r *SftpConnectionResource) BuildSFTPConnector(plan *SFTPConnectorResourceM
 			ConnectionName: plan.ConnectionName.ValueString(),
 			//optional field
 			ConnectionDescription: plan.Description.ValueStringPointer(),
-			DefaultSavRole:        util.StringPointerForUpdate(plan.DefaultSavRoles, state.DefaultSavRoles),
-			EmailTemplate:         util.StringPointerForUpdate(plan.EmailTemplate, state.EmailTemplate),
+			DefaultSavRole:        util.StringPointerOrEmpty(plan.DefaultSavRoles),
+			EmailTemplate:         util.StringPointerOrEmpty(plan.EmailTemplate),
 		},
 		//required fields
 		HOST_NAME:             plan.HostName.ValueString(),
@@ -239,9 +244,9 @@ func (r *SftpConnectionResource) BuildSFTPConnector(plan *SFTPConnectorResourceM
 		AUTH_CREDENTIAL_VALUE: authCredentialValue,
 		//optional fields
 		PASSPHRASE:   util.StringPointerOrEmpty(types.StringValue(passphrase)),
-		FILES_TO_GET: util.StringPointerForUpdate(plan.FilesToGet, state.FilesToGet),
-		FILES_TO_PUT: util.StringPointerForUpdate(plan.FilesToPut, state.FilesToPut),
-		PAM_CONFIG:   util.StringPointerForUpdate(plan.PamConfig, state.PamConfig),
+		FILES_TO_GET: util.StringPointerOrEmpty(plan.FilesToGet),
+		FILES_TO_PUT: util.StringPointerOrEmpty(plan.FilesToPut),
+		PAM_CONFIG:   util.StringPointerOrEmpty(plan.PamConfig),
 	}
 
 	if plan.VaultConnection.ValueString() != "" {
@@ -316,7 +321,7 @@ func (r *SftpConnectionResource) CreateSFTPConnection(ctx context.Context, plan 
 	// 	return nil, fmt.Errorf("either password or password_wo must be set")
 	// }
 
-	sftpConn := r.BuildSFTPConnector(plan, config, nil)
+	sftpConn := r.BuildSFTPConnector(plan, config)
 	createReq := openapi.CreateOrUpdateRequest{
 		SFTPConnector: &sftpConn,
 	}
@@ -372,6 +377,7 @@ func (r *SftpConnectionResource) ReadSFTPConnection(ctx context.Context, connect
 	opCtx.LogOperationStart(logCtx, "Starting SFTP connection read operation")
 
 	var apiResp *openapi.GetConnectionDetailsResponse
+	var readHttpResp *http.Response
 
 	// Execute read operation with retry logic
 	err := r.provider.AuthenticatedAPICallWithRetry(ctx, "read_sftp_connection", func(token string) error {
@@ -380,9 +386,14 @@ func (r *SftpConnectionResource) ReadSFTPConnection(ctx context.Context, connect
 		if httpResp != nil && httpResp.StatusCode == 401 {
 			return fmt.Errorf("401 unauthorized")
 		}
+		readHttpResp = httpResp
 		apiResp = resp
 		return err
 	})
+
+	if err != nil && readHttpResp != nil && readHttpResp.StatusCode == 412 {
+		return nil, errorsutil.ErrConnectionNotFound
+	}
 
 	if err != nil {
 		errorCode := sftpErrorCodes.ReadFailed()
@@ -418,7 +429,7 @@ func (r *SftpConnectionResource) ReadSFTPConnection(ctx context.Context, connect
 	return apiResp, nil
 }
 
-func (r *SftpConnectionResource) UpdateSFTPConnection(ctx context.Context, plan *SFTPConnectorResourceModel, config *SFTPConnectorResourceModel, state *SFTPConnectorResourceModel) (*openapi.CreateOrUpdateResponse, error) {
+func (r *SftpConnectionResource) UpdateSFTPConnection(ctx context.Context, plan *SFTPConnectorResourceModel, config *SFTPConnectorResourceModel) (*openapi.CreateOrUpdateResponse, error) {
 	connectionName := plan.ConnectionName.ValueString()
 	opCtx := errorsutil.CreateOperationContext(errorsutil.ConnectorTypeSFTP, "update", connectionName)
 
@@ -430,7 +441,7 @@ func (r *SftpConnectionResource) UpdateSFTPConnection(ctx context.Context, plan 
 	// Build SFTP connection update request
 	tflog.Debug(logCtx, "Building SFTP connection update request")
 
-	sftpConn := r.BuildSFTPConnector(plan, config, state)
+	sftpConn := r.BuildSFTPConnector(plan, config)
 
 	updateReq := openapi.CreateOrUpdateRequest{
 		SFTPConnector: &sftpConn,
@@ -481,19 +492,19 @@ func (r *SftpConnectionResource) UpdateSFTPConnection(ctx context.Context, plan 
 func (r *SftpConnectionResource) UpdateModelFromReadResponse(state *SFTPConnectorResourceModel, apiResp *openapi.GetConnectionDetailsResponse) {
 	state.ConnectionKey = types.Int64Value(int64(*apiResp.SFTPConnectionResponse.Connectionkey))
 	state.ID = types.StringValue(fmt.Sprintf("%d", *apiResp.SFTPConnectionResponse.Connectionkey))
-	state.ConnectionName = util.SafeStringNullIfEmpty(apiResp.SFTPConnectionResponse.Connectionname)
+	state.ConnectionName = util.SafeStringDatasource(apiResp.SFTPConnectionResponse.Connectionname)
 
-	state.Description = util.SafeStringNullIfEmpty(apiResp.SFTPConnectionResponse.Description)
-	state.DefaultSavRoles = PreserveOrderIfSemanticallyEqual(state.DefaultSavRoles, util.SafeStringNullIfEmpty(apiResp.SFTPConnectionResponse.Defaultsavroles))
-	state.EmailTemplate = util.SafeStringNullIfEmpty(apiResp.SFTPConnectionResponse.Emailtemplate)
+	state.Description = util.SafeStringDatasource(apiResp.SFTPConnectionResponse.Description)
+	state.DefaultSavRoles = PreserveOrderIfSemanticallyEqual(state.DefaultSavRoles, util.SafeStringDatasource(apiResp.SFTPConnectionResponse.Defaultsavroles))
+	state.EmailTemplate = util.SafeStringDatasource(apiResp.SFTPConnectionResponse.Emailtemplate)
 
-	state.HostName = util.SafeStringNullIfEmpty(apiResp.SFTPConnectionResponse.Connectionattributes.HOST_NAME)
-	state.PortNumber = util.SafeStringNullIfEmpty(apiResp.SFTPConnectionResponse.Connectionattributes.PORT_NUMBER)
-	state.Username = util.SafeStringNullIfEmpty(apiResp.SFTPConnectionResponse.Connectionattributes.USERNAME)
-	state.AuthCredentialType = util.SafeStringNullIfEmpty(apiResp.SFTPConnectionResponse.Connectionattributes.AUTH_CREDENTIAL_TYPE)
-	state.FilesToGet = util.SafeStringNullIfEmpty(apiResp.SFTPConnectionResponse.Connectionattributes.FILES_TO_GET)
-	state.FilesToPut = util.SafeStringNullIfEmpty(apiResp.SFTPConnectionResponse.Connectionattributes.FILES_TO_PUT)
-	state.PamConfig = NormalizeJSONStringValue(state.PamConfig, util.SafeStringNullIfEmpty(apiResp.SFTPConnectionResponse.Connectionattributes.PAM_CONFIG))
+	state.HostName = util.SafeStringDatasource(apiResp.SFTPConnectionResponse.Connectionattributes.HOST_NAME)
+	state.PortNumber = util.SafeStringDatasource(apiResp.SFTPConnectionResponse.Connectionattributes.PORT_NUMBER)
+	state.Username = util.SafeStringDatasource(apiResp.SFTPConnectionResponse.Connectionattributes.USERNAME)
+	state.AuthCredentialType = util.SafeStringDatasource(apiResp.SFTPConnectionResponse.Connectionattributes.AUTH_CREDENTIAL_TYPE)
+	state.FilesToGet = util.SafeStringDatasource(apiResp.SFTPConnectionResponse.Connectionattributes.FILES_TO_GET)
+	state.FilesToPut = util.SafeStringDatasource(apiResp.SFTPConnectionResponse.Connectionattributes.FILES_TO_PUT)
+	state.PamConfig = NormalizeJSONStringValue(state.PamConfig, util.SafeStringDatasource(apiResp.SFTPConnectionResponse.Connectionattributes.PAM_CONFIG))
 	// Note: AUTH_CREDENTIAL_VALUE and PASSPHRASE are not read from API for security reasons
 }
 
@@ -590,6 +601,10 @@ func (r *SftpConnectionResource) Read(ctx context.Context, req resource.ReadRequ
 	// Use interface pattern instead of direct API client creation
 	apiResp, err := r.ReadSFTPConnection(ctx, connectionName)
 	if err != nil {
+		if err == errorsutil.ErrConnectionNotFound {
+			resp.State.RemoveResource(ctx)
+			return
+		}
 		opCtx.LogOperationError(ctx, "SFTP connection read failed", "", err)
 		resp.Diagnostics.AddError(
 			"SFTP Connection Read Failed",
@@ -693,7 +708,7 @@ func (r *SftpConnectionResource) Update(ctx context.Context, req resource.Update
 	ctx = opCtx.AddContextToLogger(ctx)
 
 	// Use interface pattern instead of direct API client creation
-	updateResp, err := r.UpdateSFTPConnection(ctx, &plan, &config, &state)
+	updateResp, err := r.UpdateSFTPConnection(ctx, &plan, &config)
 	if err != nil {
 		opCtx.LogOperationError(ctx, "SFTP connection update failed", "", err)
 		resp.Diagnostics.AddError(
